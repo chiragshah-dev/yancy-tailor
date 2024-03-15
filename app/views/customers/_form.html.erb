@@ -1,0 +1,103 @@
+<div class="card-body">
+  <div class='row'>
+    <div class="col-sm-6">
+      <%= form.label :name, class: "form-label" %>
+      <%= form.text_field :name, class: "form-control", required: true %>
+    </div>
+    <div class="col-sm-6">
+      <%= form.label :mobile, class: "form-label" %>
+      <%= form.number_field :mobile, class: "form-control", required: true %>
+    </div>
+    <div class="col-sm-6">
+      <%= form.label :address, class: "form-label" %>
+      <%= form.text_field :address, class: "form-control", required: true %>
+    </div>
+    <div class="col-sm-6">
+      <%= form.label :city, class: "form-label" %>
+      <%= form.text_field :city, class: "form-control", required: true %>
+    </div>
+    <div class="col-sm-6">
+      <%= form.label :state, class: "form-label" %>
+      <%= form.text_field :state, class: "form-control", required: true %>
+    </div>
+    <div class="col-sm-6">
+      <%= form.label :country, class: "form-label" %>
+      <%= form.text_field :country, class: "form-control", required: true %>
+    </div>
+    <div class="col-sm-6">
+      <%= form.label :alternative_mobile, class: "form-label" %>
+      <%= form.number_field :alternative_mobile, class: "form-control"%>
+    </div>
+
+    <%= form.fields_for :particulars do |f| %>
+      <div class="col-lg-6">
+        <%= f.label :particular %>
+        <%= f.select :particular, options_for_select(@particulars.map{|o| [o.name, o.id]}), { prompt: 'Select value' }, { class: "form-control select-particulars",  style: "color: black; background-color: white;" } %>
+      </div>
+    <% end %>
+
+    <div class="col-sm-4">
+      <% if params[:action] == "edit" %>
+        <% @ids = @customer.customer_particulars.pluck(:particular_id)%>
+        <% customers_particulars = Particular.find(@ids)%>
+        <% particulars = @particulars - customers_particulars %>
+        <% particulars.each do |particular| %>
+          <div id="<%= particular.id %>_particular" class="particular col-sm-6 d-none">
+            <% particular.measurement.each do |measurement| %>
+              <div class="col-sm-6">
+                <label><%= measurement %>:</label>
+                <input type="number" name="<%= particular.name %>_<%= measurement %>" class="form-control">
+            </div>
+            <% end %>
+          </div>
+        <% end %>
+        <% customers_particulars.each do |particular| %>
+          <% customer_particular = @customer.customer_particulars.find_by(particular_id: particular.id)%>
+          <div id="<%= particular.id %>_particular" class="particular col-sm-6 d-none">
+            <% particular.measurement.each do |measurement| %>
+              <div class="col-sm-6">
+                <label><%= measurement %>:</label>
+                <input type="number" name="<%= particular.name %>_<%= measurement %>" value="<%= customer_particular.particular_detail[measurement.to_s]%>" class="form-control">
+            </div>
+            <% end %>
+          </div>
+        <% end %>
+      <% else %>
+        <% @particulars.each do |particular| %>
+          <div id="<%= particular.id %>_particular" class="particular col-sm-6 d-none">
+            <% particular.measurement.each do |measurement| %>
+              <div class="col-sm-6">
+                <label><%= measurement %>:</label>
+                <input type="number" name="<%= particular.name %>_<%= measurement %>" class="form-control">
+            </div>
+            <% end %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+    
+    
+    <input type="hidden" name="particulars_ids" id="particulars_name" value="<%= @ids %>" autocomplete="off">
+
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</div>
+
+
+<script>
+  $(document).ready(function(){
+    // Use jQuery to select elements by class
+    $(".select-particulars").change(function() {
+      var selectedValue = $(this).val();
+      var divToShowId = "#" + selectedValue + "_particular";
+      $(".particular").addClass('d-none');
+      $(divToShowId).removeClass('d-none');
+      var currentValues = $('#particulars_name').val();
+      var currentArray = currentValues ? JSON.parse(currentValues) : [];
+      currentArray.push(selectedValue);
+      var uniqueArray = Array.from(new Set(currentArray));
+      var updatedValues = JSON.stringify(currentArray);
+      $('#particulars_name').val(updatedValues);
+    });
+  });
+</script>

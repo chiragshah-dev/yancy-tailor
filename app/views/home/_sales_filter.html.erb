@@ -1,0 +1,8 @@
+<% @sales_invoices.each do |sales_invoice|%>
+  <tr>
+    <td><%= sales_invoice.customer&.name %></td>
+    <td><%= sales_invoice.bill_date.strftime("%d-%m-%y") %></td>
+    <td><%= sales_invoice.delievery_date.strftime("%d-%m-%y") %></td>
+    <td><%= sales_invoice.total_amount.to_f %></td>
+  </tr>
+<% end %>

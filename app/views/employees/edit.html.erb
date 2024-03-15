@@ -1,0 +1,14 @@
+<div class="main-panel">
+  <div class="content-wrapper">
+    <div class="row">
+      <div class="col-12 grid-margin">
+        <div class="card"> 
+          <%= button_to "Back", employees_path, class:"btn btn-gradient-success btn-rounded btn-fw back-button", method: :get%>
+          <%= form_with model: @employee, url: employee_path(@employee) do |form| %>
+            <%= render 'form', employee: @employee, form: form %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

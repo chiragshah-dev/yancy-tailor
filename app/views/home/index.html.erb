@@ -1,0 +1,172 @@
+<div class="main-panel">
+  <div class="content-wrapper">
+    <div class="page-header">
+      <h3 class="page-title">
+        <span class="page-title-icon bg-gradient-primary text-white me-2">
+          <i class="mdi mdi-home"></i>
+        </span> Dashboard
+      </h3>
+    </div>
+    <div class="row">
+      <div class="col-md-4 stretch-card grid-margin">
+        <div class="card bg-gradient-danger card-img-holder text-white">
+          <div class="card-body">
+            <img src="assets/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
+            <h4 class="font-weight-normal mb-3">Today's Deleivery <i class="mdi mdi-chart-line mdi-24px float-right"></i>
+            </h4>
+            <h2 class="mb-5"><%= @today_count %></h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 stretch-card grid-margin">
+        <div class="card bg-gradient-info card-img-holder text-white">
+          <div class="card-body">
+            <img src="assets/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
+            <h4 class="font-weight-normal mb-3">Total Customer <i class="mdi mdi-bookmark-outline mdi-24px float-right"></i>
+            </h4>
+            <h2 class="mb-5"><%= @customers_count %></h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 stretch-card grid-margin">
+        <div class="card bg-gradient-success card-img-holder text-white">
+          <div class="card-body">
+            <img src="assets/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
+            <h4 class="font-weight-normal mb-3">Month's Order <i class="mdi mdi-diamond mdi-24px float-right"></i>
+            </h4>
+            <h2 class="mb-5"><%= @month_count %></h2>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-6 grid-margin stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <div style="padding: 8px 0px 14px 0;">
+                <%= label_tag 'From Date:' %>
+                <%= date_field_tag :from_date, DateTime.now.strftime("%d/%m/%Y"), id: 'start-date'  %>
+
+                <%= label_tag 'To Date:' %>
+                <%= date_field_tag :to_date, DateTime.now.strftime("%d/%m/%Y"), id: 'end-date'  %>
+
+                <%= submit_tag 'Search', id:"search_date" %>
+            </div>
+            <h4 class="card-title">Deleivery Status</h4>
+            <div class="table-responsive scroll-table">
+              <table class="table">
+                <thead class="sticky-header">
+                  <tr>
+                    <th>Name</th>
+                    <th>Mobile</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Invoice Number</th>
+                  </tr>
+                </thead>
+                <tbody id="customerTable" class="customerTable">
+                  <% @delivery_status.each do |delivery_status|%>
+                    <tr>
+                      <td><%= delivery_status.customer&.name %></td>
+                      <td><%= delivery_status.customer&.mobile %></td>
+                      <td><%= delivery_status.delievery_date.strftime("%d-%m-%Y") %></td>
+                      <td><%= delivery_status.total_amount %></td>
+                      <td><%= delivery_status.invoice_number %></td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 grid-margin stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <div style="padding: 8px 0px 14px 0;">
+              <%= label_tag 'From Date:' %>
+              <%= date_field_tag :from_date, DateTime.now.strftime("%d/%m/%Y"), id: 'sales_start-date'  %>
+
+              <%= label_tag 'To Date:' %>
+              <%= date_field_tag :to_date, DateTime.now.strftime("%d/%m/%Y"), id: 'sales_end-date'  %>
+
+              <%= submit_tag 'Search', id:"sales_search_date" %>
+            </div>
+            <h4 class="card-title">Total Sales Order</h4>
+            <div class="table-responsive scroll-table">
+              <table class="table table-hover ">
+                <thead class="sticky-header">
+                  <tr>
+                    <th>Name</th>
+                    <th>Date</th>
+                    <th>Del.Date</th>
+                    <th>Amount</th>
+                    <th>Invoice Number</th>
+                  </tr>
+                </thead>
+                <tbody id="salesInvoiceTable">
+                  <% @sales_invoices.each do |sales_invoice|%>
+                    <tr>
+                      <td><%= sales_invoice.customer&.name %></td>
+                      <td><%= sales_invoice.bill_date.strftime("%d-%m-%y") %></td>
+                      <td><%= sales_invoice.delievery_date.strftime("%d-%m-%y") %></td>
+                      <td><%= sales_invoice.total_amount.to_f %></td>
+                      <td><%= sales_invoice.invoice_number %></td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="container-fluid d-flex justify-content-between">
+      <span class="text-muted d-block text-center text-sm-start d-sm-inline-block">Tailer App</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+  $(document).ready(function() {
+    $('#search_date').on('click', function() {
+      var start = $('#start-date').val();
+      var end = $('#end-date').val();
+      $.ajax({
+        type: 'GET',
+        url: '<%= root_path %>',
+        dataType: 'script',
+        data: {
+          start_date: start,
+          to_date: end
+        },
+        success: function(data){
+          console.log(data);
+        }
+      })
+    });
+    $('#sales_search_date').on('click', function() {
+      var start = $('#sales_start-date').val();
+      var end = $('#sales_end-date').val();
+      $.ajax({
+        type: 'GET',
+        url: '/get_sales_invoice',
+        dataType: 'script',
+        data: {
+          start_date: start,
+          to_date: end,
+          type: "sales",
+        },
+        success: function(data){
+          console.log(data);
+        }
+      })
+    })
+    
+  })
+</script>
+
+

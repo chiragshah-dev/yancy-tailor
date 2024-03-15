@@ -1,0 +1,8 @@
+<% @delivery_status.each do |delivery_status|%>
+  <tr>
+    <td><%= delivery_status.customer&.name %></td>
+    <td><%= delivery_status.customer&.mobile %></td>
+    <td><%= delivery_status.delievery_date.strftime("%d-%m-%Y") %></td>
+    <td><%= delivery_status.total_amount %></td>
+  </tr>
+<% end %>

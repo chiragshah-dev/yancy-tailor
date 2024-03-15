@@ -1,0 +1,14 @@
+<div class="main-panel">
+  <div class="content-wrapper">
+    <div class="row">
+      <div class="col-12 grid-margin">
+        <div class="card"> 
+          <%= button_to "Back", sales_invoices_path, class:"btn btn-gradient-success btn-rounded btn-fw back-button", method: :get%>
+          <%= form_with model: @customer_payment, url: customer_payments_path do |form| %>
+            <%= render 'form', customer_payment: @customer_payment, form: form %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

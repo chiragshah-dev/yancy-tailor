@@ -1,0 +1,41 @@
+<div class="container-scroller">
+  <div class="container-fluid page-body-wrapper full-page-wrapper">
+    <div class="content-wrapper d-flex align-items-center auth">
+      <div class="row flex-grow">
+        <div class="col-lg-4 mx-auto">
+          <div class="auth-form-light text-left p-5">
+            <h4>Tailor Login</h4>
+            <h6 class="font-weight-light">Sign in to continue.</h6>
+            <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+              
+
+              <div class="form-group">
+                <%= f.label :phone %><br />
+                <%= f.number_field :phone, autofocus: true, autocomplete: "phone", class:"form-control form-control-lg", required: true %>
+              </div>
+
+              <div class="form-group">
+                <%= f.label :password %><br />
+                <%= f.password_field :password, autocomplete: "current-password", class:"form-control form-control-lg", required: true %>
+              </div>
+              
+              <% if devise_mapping.rememberable? %>
+                <div class="field">
+                  <%= f.check_box :remember_me %>
+                  <%= f.label :remember_me %>
+                </div>
+              <% end %></br>
+
+              <div class="actions">
+                <%= f.submit "Log in", class:"btn btn-block btn-gradient-primary btn-lg font-weight-medium auth-form-btn" %>
+              </div></br>
+              <% end %>
+              <div class="link-class">
+                <%= render "devise/shared/links" %>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

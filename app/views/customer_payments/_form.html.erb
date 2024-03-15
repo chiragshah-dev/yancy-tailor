@@ -1,0 +1,74 @@
+<div class="card-body">
+  <div class='row'>
+    <div class="col-sm-6">
+      <%= form.label "Customer Name: ", class: "form-label" %>
+      <input type="text" class="form-control" value="<%= @customer_payment.sales_invoice.present? ? @customer_payment.sales_invoice.customer.name : "" %>">
+    </div>
+    <div class="col-sm-6">
+      <%= form.label :mobile, class: "form-label" %>
+      <input type="number" class="form-control" value="<%= @customer_payment.sales_invoice.present? ? @customer_payment.sales_invoice.customer.mobile : "" %>">
+    </div>
+
+    <div class="col-sm-6">
+      <%= form.label :payment_amount, class: "form-label" %>
+      <input type="text" name="customer_payment[payment_amount]", class="form-control" value="<%= @customer_payment.sales_invoice.present? ? @customer_payment.sales_invoice.total_amount.to_f : "" %>">
+
+    </div>
+
+    <div class="col-sm-6">
+      <%= form.label "Total Bill Amount: ", class: "form-label" %>
+      <input type="text" class="form-control" value="<%= @customer_payment.sales_invoice.present? ? @customer_payment.sales_invoice.total_amount.to_f : "" %>">
+    </div>
+    <%= form.hidden_field :sales_invoice_id, id: 'selected_sales_invoice_id', value: @customer_payment.sales_invoice.id%>
+
+    <div class="col-sm-6">
+      <%= form.label :payment_mode, class: "form-label" %><br />
+      <%= form.radio_button :payment_mode, 'by_cash', id: "payment_mode_cash", class: "payment-mode-radio" %> By Cash<br />
+      <%= form.radio_button :payment_mode, 'by_cheque', id: "payment_mode_cheque", class: "payment-mode-radio" %> By Cheque<br />
+      <div id="check_number_input" style="display: none;">
+        <%= form.label :cheque_number, "Check Number", class: "form-label" %><br />
+        <%= form.text_field :cheque_number, id: "check_number_field", class:"form-control"%>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <%= form.label :payment_date, class: "form-label" %>
+      <%= form.date_field :payment_date, class: "form-control", required: true %>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+      var cashRadio = document.getElementById("payment_mode_cash");
+      var chequeRadio = document.getElementById("payment_mode_cheque");
+      var checkNumberInput = document.getElementById("check_number_input");
+
+      chequeRadio.addEventListener("change", function() {
+          if (this.checked) {
+              checkNumberInput.style.display = "block";
+          }
+      });
+
+      cashRadio.addEventListener("change", function() {
+          if (this.checked) {
+              checkNumberInput.style.display = "none";
+          }
+      });
+
+      function validatePaymentMode() {
+      var cashChecked = $("#payment_mode_cash").prop("checked");
+      var chequeChecked = $("#payment_mode_cheque").prop("checked");
+      if (!cashChecked && !chequeChecked) {
+        alert("Please select a payment mode (By Cash or By Cheque)");
+        return false; // Prevent form submission
+      }
+      return true; // Allow form submission
+    }
+
+    // Event listener for form submission
+    $("form").on("submit", function() {
+      return validatePaymentMode();
+    });
+  });
+</script>

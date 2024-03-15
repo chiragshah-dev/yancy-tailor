@@ -1,0 +1,52 @@
+class ParticularsController < ApplicationController
+	def index
+    @particulars = Particular.paginate( page: params[:page], per_page: 5)
+  end
+
+  def new
+    @particular = Particular.new
+  end
+
+  def create
+    @particular = ParticularService.create(particular_params)
+    if @particular
+      redirect_to particulars_path, notice: "particular created successfully"
+    else
+      redirect_back(fallback_location: root_path, flash: { error: @particular.errors.full_messages.join(', ') } )
+    end
+  end
+
+  def edit
+    @particular = ParticularService.set_particular(params)
+  end
+
+  def update
+    particular = ParticularService.set_particular(params)
+    @particular = ParticularService.update(particular_params, particular)
+    if @particular
+      redirect_to particulars_path, notice: "particular updated successfully"
+    else
+      redirect_back(fallback_location: root_path, flash: { error: @particular.errors.full_messages.join(', ') } )
+    end
+  end
+
+  def show
+    @particular = ParticularService.set_particular(params)
+  end
+
+  def destroy
+    particular = ParticularService.set_particular(params)
+    @particular = ParticularService.destroy(particular)
+    if @particular
+      redirect_to particulars_path, notice: "particular deleted successfully"
+    else
+      redirect_to particulars_path, notice: "particular can't be deleted"
+    end
+  end
+
+  private
+
+  def particular_params
+    params.require(:particular).permit(:name, measurement: [])
+  end
+end

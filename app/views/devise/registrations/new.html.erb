@@ -1,0 +1,70 @@
+<div class="container-scroller">
+  <div class="container-fluid page-body-wrapper full-page-wrapper">
+    <div class="content-wrapper d-flex align-items-center auth">
+      <div class="row flex-grow">
+        <div class="col-lg-4 mx-auto">
+          <div class="auth-form-light text-left p-5">
+            <h4>Hello! let's get started</h4>
+            <h6 class="font-weight-light">Sign in to continue.</h6>
+            <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+              <%= render "devise/shared/error_messages", resource: resource %>
+              <div class="form-group">
+                <%= f.label :email %><br />
+                <%= f.email_field :email, value: f.object.email, autofocus: true, autocomplete: "email", class:"form-control form-control-lg", required: true %>
+              </div>
+              <div class="form-group">
+                <%= f.label :phone %><br />
+                <%= f.number_field :phone, value: f.object.phone, autofocus: true, autocomplete: "phone", class:"form-control form-control-lg", required: true %>
+              </div>
+              <div class="form-group">
+                <%= f.label :password %><br />
+                <% if @minimum_password_length %>
+                  <em>(<%= @minimum_password_length %> characters minimum)</em>
+                <% end %><br />
+                <%= f.password_field :password, autocomplete: "current-password", class:"form-control form-control-lg", required: true %>
+              </div>
+              <div class="form-group">
+                <%= f.label :password_confirmation %><br />
+                <%= f.password_field :password_confirmation, autocomplete: "current-password", class:"form-control form-control-lg", required: true %>
+              </div>
+
+              <div class="form-group">
+                <label>Company Name</label></br>
+                <input type="text" name="company_name", value="<%= f.object.company.name%>", class="form-control form-control-lg">
+              </div>
+              <div class="form-group">
+                <label>Company Mobile</label></br>
+                <input type="number" name="company_mobile", value="<%= f.object.company.mobile%>", class="form-control form-control-lg">
+              </div>
+              <div class="form-group">
+                <label>Company Email</label></br>
+                <input type="text" name="company_email", value="<%= f.object.company.email%>", class="form-control form-control-lg">
+              </div>
+              <div class="form-group">
+                <label>Company Address</label></br>
+                <input type="text" name="company_address", value="<%= f.object.company.address%>", class="form-control form-control-lg">
+              </div>
+              
+              <div class="form-group">
+                <%= f.label :logo %><br />
+                <%= f.file_field :logo, autocomplete: "current-password", class:"form-control form-control-lg" %>
+              </div> 
+              <% if devise_mapping.rememberable? %>
+                <div class="field">
+                  <%= f.check_box :remember_me %>
+                  <%= f.label :remember_me %>
+                </div>
+              <% end %></br>     
+
+              <div class="actions">
+                <%= f.submit "Sign up", class:"btn btn-block btn-gradient-primary btn-lg font-weight-medium auth-form-btn" %>
+              </div>
+            <% end %></br>
+            <%= render "devise/shared/links" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

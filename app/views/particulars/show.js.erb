@@ -1,0 +1,11 @@
+var measurementHTML = '';
+<% @particular.measurement.each do |measurement| %>
+    measurementHTML += '<div class="<%= @particular.name %>_class"><label><%= measurement %>:</label><input type="text" name="<%= @particular.name %>_<%= measurement %>" class="form-control" required></div>';
+<% end %>
+var additionalHTML = '<div class="border-class"> <p> <%= @particular.name %></p>' + measurementHTML + '</div>'
+$('#measurement-fields').append(additionalHTML); // Append all the generated HTML at once
+var currentValues = $('#particulars_name').val();
+var currentArray = currentValues ? JSON.parse(currentValues) : [];
+currentArray.push('<%= @particular.id%>');
+var updatedValues = JSON.stringify(currentArray);
+$('#particulars_name').val(updatedValues);

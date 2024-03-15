@@ -1,0 +1,111 @@
+<div class="main-panel">
+  <div class="content-wrapper">
+    <div class="row">
+      <div class="col-12 grid-margin">
+        <div class="card">
+          <div class="card-body">
+            <div class="header-buttons">
+            <%= button_to "New Customer", new_customer_path, class:"btn btn-gradient-success btn-rounded btn-fw", method: :get%>
+            <button id="import_button" class="btn btn-gradient-success btn-rounded btn-fw">Import File</button>
+            <input type="file" id="file_input" style="display:none;">
+            </div>
+
+            <div class="row mb-3 mt-3">
+              <div class="col-md-6">
+                <input type="text" id="searchInput" class="form-control" placeholder="Search...">
+              </div>
+            </div>
+            <h4 class="card-title">Recent Tickets</h4>
+            <div class="table-responsive scroll-table">
+              <table class="table">
+                <thead class="sticky-header">
+                  <tr>
+                    <th> MobileNo </th>
+                    <th> Name </th>
+                    <th> Address </th>
+                    <th> City </th>
+                    <th> Edit </th>
+                    <th> Delete </th>
+                  </tr>
+                </thead>
+                <tbody id="customerTable">
+                  <% @customers.each do |customer|%>
+                    <tr>
+                      <td><%= customer.mobile %></td>
+                      <td><%= customer.name %></td>
+                      <td><%= customer.address %></td>
+                      <td><%= customer.city %></td>
+                      <td>
+                        <%= button_to "Edit", edit_customer_path(customer), class:"btn btn-gradient-info btn-rounded btn-fw", method: :get%>
+                      </td>
+                      <td>
+                        <%= button_to "Delete", customer_path(customer), class:"btn btn-gradient-info btn-rounded btn-fw", method: :delete%>
+                      </td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+              <%= will_paginate @customers %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("searchInput").addEventListener("keyup", function() {
+    const searchText = this.value.toLowerCase();
+    const rows = document.getElementById("customerTable").getElementsByTagName("tr");
+    Array.from(rows).forEach(function(row) {
+      const cells = row.getElementsByTagName("td");
+      let found = false;
+      Array.from(cells).forEach(function(cell) {
+        const cellText = cell.textContent.toLowerCase();
+        if (cellText.indexOf(searchText) > -1) {
+          found = true;
+        }
+      });
+      if (found) {
+        row.style.display = "";
+      } else {
+        row.style.display = "none";
+      }
+    });
+  });
+  $(document).ready(function() {
+  $('#import_button').on('click', function() {
+    $('#file_input').trigger('click');
+  });
+
+  $('#file_input').on('change', function() {
+    var file = $(this)[0].files[0];
+    if (file) {
+      var formData = new FormData();
+      formData.append('file', file);
+      var csrfToken = $('meta[name="csrf-token"]').attr('content'); // Get CSRF token
+
+      $.ajax({
+        url: '/import_customers', // Change this to your import file route
+        type: 'POST',
+        dataType: 'script',
+        data: formData,
+        processData: false,
+        contentType: false,
+        headers: {
+          'X-CSRF-Token': csrfToken // Include CSRF token in headers
+        },
+        success: function(response) {
+          location.reload();
+        },
+        error: function(xhr, status, error) {
+          // Handle error here
+          console.error(xhr.responseText);
+        }
+      });
+    }
+  });
+});
+
+</script>
