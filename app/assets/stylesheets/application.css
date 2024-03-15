@@ -21471,3 +21471,7 @@ dl li {
     background: #b66dff;
     border-color: #b66dff;
   }
+
+.padding-class {
+    padding: 11px;
+}

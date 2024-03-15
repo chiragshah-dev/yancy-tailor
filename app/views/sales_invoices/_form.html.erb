@@ -55,30 +55,30 @@
 
     <table style="width: 100%; border: 0x; margin-left: 340px;" class="table">
       <tbody class="customerTable multiply-value-1">
-        <tr >
+        <tr class= "border border-white">
           <td></td>
           <td></td>
           <td></td>
           <td ></td>
-          <td ><%= form.label :advance_amount %>: <%= form.number_field :advance_amount, id:"advance_amount", required: true %></td>
+          <td ><%= form.label :advance_amount, class:"padding-class" %>: <%= form.number_field :advance_amount, id:"advance_amount", required: true %></td>
         </tr>
-        <tr >
+        <tr class= "border border-white">
           <td></td>
           <td></td>
           <td></td>
           <td ></td>
-          <td ><%= form.label :discount_amount %>: <%= form.number_field :discount_amount, id:"discount_amount" %></td>
+          <td ><%= form.label :discount_amount, class:"padding-class" %>: <%= form.number_field :discount_amount, id:"discount_amount" %></td>
         </tr>
-        <tr >
+        <tr class= "border border-white">
           <td></td>
           <td></td>
           <td></td>
           <td ></td>
           <td >
             <% if params[:action] == "edit" %>
-              <%= form.label :total_amount %>: <%= form.number_field :total_amount, id: "total_amount", value: @sales_invoice.total_amount.to_f, class: "pointer-events" %>
+              <%= form.label :total_amount, class:"padding-class" %>: <%= form.number_field :total_amount, id: "total_amount", value: @sales_invoice.total_amount.to_f, class: "pointer-events" %>
             <% else %>
-              <%= form.label "Total Amount" %>: <%= form.number_field :total_amount, id: "total_amount", value: "0.0", class: "pointer-events" %>
+              <%= form.label "Total Amount", class:"padding-class" %>: <%= form.number_field :total_amount, id: "total_amount", value: "0.0", class: "pointer-events" %>
             <% end %>
             </td>
         </tr>
