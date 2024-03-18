@@ -21460,6 +21460,11 @@ dl li {
     margin-top: 60px;
     color: green;
 }
+.flash.error {
+    margin-left: 504px;
+    margin-top: 60px;
+    color: red;
+}
 .pointer-events {
   pointer-events: none;
 }
