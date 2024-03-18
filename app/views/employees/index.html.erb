@@ -4,16 +4,16 @@
       <div class="col-12 grid-margin">
         <div class="card">
           <div class="card-body">
-            <%= button_to "New Employee", new_employee_path, class:"btn btn-gradient-success btn-rounded btn-fw", method: :get%>
+            <%= button_to "New Employee", new_employee_path, class:"btn btn-gradient-info btn-rounded btn-fw", method: :get%>
             <div class="row mb-3 mt-3">
-              <div class="col-md-6">
+              <div class="col-md-12">
                 <input type="text" id="searchInput" class="form-control" placeholder="Search...">
               </div>
             </div>
-            </br><h4 class="card-title">Recent Tickets</h4>
+            </br><h4 class="card-title">Employees</h4>
             <div class="table-responsive scroll-table">
               <table class="table">
-                <thead class="sticky-header">
+                <thead class="sticky-header btn-gradient-primary">
                   <tr>
                   <th> Id </th>
                   <th> Name </th>
@@ -43,10 +43,14 @@
                       <td><%= employee.home_phone %></td>
                       <td><%= employee.hiring_date %></td>
                       <td>
-                        <%= button_to "Edit", edit_employee_path(employee), class:"btn btn-gradient-info btn-rounded btn-fw", method: :get%>
+                        <%= button_to edit_employee_path(employee), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw" do %>
+                          <i class="mdi mdi-grease-pencil"></i>
+                        <% end %>
                       </td>
                       <td>
-                        <%= button_to "Delete", employee_path(employee), class:"btn btn-gradient-info btn-rounded btn-fw", method: :delete%>
+                        <%= button_to employee_path(employee), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw" do %>
+                          <i class="mdi mdi-delete"></i>
+                        <% end %>
                       </td>
                     </tr>
                   <% end %>

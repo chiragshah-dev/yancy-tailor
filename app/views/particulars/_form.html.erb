@@ -1,31 +1,31 @@
 <div class="card-body">
   <div class='row'>
-    <div class="form-group col-md-6">
+    <div class="form-group">
       <div>
-        <%= form.label :name, class: "form-label" %>
+        <%= form.label :name, class: "form-label mb-3" %>
         <%= form.text_field :name, class: "form-control", required: true %>
       </div>
-      <div class="measurement-fields">
+      <div class="measurement-fields mt-3">
       <% if params[:action] == "edit" %>
         <% @particular.measurement.each do |measurement_type| %>
           <div class="form-group">
-            <label for="measurement">Measurement</label>
-            <input type="text" value="<%= measurement_type %>" class="form-control measurement" name="particular[measurement][]" required>
-            <button type="button" class="btn btn-danger remove-measurement">Remove</button>
+            <label for="measurement" class="mb-3">Measurement</label>
+            <input type="text" value="<%= measurement_type %>" class="form-control measurement mb-3" name="particular[measurement][]" required>
+            <button type="button" class="btn btn-gradient-danger btn-rounded btn-fw remove-measurement">Remove</button>
           </div>
         <% end %>
       <% end %>
       </div>
     </div>
   </div>
-  <button type="button" class="btn btn-secondary add-measurement">Add Measurement</button>
-  <button type="submit" class="btn btn-primary">Submit</button>
+  <button type="button" class="btn btn-gradient-success btn-rounded btn-fw add-measurement">Add Measurement</button>
+  <button type="submit" class="btn btn-gradient-primary btn-rounded btn-fw">Submit</button>
 </div>
 
 <script>
   $(document).ready(function() {
     $('.add-measurement').click(function() {
-      $('.measurement-fields').append('<div class="form-group"><label for="measurement">Measurement</label><input type="text" class="form-control measurement" name="particular[measurement][]" required><button type="button" class="btn btn-danger remove-measurement">Remove</button></div>');
+      $('.measurement-fields').append('<div class="form-group"><label for="measurement" class="mb-3">Measurement</label><input type="text" class="form-control measurement mb-3" name="particular[measurement][]" required><button type="button" class="btn btn-gradient-danger btn-rounded btn-fw remove-measurement">Remove</button></div>');
     });
 
     // Remove dynamically added measurement field

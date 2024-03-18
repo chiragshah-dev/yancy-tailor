@@ -5039,11 +5039,15 @@ progress {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
-  border-radius: 2px;
+  border-radius: 20px;
   -webkit-transition: border-color 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
   transition: border-color 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
+}
+
+.form-select {
+  border-radius: 20px !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -8704,6 +8708,15 @@ fieldset:disabled .btn {
   color: #984a5a;
   background-color: #ffe5ea;
   border-color: #ffd8e0;
+  padding: 5px 7px;
+}
+
+.alert-error-message{
+  color: #984a5a;
+}
+
+.alert-success-message{
+  color: green;
 }
 
 .alert-danger .alert-link {
@@ -16179,7 +16192,6 @@ button:visited {
 
 a:focus,
 input:focus {
-  border-color: transparent;
   outline: none;
 }
 
@@ -17562,7 +17574,8 @@ code {
 }
 
 .btn.btn-fw {
-  min-width: 150px;
+  min-width: 85px;
+  padding: 15px !important;
 }
 
 .btn.btn-sm,
@@ -20058,6 +20071,7 @@ dl li {
   border-bottom-width: 1px;
   font-family: "ubuntu-medium", sans-serif;
   font-weight: initial;
+  font-size: 17px;
 }
 
 .table thead th i {
@@ -20263,6 +20277,7 @@ dl li {
   margin-right: 0;
   padding: .25rem 0;
   width: 100%;
+  background-color: white;
 }
 
 .navbar .navbar-brand-wrapper .navbar-brand:active,
@@ -20285,9 +20300,9 @@ dl li {
 }
 
 .navbar .navbar-brand-wrapper .navbar-brand.brand-logo-mini img {
-  width: calc(70px - 50px);
+  width: calc(90px - 50px);
   max-width: 100%;
-  height: 28px;
+  height: 43px;
   margin: auto;
 }
 
@@ -20896,7 +20911,7 @@ dl li {
   font-size: 1.125rem;
   line-height: 1;
   margin-left: auto;
-  color: #bba8bff5;
+  color: black;
 }
 
 .rtl .sidebar .nav .nav-item .nav-link i.menu-icon {
@@ -21100,7 +21115,7 @@ dl li {
 
 /* Layouts */
 .navbar.fixed-top+.page-body-wrapper {
-  padding-top: 70px;
+  padding-top: 140px;
 }
 
 @media (min-width: 992px) {
@@ -21351,7 +21366,7 @@ dl li {
 
 .scroll-table {
   height: 500px;
-  overflow: scroll;
+  overflow-y: scroll;
 }
 
 .sticky-header {
@@ -21359,7 +21374,6 @@ dl li {
   top: 0;
   left: 0;
   position: sticky;
-  background: #90caf9;
 }
 
 .link-class {
@@ -21409,12 +21423,12 @@ dl li {
 }
 
 .pagination .current {
-  color: black;
+  color: white;
   float: left;
   padding: 8px 16px;
   text-decoration: none;
   border: 1px solid #ddd;
-  background-color: blue;
+  background-color: #59a5e1;
 }
 
 .pagination .previous_page {
@@ -21446,7 +21460,6 @@ dl li {
     margin-top: 60px;
     color: green;
 }
-
 .pointer-events {
   pointer-events: none;
 }
@@ -21459,6 +21472,7 @@ dl li {
 
 .header-buttons {
   display: flex;
+  justify-content: space-between;
 }
 
 .row-calss {
@@ -21475,3 +21489,17 @@ dl li {
 .padding-class {
     padding: 11px;
 }
+
+input {
+  border: 1px solid #d9d9d9;
+  padding: 11px;
+  border-radius: 25px;
+  margin-right: 3px;
+  margin-left: 3px;
+}
+
+select#customer_particulars_particular {
+    padding: 0.94rem 1.375rem;
+}
+
+

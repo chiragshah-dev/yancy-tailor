@@ -28,7 +28,7 @@
     </div>
 
     <div style="padding-top: 15px;">
-      <div class="table-header">
+      <div class="table-header btn-gradient-primary">
         <div class="row">
           <div class="col row-calss">Particular</div>
           <div class="col row-calss">Qty</div>
@@ -41,16 +41,18 @@
         <table class="table">
           <tbody class="customerTable multiply-value-1">
             <tr>
-              <td><%= task_form.select :particular_id, options_for_select(@particulars.map{|o| [o.name, o.id]}), {}, {} %></td>
+              <td>
+                <%= task_form.select :particular, options_for_select(@particulars.map{|o| [o.name, o.id]}), { prompt: 'Select value' }, { class: "form-control form-select select-particulars select-particulars-drop",  style: "color: black; background-color: white; padding: 11px;" } %>
+                </td>
               <td><%= task_form.number_field :qty, step: 'any' , class:"multiply-value"%></td>
               <td><%= task_form.number_field :price, step: 'any' , class:"multiply-value"%></td>
               <td><%= task_form.number_field :amount, step: 'any', class:"multiply-value pointer-events" %></td>
-              <td><%= task_form.link_to_remove "Remove", class: "btn btn-primary", id: "remove-particular" %></td>
+              <td><%= task_form.link_to_remove "Remove", class: "btn btn-gradient-danger btn-rounded btn-fw", id: "remove-particular" %></td>
             </tr>
           </tbody>
         </table>
       <% end %>
-      <p><%= form.link_to_add "Add particular", :sales_invoice_items, class: "btn btn-primary" %></p>
+      <p><%= form.link_to_add "Add particular", :sales_invoice_items, class: "btn btn-gradient-success btn-rounded btn-fw mt-3" %></p>
     </div>
 
     <table style="width: 100%; border: 0x; margin-left: 340px;" class="table">
@@ -86,7 +88,7 @@
     </table>
     
   </div>
-  <button type="submit" class="btn btn-primary">Submit</button>
+  <button type="submit" class="btn btn-gradient-primary btn-rounded btn-fw">Submit</button>
 </div>
         
 

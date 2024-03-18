@@ -12,8 +12,8 @@
         <div class="card bg-gradient-danger card-img-holder text-white">
           <div class="card-body">
             <img src="assets/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
-            <h4 class="font-weight-normal mb-3">Today's Deleivery <i class="mdi mdi-chart-line mdi-24px float-right"></i>
-            </h4>
+            <h1 class="font-weight-normal mb-3 d-flex justify-content-between">Today's Deleivery <i class="mdi mdi-chart-line mdi-24px float-right"></i>
+            </h1>
             <h2 class="mb-5"><%= @today_count %></h2>
           </div>
         </div>
@@ -22,8 +22,8 @@
         <div class="card bg-gradient-info card-img-holder text-white">
           <div class="card-body">
             <img src="assets/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
-            <h4 class="font-weight-normal mb-3">Total Customer <i class="mdi mdi-bookmark-outline mdi-24px float-right"></i>
-            </h4>
+            <h1 class="font-weight-normal mb-3 d-flex justify-content-between">Total Customer <i class="mdi mdi-bookmark-outline mdi-24px float-right"></i>
+            </h1>
             <h2 class="mb-5"><%= @customers_count %></h2>
           </div>
         </div>
@@ -32,8 +32,8 @@
         <div class="card bg-gradient-success card-img-holder text-white">
           <div class="card-body">
             <img src="assets/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
-            <h4 class="font-weight-normal mb-3">Month's Order <i class="mdi mdi-diamond mdi-24px float-right"></i>
-            </h4>
+            <h1 class="font-weight-normal mb-3 d-flex justify-content-between">Month's Order <i class="mdi mdi-diamond mdi-24px float-right"></i>
+            </h1>
             <h2 class="mb-5"><%= @month_count %></h2>
           </div>
         </div>
@@ -44,19 +44,19 @@
       <div class="col-lg-6 grid-margin stretch-card">
         <div class="card">
           <div class="card-body">
-            <div style="padding: 8px 0px 14px 0;">
+            <div class="d-flex align-items-center justify-content-between pb-4">
                 <%= label_tag 'From Date:' %>
                 <%= date_field_tag :from_date, DateTime.now.strftime("%d/%m/%Y"), id: 'start-date'  %>
 
                 <%= label_tag 'To Date:' %>
                 <%= date_field_tag :to_date, DateTime.now.strftime("%d/%m/%Y"), id: 'end-date'  %>
 
-                <%= submit_tag 'Search', id:"search_date" %>
+                <%= submit_tag 'Search', id:"search_date", class:"btn btn-gradient-dark btn-rounded btn-fw" %>
             </div>
             <h4 class="card-title">Deleivery Status</h4>
             <div class="table-responsive scroll-table">
               <table class="table">
-                <thead class="sticky-header">
+                <thead class="sticky-header btn-gradient-primary">
                   <tr>
                     <th>Name</th>
                     <th>Mobile</th>
@@ -84,19 +84,19 @@
       <div class="col-lg-6 grid-margin stretch-card">
         <div class="card">
           <div class="card-body">
-            <div style="padding: 8px 0px 14px 0;">
+            <div class="d-flex align-items-center justify-content-between pb-4">
               <%= label_tag 'From Date:' %>
               <%= date_field_tag :from_date, DateTime.now.strftime("%d/%m/%Y"), id: 'sales_start-date'  %>
 
               <%= label_tag 'To Date:' %>
               <%= date_field_tag :to_date, DateTime.now.strftime("%d/%m/%Y"), id: 'sales_end-date'  %>
 
-              <%= submit_tag 'Search', id:"sales_search_date" %>
+              <%= submit_tag 'Search', id:"sales_search_date", class:"btn btn-gradient-dark btn-rounded btn-fw" %>
             </div>
             <h4 class="card-title">Total Sales Order</h4>
             <div class="table-responsive scroll-table">
               <table class="table table-hover ">
-                <thead class="sticky-header">
+                <thead class="sticky-header btn-gradient-primary">
                   <tr>
                     <th>Name</th>
                     <th>Date</th>

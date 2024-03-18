@@ -5,20 +5,20 @@
         <div class="card">
           <div class="card-body">
             <div class="header-buttons">
-            <%= button_to "New Customer", new_customer_path, class:"btn btn-gradient-success btn-rounded btn-fw", method: :get%>
-            <button id="import_button" class="btn btn-gradient-success btn-rounded btn-fw">Import File</button>
+            <%= button_to "New Customer", new_customer_path, class:"btn btn-gradient-info btn-rounded btn-fw", method: :get%>
+            <button id="import_button" class="btn btn-gradient-info btn-rounded btn-fw">Import File</button>
             <input type="file" id="file_input" style="display:none;">
             </div>
 
             <div class="row mb-3 mt-3">
-              <div class="col-md-6">
+              <div class="col-md-12">
                 <input type="text" id="searchInput" class="form-control" placeholder="Search...">
               </div>
             </div>
-            <h4 class="card-title">Recent Tickets</h4>
+            <h4 class="card-title">Customers</h4>
             <div class="table-responsive scroll-table">
               <table class="table">
-                <thead class="sticky-header">
+                <thead class="sticky-header btn-gradient-primary">
                   <tr>
                     <th> MobileNo </th>
                     <th> Name </th>
@@ -36,15 +36,19 @@
                       <td><%= customer.address %></td>
                       <td><%= customer.city %></td>
                       <td>
-                        <%= button_to "Edit", edit_customer_path(customer), class:"btn btn-gradient-info btn-rounded btn-fw", method: :get%>
+                        <%= button_to edit_customer_path(customer), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw" do %>
+                          <i class="mdi mdi-grease-pencil"></i>
+                        <% end %>
                       </td>
                       <td>
-                        <%= button_to "Delete", customer_path(customer), class:"btn btn-gradient-info btn-rounded btn-fw", method: :delete%>
+                        <%= button_to customer_path(customer), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw" do %>
+                          <i class="mdi mdi-delete"></i>
+                        <% end %>
                       </td>
                     </tr>
                   <% end %>
                 </tbody>
-              </table>
+              </table></br>
               <%= will_paginate @customers %>
             </div>
           </div>

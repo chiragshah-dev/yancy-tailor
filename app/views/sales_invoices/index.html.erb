@@ -4,16 +4,16 @@
       <div class="col-12 grid-margin">
         <div class="card">
           <div class="card-body">
-            <%= button_to "New sales_invoice", new_sales_invoice_path, class:"btn btn-gradient-success btn-rounded btn-fw ", method: :get%>
+            <%= button_to "New Sales Invoice", new_sales_invoice_path, class:"btn btn-gradient-info btn-rounded btn-fw", method: :get%>
             <div class="row mb-3 mt-3">
-              <div class="col-md-6">
+              <div class="col-md-12">
                 <input type="text" id="searchInput" class="form-control" placeholder="Search...">
               </div>
             </div>
-            </br><h4 class="card-title">Recent Tickets</h4>
+            </br><h4 class="card-title">Sales Invoices</h4>
             <div class="table-responsive scroll-table">
               <table class="table">
-                <thead class="sticky-header">
+                <thead class="sticky-header btn-gradient-primary">
                   <tr>
                   <th> Id </th>
                   <th> Invoice Number </th>
@@ -46,13 +46,20 @@
                         <% end %>
                       </td>
                       <td>
-                        <%= button_to "Edit", edit_sales_invoice_path(sales_invoice), class:"btn btn-gradient-info btn-rounded btn-fw", method: :get%>
+                        <%= button_to edit_sales_invoice_path(sales_invoice), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw" do %>
+                          <i class="mdi mdi-grease-pencil"></i>
+                        <% end %>
                       </td>
                       <td>
-                        <%= button_to "Delete", sales_invoice_path(sales_invoice), class:"btn btn-gradient-info btn-rounded btn-fw", method: :delete%>
+                        <%= button_to sales_invoice_path(sales_invoice), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw" do %>
+                          <i class="mdi mdi-delete"></i>
+                        <% end %>
                       </td>
                       <td>
-                        <%= link_to "Print", generate_pdf_path(id: sales_invoice.id, format: :pdf), target: "_blank", class: "btn btn-gradient-info btn-rounded btn-fw" %>
+                        <%= link_to generate_pdf_path(id: sales_invoice.id, format: :pdf), target: "_blank", class: "btn btn-gradient-secondary btn-rounded btn-fw" do %>
+                          <i class="mdi mdi-printer"></i>
+                        <% end %>
+
                       </td>
                     </tr>
                   <% end %>

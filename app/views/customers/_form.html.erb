@@ -1,51 +1,50 @@
 <div class="card-body">
   <div class='row'>
-    <div class="col-sm-6">
-      <%= form.label :name, class: "form-label" %>
+    <div class="col-sm-6 mb-3">
+      <%= form.label :name, class: "form-label mb-2" %>
       <%= form.text_field :name, class: "form-control", required: true %>
     </div>
-    <div class="col-sm-6">
-      <%= form.label :mobile, class: "form-label" %>
+    <div class="col-sm-6 mb-3">
+      <%= form.label :mobile, class: "form-label mb-3" %>
       <%= form.number_field :mobile, class: "form-control", required: true %>
     </div>
-    <div class="col-sm-6">
-      <%= form.label :address, class: "form-label" %>
+    <div class="col-sm-6 mb-3">
+      <%= form.label :address, class: "form-label mb-3" %>
       <%= form.text_field :address, class: "form-control", required: true %>
     </div>
-    <div class="col-sm-6">
-      <%= form.label :city, class: "form-label" %>
+    <div class="col-sm-6 mb-3">
+      <%= form.label :city, class: "form-label mb-3" %>
       <%= form.text_field :city, class: "form-control", required: true %>
     </div>
-    <div class="col-sm-6">
-      <%= form.label :state, class: "form-label" %>
+    <div class="col-sm-6 mb-3">
+      <%= form.label :state, class: "form-label mb-3" %>
       <%= form.text_field :state, class: "form-control", required: true %>
     </div>
-    <div class="col-sm-6">
-      <%= form.label :country, class: "form-label" %>
+    <div class="col-sm-6 mb-3">
+      <%= form.label :country, class: "form-label mb-3" %>
       <%= form.text_field :country, class: "form-control", required: true %>
     </div>
-    <div class="col-sm-6">
-      <%= form.label :alternative_mobile, class: "form-label" %>
+    <div class="col-sm-6 mb-3">
+      <%= form.label :alternative_mobile, class: "form-label mb-3" %>
       <%= form.number_field :alternative_mobile, class: "form-control"%>
     </div>
 
     <%= form.fields_for :particulars do |f| %>
-      <div class="col-lg-6">
-        <%= f.label :particular %>
-        <%= f.select :particular, options_for_select(@particulars.map{|o| [o.name, o.id]}), { prompt: 'Select value' }, { class: "form-control select-particulars",  style: "color: black; background-color: white;" } %>
+      <div class="col-lg-6 mb-3">
+        <%= f.label :particular, class:"form-label mb-3" %>
+        <%= f.select :particular, options_for_select(@particulars.map{|o| [o.name, o.id]}), { prompt: 'Select value' }, { class: "form-control form-select select-particulars",  style: "color: black; background-color: white;" } %>
       </div>
     <% end %>
-
-    <div class="col-sm-4">
+    <div class="col-sm-12">
       <% if params[:action] == "edit" %>
         <% @ids = @customer.customer_particulars.pluck(:particular_id)%>
         <% customers_particulars = Particular.find(@ids)%>
         <% particulars = @particulars - customers_particulars %>
         <% particulars.each do |particular| %>
-          <div id="<%= particular.id %>_particular" class="particular col-sm-6 d-none">
+          <div id="<%= particular.id %>_particular" class="particular col-sm-12 d-none">
             <% particular.measurement.each do |measurement| %>
-              <div class="col-sm-6">
-                <label><%= measurement %>:</label>
+              <div class="col-sm-12 mb-3">
+                <label class="form-label mb-3" ><%= measurement %></label>
                 <input type="number" name="<%= particular.name %>_<%= measurement %>" class="form-control">
             </div>
             <% end %>
@@ -53,10 +52,10 @@
         <% end %>
         <% customers_particulars.each do |particular| %>
           <% customer_particular = @customer.customer_particulars.find_by(particular_id: particular.id)%>
-          <div id="<%= particular.id %>_particular" class="particular col-sm-6 d-none">
+          <div id="<%= particular.id %>_particular" class="particular col-sm-12 d-none">
             <% particular.measurement.each do |measurement| %>
-              <div class="col-sm-6">
-                <label><%= measurement %>:</label>
+              <div class="col-sm-12 mb-3">
+                <label class="form-label mb-3" ><%= measurement %></label>
                 <input type="number" name="<%= particular.name %>_<%= measurement %>" value="<%= customer_particular.particular_detail[measurement.to_s]%>" class="form-control">
             </div>
             <% end %>
@@ -64,10 +63,10 @@
         <% end %>
       <% else %>
         <% @particulars.each do |particular| %>
-          <div id="<%= particular.id %>_particular" class="particular col-sm-6 d-none">
+          <div id="<%= particular.id %>_particular" class="particular col-sm-12 d-none">
             <% particular.measurement.each do |measurement| %>
-              <div class="col-sm-6">
-                <label><%= measurement %>:</label>
+              <div class="col-sm-12 mb-3">
+                <label class="form-label mb-3"><%= measurement %></label>
                 <input type="number" name="<%= particular.name %>_<%= measurement %>" class="form-control">
             </div>
             <% end %>
@@ -80,7 +79,7 @@
     <input type="hidden" name="particulars_ids" id="particulars_name" value="<%= @ids %>" autocomplete="off">
 
   </div>
-  <button type="submit" class="btn btn-primary">Submit</button>
+  <button type="submit" class="btn btn-gradient-primary btn-rounded btn-fw mt-3">Submit</button>
 </div>
 
 

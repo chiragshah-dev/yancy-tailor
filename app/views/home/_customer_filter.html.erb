@@ -4,5 +4,6 @@
     <td><%= delivery_status.customer&.mobile %></td>
     <td><%= delivery_status.delievery_date.strftime("%d-%m-%Y") %></td>
     <td><%= delivery_status.total_amount %></td>
+    <td><%= delivery_status.invoice_number %></td>
   </tr>
 <% end %>

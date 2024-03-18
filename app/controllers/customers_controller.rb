@@ -13,22 +13,22 @@ class CustomersController < ApplicationController
   end
 
   def create
-    @customers = CustomerService.create(customer_params)
-    if params[:particulars_ids].present?
-      particulars = Particular.find(JSON.parse(params[:particulars_ids]))
-      particulars.each do |particular|
-        @customer_particulars = @customers.customer_particulars.new(particular_id: particular.id)
-        measurement_hash = Hash.new
-        particular.measurement.each do |measurement|
-          measurement_hash["#{measurement}"] = params[:"#{particular.name}_#{measurement}"]
+    @customer = Customer.new(customer_params)
+    if @customer.save
+      if params[:particulars_ids].present?
+        particulars = Particular.find(JSON.parse(params[:particulars_ids]))
+        particulars.each do |particular|
+          @customer_particulars = @customer.customer_particulars.new(particular_id: particular.id)
+          measurement_hash = Hash.new
+          particular.measurement.each do |measurement|
+            measurement_hash["#{measurement}"] = params[:"#{particular.name}_#{measurement}"]
+          end
+          @customer_particulars.particular_detail = measurement_hash
         end
-        @customer_particulars.particular_detail = measurement_hash
       end
-    end
-    if @customers.save
       redirect_to customers_path, notice: "Customer created successfully"
     else
-      redirect_back(fallback_location: root_path, flash: { error: @customers.errors.full_messages.join(', ') } )
+      redirect_back(fallback_location: root_path, flash: { error: @customer.errors.full_messages.join(', ') } )
     end
   end
 

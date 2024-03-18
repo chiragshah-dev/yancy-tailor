@@ -4,11 +4,11 @@
       <div class="col-12 grid-margin">
         <div class="card">
           <div class="card-body">
-            <%= button_to "New Particular", new_particular_path, class:"btn btn-gradient-success btn-rounded btn-fw", method: :get%>
-            </br><h4 class="card-title">Recent Tickets</h4>
+            <%= button_to "New Particular", new_particular_path, class:"btn btn-gradient-info btn-rounded btn-fw", method: :get%>
+            </br><h4 class="card-title">Particulars</h4>
             <div class="table-responsive scroll-table">
               <table class="table">
-                <thead class="sticky-header">
+                <thead class="sticky-header btn-gradient-primary">
                   <tr>
                   <th> Id </th>
                   <th> Name </th>
@@ -22,10 +22,14 @@
                       <td><%= particular.id %></td>
                       <td><%= particular.name %></td>
                       <td>
-                        <%= button_to "Edit", edit_particular_path(particular), class:"btn btn-gradient-info btn-rounded btn-fw", method: :get%>
+                        <%= button_to edit_particular_path(particular), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw" do %>
+                          <i class="mdi mdi-grease-pencil"></i>
+                        <% end %>
                       </td>
                       <td>
-                        <%= button_to "Delete", particular_path(particular), class:"btn btn-gradient-info btn-rounded btn-fw", method: :delete%>
+                        <%= button_to particular_path(particular), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw" do %>
+                          <i class="mdi mdi-delete"></i>
+                        <% end %>
                       </td>
                     </tr>
                   <% end %>

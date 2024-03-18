@@ -4,4 +4,7 @@ class Customer < ApplicationRecord
   accepts_nested_attributes_for :customer_particulars, allow_destroy: true
 
   has_many :sales_invoices
+  validates :mobile, presence: true
+  validates :mobile, format: { with: /\A(\+\d{1,3})?\d{10}\z/, message: "should be a valid phone number" }
+
 end
