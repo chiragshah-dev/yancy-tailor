@@ -32,7 +32,7 @@
     <%= form.fields_for :particulars do |f| %>
       <div class="col-lg-6 mb-3">
         <%= f.label :particular, class:"form-label mb-3" %>
-        <%= f.select :particular, options_for_select(@particulars.map{|o| [o.name, o.id]}), { prompt: 'Select value' }, { class: "form-control form-select select-particulars",  style: "color: black; background-color: white;" } %>
+        <%= f.select :particular, options_for_select(@particulars.map{|o| [o.name, o.id]}), { prompt: 'Select value' }, { class: "form-control form-select select-particulars", style: "color: black; background-color: white;" } %>
       </div>
     <% end %>
     <div class="col-sm-12">

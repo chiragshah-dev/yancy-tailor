@@ -39,7 +39,7 @@
 <script>
   $(document).ready(function() {
     $('.add-measurement').click(function() {
-      $('.measurement-fields').prepend('<div class="form-group"><label for="measurement" class="mb-3">Measurement</label><div class="d-flex"><input type="text" class="form-control measurement me-2" name="particular[measurement][]"><button type="button" class="btn btn-gradient-danger btn-rounded btn-fw remove-measurement round-circle"><i class="fa fa-trash" aria-hidden="true"></i></button></div></div>');
+      $('.measurement-fields').append('<div class="form-group"><label for="measurement" class="mb-3">Measurement</label><div class="d-flex"><input type="text" class="form-control measurement me-2" name="particular[measurement][]"><button type="button" class="btn btn-gradient-danger btn-rounded btn-fw remove-measurement round-circle"><i class="fa fa-trash" aria-hidden="true"></i></button></div></div>');
     });
 
     // Remove dynamically added measurement field
