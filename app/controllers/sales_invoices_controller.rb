@@ -15,7 +15,7 @@ class SalesInvoicesController < ApplicationController
     def create
         @sales_invoice = SalesInvoice.new(sales_invoices_params)
         if @sales_invoice.save
-            redirect_to sales_invoices_path, notice: "employee created successfully"
+            redirect_to sales_invoices_path, notice: "Invoice created successfully"
         else
             redirect_back(fallback_location: root_path, flash: { error: @sales_invoice.errors.full_messages.join(', ') } )
         end
@@ -26,7 +26,7 @@ class SalesInvoicesController < ApplicationController
 
     def update
         if @sales_invoice.update(sales_invoices_params)
-          redirect_to sales_invoices_path, notice: "sales invoice updated successfully"
+          redirect_to sales_invoices_path, notice: "Invoice updated successfully"
         else
           redirect_back(fallback_location: root_path, flash: { error: @sales_invoice.errors.full_messages.join(', ') } )
         end
@@ -34,7 +34,7 @@ class SalesInvoicesController < ApplicationController
 
     def destroy
         @sales_invoice.destroy
-        redirect_to sales_invoices_path, notice: "Sales Invoices deleted successfully"
+        redirect_to sales_invoices_path, notice: "Invoice deleted successfully"
     end
 
     def customers_list

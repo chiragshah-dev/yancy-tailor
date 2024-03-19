@@ -21402,6 +21402,11 @@ dl li {
   border: 1px solid #ddd;
 }
 
+.pagination a, .pagination em, .pagination span {
+  border-radius: 22px !important;
+  margin-left: 5px;
+}
+
 .pagination a.active {
   background-color: #4CAF50;
   color: white;
@@ -21471,8 +21476,9 @@ dl li {
 
 
 .back-button {
-    margin-top: 41px;
-    margin-left: 38px;
+  margin-top: 41px;
+  margin-left: 38px;
+  align-items: center;
 }
 
 .header-buttons {
@@ -21504,7 +21510,27 @@ input {
 }
 
 select#customer_particulars_particular {
-    padding: 0.94rem 1.375rem;
+  padding: 0.94rem 1.375rem;
+}
+.half-input{
+  width: 80%;
 }
 
+.add-measurement i {
+  font-size: 18px;
+}
 
+.round-circle {
+  min-width: 48px !important;
+}
+
+.required {
+  color: red;
+  margin-left: 4px;
+}
+
+.particular {
+  background-color: #e2e2e2;
+  padding: 42px;
+  border-radius: 25px;
+}

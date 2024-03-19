@@ -27,23 +27,6 @@
                 <%= f.label :password_confirmation %><br />
                 <%= f.password_field :password_confirmation, autocomplete: "current-password", class:"form-control form-control-lg", required: true %>
               </div>
-
-              <div class="form-group">
-                <label>Company Name</label></br>
-                <input type="text" name="company_name", value="<%= f.object.company.name%>", class="form-control form-control-lg">
-              </div>
-              <div class="form-group">
-                <label>Company Mobile</label></br>
-                <input type="number" name="company_mobile", value="<%= f.object.company.mobile%>", class="form-control form-control-lg">
-              </div>
-              <div class="form-group">
-                <label>Company Email</label></br>
-                <input type="text" name="company_email", value="<%= f.object.company.email%>", class="form-control form-control-lg">
-              </div>
-              <div class="form-group">
-                <label>Company Address</label></br>
-                <input type="text" name="company_address", value="<%= f.object.company.address%>", class="form-control form-control-lg">
-              </div>
               
               <div class="form-group">
                 <%= f.label :logo %><br />

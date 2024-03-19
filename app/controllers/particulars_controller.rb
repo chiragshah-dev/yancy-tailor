@@ -10,7 +10,7 @@ class ParticularsController < ApplicationController
   def create
     @particular = ParticularService.create(particular_params)
     if @particular
-      redirect_to particulars_path, notice: "particular created successfully"
+      redirect_to particulars_path, notice: "Particular created successfully"
     else
       redirect_back(fallback_location: root_path, flash: { error: @particular.errors.full_messages.join(', ') } )
     end
@@ -24,7 +24,7 @@ class ParticularsController < ApplicationController
     particular = ParticularService.set_particular(params)
     @particular = ParticularService.update(particular_params, particular)
     if @particular
-      redirect_to particulars_path, notice: "particular updated successfully"
+      redirect_to particulars_path, notice: "Particular updated successfully"
     else
       redirect_back(fallback_location: root_path, flash: { error: @particular.errors.full_messages.join(', ') } )
     end
@@ -38,9 +38,9 @@ class ParticularsController < ApplicationController
     particular = ParticularService.set_particular(params)
     @particular = ParticularService.destroy(particular)
     if @particular
-      redirect_to particulars_path, notice: "particular deleted successfully"
+      redirect_to particulars_path, notice: "Particular deleted successfully"
     else
-      redirect_to particulars_path, notice: "particular can't be deleted"
+      redirect_to particulars_path, notice: "Particular can't be deleted"
     end
   end
 

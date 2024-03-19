@@ -1,53 +1,56 @@
 <div class="card-body">
   <div class='row'>
-    <div class="col-lg-6">
-        <%= form.label "Customer Number", class: "form-label" %>
-        <input type="number" id="customer_search" class="form-control" value="<%= @sales_invoice.customer_id.present? ? @sales_invoice.customer.mobile : "" %>">
+    <div class="col-lg-6 mb-3">
+        <%= form.label "Customer Number", class: "form-label mb-3" %><span class="required">*</span>
+        <input type="number" id="customer_search" class="form-control" value="<%= @sales_invoice.customer_id.present? ? @sales_invoice.customer.mobile : "Search customer" %>">
         <%= form.hidden_field :customer_id, id: 'selected_customer_id' %>
         <ul id="autocomplete-results_cities" class="autocomplete-results border-0 rounded me-2 mt-1"></ul>
     </div>
-    <div class="col-lg-6">
-        <%= form.label "Customer Name", class: "form-label" %>
+    <div class="col-lg-6 mb-3">
+        <%= form.label "Customer Name", class: "form-label mb-3" %>
         <input type="text" id="customer_name" class="form-control" value="<%= @sales_invoice.customer_id.present? ? @sales_invoice.customer.name : "" %>">
     </div>
-    <div class="col-lg-6">
-        <%= form.label :invoice_number, class: "form-label" %>
+    <div class="col-lg-6 mb-3">
+        <%= form.label :invoice_number, class: "form-label mb-3" %>
         <%= form.text_field :invoice_number, class: "form-control pointer-events", required: true %>
     </div>
-    <div class="col-lg-6">
-        <%= form.label :bill_date, class: "form-label" %>
+    <div class="col-lg-6 mb-3">
+        <%= form.label :bill_date, class: "form-label mb-3" %><span class="required">*</span>
         <%= form.date_field :bill_date, class: "form-control", required: true %>
     </div>
-    <div class="col-lg-6">
-        <%= form.label :trial_date, class: "form-label" %>
+    <div class="col-lg-6 mb-3">
+        <%= form.label :trial_date, class: "form-label mb-3" %><span class="required">*</span>
         <%= form.date_field :trial_date, class: "form-control", required: true %>
     </div>
-    <div class="col-lg-6">
-        <%= form.label :delievery_date, class: "form-label" %>
+    <div class="col-lg-6 mb-3">
+        <%= form.label :delievery_date, class: "form-label mb-3" %><span class="required">*</span>
         <%= form.date_field :delievery_date, class: "form-control", required: true %>
     </div>
 
     <div style="padding-top: 15px;">
       <div class="table-header btn-gradient-primary">
         <div class="row">
+          <div class="col row-calss">Action</div>
           <div class="col row-calss">Particular</div>
           <div class="col row-calss">Qty</div>
           <div class="col row-calss">Price</div>
           <div class="col row-calss">Amount</div>
-          <div class="col row-calss">Action</div>
         </div>
       </div>
       <%= form.fields_for :sales_invoice_items do |task_form| %>
         <table class="table">
           <tbody class="customerTable multiply-value-1">
             <tr>
+              <td><%= task_form.link_to_remove class: "btn btn-gradient-danger btn-rounded btn-fw", id: "remove-particular" do %>
+                <i class="fa fa-trash" aria-hidden="true"></i>
+              <% end %>
+              </td>
               <td>
-                <%= task_form.select :particular, options_for_select(@particulars.map{|o| [o.name, o.id]}), { prompt: 'Select value' }, { class: "form-control form-select select-particulars select-particulars-drop",  style: "color: black; background-color: white; padding: 11px;" } %>
+                <%= task_form.select :particular_id, options_for_select(@particulars.map{|o| [o.name, o.id]}), { }, { class: "form-control form-select select-particulars",  style: "color: black; background-color: white; padding: 11px;" } %>
                 </td>
               <td><%= task_form.number_field :qty, step: 'any' , class:"multiply-value"%></td>
               <td><%= task_form.number_field :price, step: 'any' , class:"multiply-value"%></td>
               <td><%= task_form.number_field :amount, step: 'any', class:"multiply-value pointer-events" %></td>
-              <td><%= task_form.link_to_remove "Remove", class: "btn btn-gradient-danger btn-rounded btn-fw", id: "remove-particular" %></td>
             </tr>
           </tbody>
         </table>
@@ -62,7 +65,7 @@
           <td></td>
           <td></td>
           <td ></td>
-          <td ><%= form.label :advance_amount, class:"padding-class" %>: <%= form.number_field :advance_amount, id:"advance_amount", required: true %></td>
+          <td ><%= form.label :advance_amount, class:"padding-class" %>: <%= form.number_field :advance_amount, id:"advance_amount" %></td>
         </tr>
         <tr class= "border border-white">
           <td></td>
@@ -89,13 +92,13 @@
     
   </div>
   <button type="submit" class="btn btn-gradient-primary btn-rounded btn-fw">Submit</button>
+  <%= link_to "Cancel", sales_invoices_path, class: "btn btn-gradient-success btn-rounded btn-fw", id: "cancel-button"%>
 </div>
         
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
   $(document).ready(function() {
-
     $(document).on("click", "#remove-particular", function() {
       var row = $(this).closest('tr');
       var privious_amount = parseFloat(row.find('[name$="[amount]"]').val()) || 0;

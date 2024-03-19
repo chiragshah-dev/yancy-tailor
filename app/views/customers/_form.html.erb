@@ -1,28 +1,28 @@
 <div class="card-body">
   <div class='row'>
     <div class="col-sm-6 mb-3">
-      <%= form.label :name, class: "form-label mb-2" %>
+      <%= form.label :name, class: "form-label mb-2" %><span class="required">*</span>
       <%= form.text_field :name, class: "form-control", required: true %>
     </div>
     <div class="col-sm-6 mb-3">
-      <%= form.label :mobile, class: "form-label mb-3" %>
+      <%= form.label :mobile, class: "form-label mb-3" %><span class="required">*</span>
       <%= form.number_field :mobile, class: "form-control", required: true %>
     </div>
     <div class="col-sm-6 mb-3">
       <%= form.label :address, class: "form-label mb-3" %>
-      <%= form.text_field :address, class: "form-control", required: true %>
+      <%= form.text_field :address, class: "form-control"%>
     </div>
     <div class="col-sm-6 mb-3">
       <%= form.label :city, class: "form-label mb-3" %>
-      <%= form.text_field :city, class: "form-control", required: true %>
+      <%= form.text_field :city, class: "form-control"%>
     </div>
     <div class="col-sm-6 mb-3">
       <%= form.label :state, class: "form-label mb-3" %>
-      <%= form.text_field :state, class: "form-control", required: true %>
+      <%= form.text_field :state, class: "form-control"%>
     </div>
     <div class="col-sm-6 mb-3">
       <%= form.label :country, class: "form-label mb-3" %>
-      <%= form.text_field :country, class: "form-control", required: true %>
+      <%= form.text_field :country, class: "form-control"%>
     </div>
     <div class="col-sm-6 mb-3">
       <%= form.label :alternative_mobile, class: "form-label mb-3" %>
@@ -80,6 +80,7 @@
 
   </div>
   <button type="submit" class="btn btn-gradient-primary btn-rounded btn-fw mt-3">Submit</button>
+  <%= link_to "Cancel", customers_path, class: "btn btn-gradient-success btn-rounded btn-fw mt-3", id: "cancel-button"%>
 </div>
 
 

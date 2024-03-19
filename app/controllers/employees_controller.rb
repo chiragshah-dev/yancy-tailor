@@ -11,7 +11,7 @@ class EmployeesController < ApplicationController
   def create
     @employee = EmployeeService.create(employee_params)
     if @employee
-      redirect_to employees_path, notice: "employee created successfully"
+      redirect_to employees_path, notice: "Employee created successfully"
     else
       redirect_back(fallback_location: root_path, flash: { error: @employee.errors.full_messages.join(', ') } )
     end
@@ -25,7 +25,7 @@ class EmployeesController < ApplicationController
     employee = EmployeeService.set_employee(params)
     @employee = EmployeeService.update(employee_params, employee)
     if @employee
-      redirect_to employees_path, notice: "employee updated successfully"
+      redirect_to employees_path, notice: "Employee updated successfully"
     else
       redirect_back(fallback_location: root_path, flash: { error: @employee.errors.full_messages.join(', ') } )
     end
@@ -38,7 +38,7 @@ class EmployeesController < ApplicationController
   def destroy
     employee = EmployeeService.set_employee(params)
     @employee = EmployeeService.destroy(employee)
-    redirect_to employees_path, notice: "employee deleted successfully"
+    redirect_to employees_path, notice: "Employee deleted successfully"
   end
 
   private

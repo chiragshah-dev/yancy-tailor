@@ -23,10 +23,7 @@
                   <th> Advance Amount </th>
                   <th> Discount Amount </th>
                   <th> Total Amount </th>
-                  <th> Payment </th>
-                  <th> Edit </th>
-                  <th> Delete </th>
-                  <th> Print </th>
+                  <th class="d-flex justify-content-end"> Action </th>
                   </tr>
                 </thead>
                 <tbody id="customerTable">
@@ -41,25 +38,23 @@
                       <td><%= sales_invoice.discount_amount.to_f %></td>
                       <td><%= sales_invoice.total_amount.to_f %></td>
                       <td>
-                        <% if sales_invoice.total_amount.to_f > 0 %>
-                          <%= link_to "Payment", new_customer_payment_path(id: sales_invoice.id), class: "btn btn-gradient-info btn-rounded btn-fw" %>
-                        <% end %>
-                      </td>
-                      <td>
-                        <%= button_to edit_sales_invoice_path(sales_invoice), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw" do %>
-                          <i class="mdi mdi-grease-pencil"></i>
-                        <% end %>
-                      </td>
-                      <td>
-                        <%= button_to sales_invoice_path(sales_invoice), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw" do %>
-                          <i class="mdi mdi-delete"></i>
-                        <% end %>
-                      </td>
-                      <td>
-                        <%= link_to generate_pdf_path(id: sales_invoice.id, format: :pdf), target: "_blank", class: "btn btn-gradient-secondary btn-rounded btn-fw" do %>
-                          <i class="mdi mdi-printer"></i>
-                        <% end %>
-
+                        <div class="d-flex justify-content-end">
+                          <% if sales_invoice.total_amount.to_f > 0 %>
+                            <%= link_to "Payment", new_customer_payment_path(id: sales_invoice.id), class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2" %>
+                          <% end %>
+                        
+                          <%= button_to edit_sales_invoice_path(sales_invoice), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2" do %>
+                            <i class="mdi mdi-grease-pencil"></i>
+                          <% end %>
+                        
+                          <%= button_to sales_invoice_path(sales_invoice), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw round-circle me-2" do %>
+                            <i class="mdi mdi-delete"></i>
+                          <% end %>
+                        
+                          <%= link_to generate_pdf_path(id: sales_invoice.id, format: :pdf), target: "_blank", class: "btn btn-gradient-secondary btn-rounded btn-fw round-circle" do %>
+                            <i class="mdi mdi-printer"></i>
+                          <% end %>
+                        </div>
                       </td>
                     </tr>
                   <% end %>

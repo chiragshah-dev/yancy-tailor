@@ -3,7 +3,13 @@
     <div class="row">
       <div class="col-12 grid-margin">
         <div class="card"> 
-          <%= button_to "Back", sales_invoices_path, class:"btn btn-gradient-success btn-rounded btn-fw back-button", method: :get%>
+          <div class="d-flex back-button">
+            <%= button_to sales_invoices_path, method: :get, class: "btn btn-gradient-success btn-rounded btn-fw round-circle" do %>
+              <i class="fa fa-long-arrow-left" aria-hidden="true"></i>
+            <% end %>
+            <h4 class="ms-2 mb-0">New Sales Invoice</h4>
+          </div>
+          
           <%= nested_form_for @sales_invoice, url: sales_invoices_path, local: true, method: (@sales_invoice.persisted? ? :patch : :post), multipart: true do |form| %>
             <%= render 'form', sales_invoice: @sales_invoice, form: form %>
           <% end %>

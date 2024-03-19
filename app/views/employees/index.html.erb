@@ -25,8 +25,7 @@
                   <th> Status </th>
                   <th> HomePhone </th>
                   <th> HiringDate </th>
-                  <th> Edit </th>
-                  <th> Delete </th>
+                  <th class="d-flex justify-content-end"> Action </th>
                   </tr>
                 </thead>
                 <tbody id="customerTable">
@@ -43,14 +42,14 @@
                       <td><%= employee.home_phone %></td>
                       <td><%= employee.hiring_date %></td>
                       <td>
-                        <%= button_to edit_employee_path(employee), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw" do %>
-                          <i class="mdi mdi-grease-pencil"></i>
-                        <% end %>
-                      </td>
-                      <td>
-                        <%= button_to employee_path(employee), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw" do %>
-                          <i class="mdi mdi-delete"></i>
-                        <% end %>
+                        <div class="d-flex justify-content-end">
+                          <%= button_to edit_employee_path(employee), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2" do %>
+                            <i class="mdi mdi-grease-pencil"></i>
+                          <% end %>
+                          <%= button_to employee_path(employee), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw round-circle" do %>
+                            <i class="mdi mdi-delete"></i>
+                          <% end %>
+                        </div>
                       </td>
                     </tr>
                   <% end %>

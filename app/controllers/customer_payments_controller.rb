@@ -14,7 +14,7 @@ class CustomerPaymentsController < ApplicationController
     @customer_payment = sales_invoice.customer_payments.create(customer_payment_params)
     sales_invoice.update(total_amount: (sales_invoice.total_amount.to_f - params[:customer_payment][:payment_amount].to_f))
     if @customer_payment
-      redirect_to sales_invoices_path, notice: "customer_payment created successfully"
+      redirect_to sales_invoices_path, notice: "customer payment created successfully"
     else
       redirect_back(fallback_location: root_path, flash: { error: @customer_payment.errors.full_messages.join(', ') } )
     end
@@ -27,7 +27,7 @@ class CustomerPaymentsController < ApplicationController
     customer_payment = customer_paymentService.set_customer_payment(params)
     @customer_payment = customer_paymentService.update(customer_payment_params, customer_payment)
     if @customer_payment
-      redirect_to customer_payments_path, notice: "customer_payment updated successfully"
+      redirect_to customer_payments_path, notice: "customer payment updated successfully"
     else
       redirect_back(fallback_location: root_path, flash: { error: @customer_payment.errors.full_messages.join(', ') } )
     end
@@ -38,7 +38,7 @@ class CustomerPaymentsController < ApplicationController
 
   def destroy
     @customer_payment.destroy
-    redirect_to customer_payments_path, notice: "customer_payment deleted successfully"
+    redirect_to customer_payments_path, notice: "customer payment deleted successfully"
   end
 
   private
