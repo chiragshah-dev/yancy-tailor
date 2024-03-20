@@ -9,7 +9,7 @@
             <% end %>
             <h4 class="ms-2 mb-0">New Customer</h4>
           </div>
-          <%= form_with model: @customer, url: customers_path do |form| %>
+          <%= form_with model: @customer, url: customers_path, id: 'customer_form' do |form| %>
             <%= render 'form', customer: @customer, form: form %>
           <% end %>
         </div>

@@ -16,12 +16,14 @@
 
               <div class="form-group">
                 <%= f.label :phone %><br />
-                <%= f.number_field :phone, autofocus: true, autocomplete: "phone", class:"form-control form-control-lg", required: true %>
+                <%= f.number_field :phone, autofocus: true, autocomplete: "phone", class:"form-control form-control-lg" %>
+                <p id="user_phone_error" class="error_message"></p>
               </div>
 
               <div class="form-group">
                 <%= f.label :password %><br />
-                <%= f.password_field :password, autocomplete: "current-password", class:"form-control form-control-lg", required: true %>
+                <%= f.password_field :password, autocomplete: "current-password", class:"form-control form-control-lg" %>
+                <p id="user_password_error" class="error_message"></p>
               </div>
               
               <% if devise_mapping.rememberable? %>
@@ -44,3 +46,30 @@
     </div>
   </div>
 </div>
+
+<script>
+  // Function to validate form
+  function validateForm() {
+    const fields = document.querySelectorAll('input[name="user[phone]"], input[name="user[password]"]');
+    let isValid = true;
+
+    fields.forEach(field => {
+      const errorElement = document.getElementById(`${field.id}_error`);
+      errorElement.innerText = '';
+      if (field.value.trim() === '') {
+        const fieldName = field.name.split('[')[1].split(']')[0].split('_').join(' ');
+        errorElement.innerText = `${fieldName.charAt(0).toUpperCase()}${fieldName.slice(1)} can't be blank.`;
+        isValid = false;
+      }
+    });
+
+    return isValid;
+  }
+
+  // Form submission event listener
+  document.getElementById('new_user').addEventListener('submit', function(event) {
+    if (!validateForm()) {
+      event.preventDefault(); // Prevent form submission
+    }
+  });
+</script>

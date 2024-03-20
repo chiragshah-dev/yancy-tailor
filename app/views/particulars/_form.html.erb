@@ -3,7 +3,8 @@
     <div class="form-group">
       <div class="mb-3">
         <%= form.label :name, class: "form-label mb-3" %> <span class="required">*</span>
-        <%= form.text_field :name, class: "form-control", required: true %>
+        <%= form.text_field :name, class: "form-control" %>
+        <p id="particular_name_error" class="error_message"></p>
       </div>
       <% if params[:action] == "edit" %>
         <% @particular.measurement.each do |measurement_type| %>
@@ -46,5 +47,30 @@
     $('.measurement-fields').on('click', '.remove-measurement', function() {
       $(this).closest('.form-group').remove();
     });
+  });
+
+  // Function to validate form
+  function validateForm() {
+    const fields = document.querySelectorAll('input[name="particular[name]"]');
+    let isValid = true;
+
+    fields.forEach(field => {
+      const errorElement = document.getElementById(`${field.id}_error`);
+      errorElement.innerText = '';
+      if (field.value.trim() === '') {
+        const fieldName = field.name.split('[')[1].split(']')[0].split('_').join(' ');
+        errorElement.innerText = `${fieldName.charAt(0).toUpperCase()}${fieldName.slice(1)} can't be blank.`;
+        isValid = false;
+      }
+    });
+
+    return isValid;
+  }
+
+  // Form submission event listener
+  document.getElementById('particular_form').addEventListener('submit', function(event) {
+    if (!validateForm()) {
+      event.preventDefault(); // Prevent form submission
+    }
   });
 </script>

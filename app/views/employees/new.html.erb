@@ -10,7 +10,7 @@
             <h4 class="ms-2 mb-0">New Employee</h4>
           </div>
           
-          <%= form_with model: @employee, url: employees_path do |form| %>
+          <%= form_with model: @employee, url: employees_path, id: 'employee_form' do |form| %>
             <%= render 'form', employee: @employee, form: form %>
           <% end %>
         </div>

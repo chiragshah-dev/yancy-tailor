@@ -21538,3 +21538,7 @@ select#customer_particulars_particular {
     width: 57%;
     margin-left: 5px;
 }
+.error_message {
+  color: red;
+  font-size: .8125rem;
+}

@@ -10,7 +10,7 @@
             <h4 class="ms-2 mb-0">New Particular</h4>
           </div>
           
-          <%= form_with model: @particular, url: particulars_path do |form| %>
+          <%= form_with model: @particular, url: particulars_path, id: 'particular_form' do |form| %>
             <%= render 'form', particular: @particular, form: form %>
           <% end %>
         </div>
