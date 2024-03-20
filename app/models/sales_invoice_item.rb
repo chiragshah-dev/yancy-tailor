@@ -2,7 +2,7 @@ class SalesInvoiceItem < ApplicationRecord
   belongs_to :sales_invoice
   belongs_to :particular
 
-  validate :unique_particular_per_invoice
+  validate :unique_particular_per_invoice, on: :create
 
   private
 
