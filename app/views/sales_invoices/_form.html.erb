@@ -72,6 +72,7 @@
                 <%= item_form.number_field :amount, class: "form-control measurement me-2" %>
                 <p id="sales_invoice_sales_invoice_items_attributes_0_amount_error" class="error_message"></p>
               </div>
+              <%= item_form.check_box :_destroy, class:"d-none" %>
             </div>
           </div>
         </div>
@@ -151,7 +152,7 @@
       previousdiscountAmount = currentdiscountAmount
     })
 
-    $(document).on('input', '.measurement-fields input[type="text"]', function() {
+    $(document).on('input', '.measurement-fields input[type="number"]', function() {
       var totalAmount = 0;
       $('.measurement-fields .customerTable').each(function() {
         var qty = parseFloat($(this).find('[name$="[qty]"]').val()) || 0;
@@ -160,6 +161,7 @@
         totalAmount += amount;
         $(this).find('[name$="[amount]"]').val(amount.toFixed(2));
       });
+      totalAmount = (totalAmount - previousAdvanceAmount - previousdiscountAmount);
       $('#total_amount').val(totalAmount.toFixed(2));
     });
 

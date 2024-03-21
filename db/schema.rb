@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_03_14_061203) do
+ActiveRecord::Schema[7.0].define(version: 2024_03_21_124234) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -137,6 +137,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_03_14_061203) do
     t.decimal "due_amount"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "is_deleted", default: false
     t.index ["customer_id"], name: "index_sales_invoices_on_customer_id"
   end
 

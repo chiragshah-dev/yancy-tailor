@@ -1,11 +1,7 @@
 <html>
-	<head>
-		<meta charset="utf-8">
-		<title>Invoice</title>
-	</head>
+	
 	<body>
 		<header>
-			<h1>Invoice</h1>
 			<address contenteditable>
 				<p>Name: <%= @invoice.customer.name %></p>
 				<p>Company Name: <%= current_user.company.name %></p>
@@ -13,21 +9,17 @@
 		</header>
 		<article>
 			<h1>Recipient</h1>
-			
-			<table class="meta">
-				<tr>
-					<th><span contenteditable>Invoice #</span></th>
-					<td><span contenteditable><%= @invoice.invoice_number %></span></td>
-				</tr>
-				<tr>
-					<th><span contenteditable>Date</span></th>
-					<td><span contenteditable><%= @invoice.bill_date.strftime("%d-%m-%y") %></span></td>
-				</tr>
-				<tr>
-					<th><span contenteditable>Amount Due</span></th>
-					<td><span id="prefix" contenteditable></span><span><%= @invoice.total_amount %></span></td>
-				</tr>
+			<div style="margin-left: 200px; color: red;">|| Shree Ganeshay Namah ||</div></br>
+			<table class="inventory">
+				<tbody>
+					<tr>
+						<td ><span contenteditable><%= image_tag (current_user.company.logo.attached? ? current_user.company.logo : "tailor_default.png"), alt: "Profile Avatar", style:"max-width:100px;" %></span></td>
+						<td></td>
+					</tr>
+					
+				</tbody>
 			</table>
+			
 			<table class="inventory">
 				<thead>
 					<tr>
@@ -43,30 +35,33 @@
 							<td><span contenteditable><%= invoice_item.particular&.name %></span></td>
 							<td><span contenteditable><%= invoice_item.qty %></span></td>
 							<td><span data-prefix></span><span contenteditable><%= invoice_item.price %></span></td>
-							<td><span data-prefix></span><span><%= invoice_item.amount %></span></td>
+							<td><span data-prefix></span><span><%= invoice_item.amount.to_f %></span></td>
 						</tr>
 					<% end %>
+						<tr>
+							<td colspan="2" rowspan="2"> 
+								<table style="width:100%;" border="0" class="td-class">
+									<tr style="color: red;">
+										<td style="width:15px;">Note:</td>
+										<td style="width:85px;">1) Customers will not have to dispute if there is a
+							change in the delivery of clothes for the reasons.</br>
+							2) If the customer does not take clothes in one month
+							then we will not be responsible.</br>
+							3) Without a bill, the clothes will not be given.</br>
+							4)Will remain a holiday on Sunday</td>
+									</tr>
+								</table>
+							</td>
+							<td><span contenteditable>Discount</span></td>
+							<td><span contenteditable><%= @invoice.total_amount.to_f - @invoice.discount_amount.to_f %></span></td>
+						</tr>
+						<tr>
+							<td><span contenteditable>Total</span></td>
+							<td><span contenteditable><%= @invoice.total_amount.to_f %></span></td>
+						</tr>
 				</tbody>
 			</table>
 
-			<table class="balance">
-				<tr>
-					<th><span contenteditable>Total</span></th>
-					<td><span data-prefix>$</span><span><%= @invoice.sales_invoice_items.sum(:amount).to_f %></span></td>
-				</tr>
-				<tr>
-					<th><span contenteditable>Disc</span></th>
-					<td><span data-prefix>$</span><span><%= @invoice.discount_amount.to_f %></span></td>
-				</tr>
-				<tr>
-					<th><span contenteditable>Amount Paid</span></th>
-					<td><span data-prefix>$</span><span contenteditable><%= @invoice.advance_amount.to_f %></span></td>
-				</tr>
-				<tr>
-					<th><span contenteditable>Balance Due</span></th>
-					<td><span data-prefix>$</span><span><%= @invoice.sales_invoice_items.sum(:amount).to_f - @invoice.advance_amount.to_f - @invoice.discount_amount.to_f  %></span></td>
-				</tr>
-			</table>
 		</article>
 	</body>
 </html>
@@ -113,6 +108,10 @@ th, td { border-width: 1px; padding: 0.5em; position: relative; text-align: left
 th, td { border-radius: 0.25em; border-style: solid; }
 th { background: #EEE; border-color: #BBB; }
 td { border-color: #DDD; }
+
+.td-class td {
+	border: 0 !important;
+}
 
 /* page */
 

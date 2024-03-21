@@ -21552,3 +21552,7 @@ select#customer_particulars_particular {
   width: 25%;
   border-radius: 50px;
 }
+
+.card-header-home {
+    height: 150px;
+}
