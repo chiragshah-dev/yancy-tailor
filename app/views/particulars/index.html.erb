@@ -4,8 +4,8 @@
       <div class="col-12 grid-margin">
         <div class="card">
           <div class="card-body">
-            <%= button_to "New Particular", new_particular_path, class:"btn btn-gradient-info btn-rounded btn-fw", method: :get%>
-            </br><h4 class="card-title">Particulars</h4>
+            <%= link_to "New Particular", new_particular_path, class: "btn btn-gradient-info btn-rounded btn-fw", method: :get %>
+            </br><h4 class="card-title mt-3">Particulars</h4>
             <div class="table-responsive scroll-table">
               <table class="table">
                 <thead class="sticky-header btn-gradient-primary">
@@ -22,10 +22,10 @@
                       <td><%= particular.name %></td>
                       <td>
                         <div class="d-flex justify-content-end">
-                          <%= button_to edit_particular_path(particular), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2" do %>
+                          <%= link_to edit_particular_path(particular), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Edit" do %>
                             <i class="mdi mdi-grease-pencil"></i>
                           <% end %>
-                          <%= button_to particular_path(particular), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw round-circle" do %>
+                          <%= button_to particular_path(particular), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw round-circle", title: "Delete" do %>
                             <i class="mdi mdi-delete"></i>
                           <% end %>
                         </div>
