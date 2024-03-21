@@ -1,55 +1,93 @@
 <div class="card-body">
-<div class='row'>
-<div class="col-sm-6 mb-3">
-    <%= form.label :email, class: "form-label" %><span class="required">*</span>
-    <%= form.text_field :email, class: "form-control", required: true %>
-</div>
-<div class="col-sm-6 mb-3">
-    <%= form.label :name, class: "form-label" %><span class="required">*</span>
-    <%= form.text_field :name, class: "form-control", required: true %>
-</div>
-<div class="col-sm-6 mb-3">
-    <%= form.label :mobile, class: "form-label" %><span class="required">*</span>
-    <%= form.number_field :mobile, class: "form-control", required: true %>
-</div>
-<div class="col-sm-6 mb-3">
-    <%= form.label :address, class: "form-label" %><span class="required">*</span>
-    <%= form.text_field :address, class: "form-control", required: true %>
-</div>
-<div class="col-sm-6 mb-3">
-    <%= form.label :city, class: "form-label" %>
-    <%= form.text_field :city, class: "form-control" %>
-</div>
-<div class="col-sm-6 mb-3">
-    <%= form.label :state, class: "form-label" %>
-    <%= form.text_field :state, class: "form-control" %>
-</div>
-<div class="col-sm-6 mb-3">
-    <%= form.label :country, class: "form-label" %>
-    <%= form.text_field :country, class: "form-control" %>
-</div>
-<div class="col-sm-6 mb-3">
-    <%= form.label :dob, class: "form-label" %>
-    <%= form.date_field :dob, class: "form-control" %>
-</div>
-<div class="col-sm-6 mb-3">
-    <%= form.label :hiring_date, class: "form-label" %><span class="required">*</span>
-    <%= form.date_field :hiring_date, class: "form-control", required: true %>
-</div>
-<div class="col-sm-6 mb-3">
-    <%= form.label :home_phone, class: "form-label" %>
-    <%= form.number_field :home_phone, class: "form-control" %>
+	<div class='row'>
+		<div class="col-sm-6 mb-3">
+			<%= form.label :email, class: "form-label" %><span class="required">*</span>
+			<%= form.text_field :email, class: "form-control" %>
+			<p id="employee_email_error" class="error_message"></p>
+		</div>
+
+		<div class="col-sm-6 mb-3">
+			<%= form.label :name, class: "form-label" %><span class="required">*</span>
+			<%= form.text_field :name, class: "form-control" %>
+			<p id="employee_name_error" class="error_message"></p>
+		</div>
+
+		<div class="col-sm-6 mb-3">
+			<%= form.label :mobile, class: "form-label" %><span class="required">*</span>
+			<%= form.number_field :mobile, class: "form-control" %>
+			<p id="employee_mobile_error" class="error_message"></p>
+		</div>
+
+		<div class="col-sm-6 mb-3">
+			<%= form.label :address, class: "form-label" %><span class="required">*</span>
+			<%= form.text_field :address, class: "form-control" %>
+			<p id="employee_address_error" class="error_message"></p>
+		</div>
+
+		<div class="col-sm-6 mb-3">
+			<%= form.label :city, class: "form-label" %>
+			<%= form.text_field :city, class: "form-control" %>
+		</div>
+
+		<div class="col-sm-6 mb-3">
+			<%= form.label :state, class: "form-label" %>
+			<%= form.text_field :state, class: "form-control" %>
+		</div>
+
+		<div class="col-sm-6 mb-3">
+			<%= form.label :country, class: "form-label" %>
+			<%= form.text_field :country, class: "form-control" %>
+		</div>
+
+		<div class="col-sm-6 mb-3">
+			<%= form.label :dob, class: "form-label" %>
+			<%= form.date_field :dob, class: "form-control" %>
+		</div>
+
+		<div class="col-sm-6 mb-3">
+			<%= form.label :hiring_date, class: "form-label" %><span class="required">*</span>
+			<%= form.date_field :hiring_date, class: "form-control" %>
+			<p id="employee_hiring_date_error" class="error_message"></p>
+		</div>
+
+		<div class="col-sm-6 mb-3">
+			<%= form.label :home_phone, class: "form-label" %>
+			<%= form.number_field :home_phone, class: "form-control" %>
+		</div>
+
+		<div class="col-lg-6 mb-3">
+			<%= form.label :maritial_status, class:"form-label mb-3" %>
+			<%= form.select :particular, options_for_select([['Select Marital Status', ''], ['Married', 'married'], ['Un Married', 'un_married']], selected: @employee.id.present? ? @employee.maritial_status : "Select Marital Status"), { prompt: 'Select value' }, { class: "form-control form-select select-particulars p-3",  style: "color: black; background-color: white;" } %>
+		</div>
+	</div>
+
+	<button type="submit" class="btn btn-gradient-primary btn-rounded btn-fw">Submit</button>
+	<%= link_to "Cancel", employees_path, class: "btn btn-gradient-success btn-rounded btn-fw", id: "cancel-button"%>
 </div>
 
-<div class="col-lg-6 mb-3">
-    <%= form.label :maritial_status, class:"form-label mb-3" %>
-    <%= form.select :particular, options_for_select([['Select Marital Status', ''], ['Married', 'married'], ['Un Married', 'un_married']], selected: @employee.id.present? ? @employee.maritial_status : "Select Marital Status"), { prompt: 'Select value' }, { class: "form-control form-select select-particulars p-3",  style: "color: black; background-color: white;" } %>
+<script>
+  // Function to validate form
+  function validateForm() {
+    const fields = document.querySelectorAll('input[name="employee[email]"], input[name="employee[name]"], input[name="employee[mobile]"], input[name="employee[address]"], input[name="employee[hiring_date]"]');
+    let isValid = true;
 
-</div>
+    fields.forEach(field => {
+      const errorElement = document.getElementById(`${field.id}_error`);
+      errorElement.innerText = '';
+      if (field.value.trim() === '') {
+        const fieldName = field.name.split('[')[1].split(']')[0].split('_').join(' ');
+        errorElement.innerText = `${fieldName.charAt(0).toUpperCase()}${fieldName.slice(1)} can't be blank.`;
+        isValid = false;
+      }
+    });
 
+    return isValid;
+  }
 
-</div>
-<button type="submit" class="btn btn-gradient-primary btn-rounded btn-fw">Submit</button>
-<%= link_to "Cancel", employees_path, class: "btn btn-gradient-success btn-rounded btn-fw", id: "cancel-button"%>
-</div>
-        
+  // Form submission event listener
+  document.getElementById('employee_form').addEventListener('submit', function(event) {
+    if (!validateForm()) {
+      event.preventDefault(); // Prevent form submission
+    }
+  });
+</script>
