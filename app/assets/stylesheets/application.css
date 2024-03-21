@@ -21534,6 +21534,9 @@ select#customer_particulars_particular {
     width: 57%;
     margin-left: 5px;
 }
+.table-name-width {
+  width: 450px;
+}
 .error_message {
   color: red;
   font-size: 12px;

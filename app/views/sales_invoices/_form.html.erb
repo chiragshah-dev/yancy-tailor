@@ -42,7 +42,6 @@
         </div>
       </div>
     </div>
-
     <div class="measurement-fields mt-3">
       <%= form.fields_for :sales_invoice_items do |item_form| %>
         <div class="form-group">
@@ -113,16 +112,25 @@
     });
 
     $('.measurement-fields').on('click', '.remove-measurement', function() {
-      $(this).closest('.form-group').remove();
-    });
-
-    $(document).on("click", "#remove-particular", function() {
-      var row = $(this).closest('tr');
-      var privious_amount = parseFloat(row.find('[name$="[amount]"]').val()) || 0;
+      var privious_amount = $(this).closest('.form-group').find('[name$="[amount]"]').val() || 0;
       var total_amount = parseFloat($('#total_amount').val());
       var all_amount = total_amount - privious_amount
       $('#total_amount').val(all_amount);
+      var checkbox = $(this).closest('.form-group').find(':checkbox');
+      var removenewitem = $(this).closest('.form-group').find('.remove-new-item');
+      checkbox.prop('checked', true);
+      var object = '<%= params[:action]%>'
+      if ('<%= params[:action]%>' == 'edit'){
+        if(removenewitem.length > 0){
+          $(this).closest('.form-group').remove();
+        }else{
+          $(this).closest('.form-group').hide();
+        }
+      }else{
+        $(this).closest('.form-group').remove();
+      }
     });
+
     // Use event delegation for dynamic elements
     var previousAdvanceAmount = parseFloat($('#advance_amount').val()) || 0;
     var previousdiscountAmount = parseFloat($('#discount_amount').val()) || 0;
