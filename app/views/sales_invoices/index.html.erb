@@ -39,7 +39,7 @@
                       <td><%= sales_invoice.total_amount.to_f %></td>
                       <td>
                         <div class="d-flex justify-content-end">
-                          <% if sales_invoice.total_amount.to_f > 0 %>
+                          <% if sales_invoice.due_amount.to_f > 0 %>
                             <%= link_to "Payment", new_customer_payment_path(id: sales_invoice.id), class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Pay" %>
                           <% end %>
 

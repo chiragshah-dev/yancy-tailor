@@ -11,7 +11,7 @@
 
     <div class="col-sm-6">
       <%= form.label :payment_amount, class: "form-label" %>
-      <input type="text" name="customer_payment[payment_amount]", class="form-control" value="<%= @customer_payment.sales_invoice.present? ? @customer_payment.sales_invoice.total_amount.to_f : "" %>">
+      <input type="text" name="customer_payment[payment_amount]", class="form-control" value="<%= @customer_payment.sales_invoice.present? ? @customer_payment.sales_invoice.due_amount.to_f : "" %>">
 
     </div>
 
