@@ -9,7 +9,7 @@
             <% end %>
             <h4 class="ms-2 mb-0">Edit Particular</h4>
           </div>
-          <%= form_with model: @particular, url: particular_path(@particular) do |form| %>
+          <%= form_with model: @particular, url: particular_path(@particular), id: 'particular_form' do |form| %>
             <%= render 'form', particular: @particular, form: form %>
           <% end %>
         </div>

@@ -2,11 +2,13 @@
   <div class='row'>
     <div class="col-sm-6 mb-3">
       <%= form.label :name, class: "form-label mb-2" %><span class="required">*</span>
-      <%= form.text_field :name, class: "form-control", required: true %>
+      <%= form.text_field :name, class: "form-control" %>
+      <p id="customer_name_error" class="error_message"></p>
     </div>
     <div class="col-sm-6 mb-3">
       <%= form.label :mobile, class: "form-label mb-3" %><span class="required">*</span>
-      <%= form.number_field :mobile, class: "form-control", required: true %>
+      <%= form.number_field :mobile, class: "form-control" %>
+      <p id="customer_mobile_error" class="error_message"></p>
     </div>
     <div class="col-sm-6 mb-3">
       <%= form.label :address, class: "form-label mb-3" %>
@@ -99,5 +101,30 @@
       var updatedValues = JSON.stringify(currentArray);
       $('#particulars_name').val(updatedValues);
     });
+  });
+
+  // Function to validate form
+  function validateForm() {
+    const fields = document.querySelectorAll('input[name="customer[name]"], input[name="customer[mobile]"]');
+    let isValid = true;
+
+    fields.forEach(field => {
+      const errorElement = document.getElementById(`${field.id}_error`);
+      errorElement.innerText = '';
+      if (field.value.trim() === '') {
+        const fieldName = field.name.split('[')[1].split(']')[0].split('_').join(' ');
+        errorElement.innerText = `${fieldName.charAt(0).toUpperCase()}${fieldName.slice(1)} can't be blank.`;
+        isValid = false;
+      }
+    });
+
+    return isValid;
+  }
+
+  // Form submission event listener
+  document.getElementById('customer_form').addEventListener('submit', function(event) {
+    if (!validateForm()) {
+      event.preventDefault(); // Prevent form submission
+    }
   });
 </script>

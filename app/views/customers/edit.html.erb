@@ -10,7 +10,7 @@
             <h4 class="ms-2 mb-0">Edit Customer</h4>
           </div>
           
-          <%= form_with model: @customer, url: customer_path(@customer) do |form| %>
+          <%= form_with model: @customer, url: customer_path(@customer), id: 'customer_form' do |form| %>
             <%= render 'form', customer: @customer, form: form %>
           <% end %>
         </div>
