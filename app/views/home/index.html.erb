@@ -52,10 +52,10 @@
           <div class="card-body">
             <div class="d-flex align-items-center justify-content-between pb-4">
                 <%= label_tag 'From Date:' %>
-                <%= date_field_tag :from_date, DateTime.now.strftime("%d/%m/%Y"), id: 'start-date'  %>
+                <%= date_field_tag :from_date, DateTime.now.strftime("%d/%m/%Y"), id: 'start-date', class: 'date-css-class'  %>
 
                 <%= label_tag 'To Date:' %>
-                <%= date_field_tag :to_date, DateTime.now.strftime("%d/%m/%Y"), id: 'end-date'  %>
+                <%= date_field_tag :to_date, DateTime.now.strftime("%d/%m/%Y"), id: 'end-date', class: 'date-css-class'  %>
 
                 <%= submit_tag 'Search', id:"search_date", class:"btn btn-gradient-dark btn-rounded btn-fw" %>
             </div>
@@ -92,10 +92,11 @@
           <div class="card-body">
             <div class="d-flex align-items-center justify-content-between pb-4">
               <%= label_tag 'From Date:' %>
-              <%= date_field_tag :from_date, DateTime.now.strftime("%d/%m/%Y"), id: 'sales_start-date'  %>
+              <%= date_field_tag :from_date, DateTime.now.strftime("%d/%m/%Y"), id: 'sales_start-date', class: 'date-css-class' %>
+
 
               <%= label_tag 'To Date:' %>
-              <%= date_field_tag :to_date, DateTime.now.strftime("%d/%m/%Y"), id: 'sales_end-date'  %>
+              <%= date_field_tag :to_date, DateTime.now.strftime("%d/%m/%Y"), id: 'sales_end-date', class: 'date-css-class'  %>
 
               <%= submit_tag 'Search', id:"sales_search_date", class:"btn btn-gradient-dark btn-rounded btn-fw" %>
             </div>

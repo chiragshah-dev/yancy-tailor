@@ -21556,3 +21556,7 @@ select#customer_particulars_particular {
 .card-header-home {
     height: 150px;
 }
+
+.date-css-class {
+    width: 35%;
+}

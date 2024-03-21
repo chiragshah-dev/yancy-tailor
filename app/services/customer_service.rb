@@ -14,7 +14,7 @@ class CustomerService
     if @customer.save
       @customer
     else
-      false
+      customer
     end
   end
 
@@ -22,7 +22,7 @@ class CustomerService
     if @customer = customer.update(params)
       customer
     else
-      false
+      customer
     end
   end
 
