@@ -14,6 +14,7 @@ class CustomersController < ApplicationController
 
   def create
     @customer = Customer.new(customer_params)
+
     if @customer.save
       if params[:particulars_ids].present?
         particulars = Particular.find(JSON.parse(params[:particulars_ids]))
@@ -38,23 +39,21 @@ class CustomersController < ApplicationController
   end
 
   def update
-    customer = CustomerService.set_customer(params)
-    @customer = CustomerService.update(customer_params, customer)
-    particulars = Particular.find(JSON.parse(params[:particulars_ids]).map{|i| i.to_i}.uniq)
-    particulars.each do |particular|
-      measurement_hash = Hash.new
-      particular.measurement.each do |measurement|
-        measurement_hash["#{measurement}"] = params[:"#{particular.name}_#{measurement}"]
+    @customer = CustomerService.set_customer(params)
+    if @customer.update(customer_params)
+      particulars = Particular.find(JSON.parse(params[:particulars_ids]).map{|i| i.to_i}.uniq)
+      particulars.each do |particular|
+        measurement_hash = Hash.new
+        particular.measurement.each do |measurement|
+          measurement_hash["#{measurement}"] = params[:"#{particular.name}_#{measurement}"]
+        end
+        customer_particulars = @customer.customer_particulars.find_by(particular_id: particular.id)
+        if customer_particulars.present?
+          customer_particulars.update(particular_detail: measurement_hash)
+        else
+          @customer.customer_particulars.create(particular_id: particular.id, particular_detail: measurement_hash)
+        end
       end
-      customer_particulars = @customer.customer_particulars.find_by(particular_id: particular.id)
-      if customer_particulars.present?
-        customer_particulars.update(particular_detail: measurement_hash)
-      else
-        @customer.customer_particulars.create(particular_id: particular.id, particular_detail: measurement_hash)
-      end
-    end
-    
-    if @customer
       redirect_to customers_path, notice: "Customer updated successfully"
     else
       redirect_back(fallback_location: root_path, flash: { error: @customer.errors.full_messages.join(', ') } )
