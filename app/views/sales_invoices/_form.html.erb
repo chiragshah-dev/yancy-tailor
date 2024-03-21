@@ -34,7 +34,7 @@
     <div style="padding-top: 15px;">
       <div class="table-header btn-gradient-primary">
         <div class="row">
-          <div class="col row-calss">Action</div>
+          <div class="col row-calss" style="max-width: 0px"></div>
           <div class="col row-calss">Particular</div>
           <div class="col row-calss">Qty</div>
           <div class="col row-calss">Price</div>
@@ -49,19 +49,32 @@
           <div class="d-flex customerTable multiply-value-1">
             <% if params[:action] == "edit"%>
               <% if item_form.object == @sales_invoice.sales_invoice_items.first %>
-                <button type="button" id="hide-button" class="btn btn-gradient-success btn-rounded btn-fw add-measurement round-circle me-2"><i class="fa fa-plus" aria-hidden="true"></i></button>
+                <button type="button" id="hide-button" class="btn btn-gradient-success btn-rounded btn-fw add-measurement round-circle me-2" style="height: 48px;"><i class="fa fa-plus" aria-hidden="true"></i></button>
               <% else %>
-                <button type="button" class="btn btn-gradient-danger btn-rounded btn-fw remove-measurement round-circle me-2"><i class="fa fa-trash" aria-hidden="true"></i></button>
+                <button type="button" class="btn btn-gradient-danger btn-rounded btn-fw remove-measurement round-circle me-2" style="height: 48px;"><i class="fa fa-trash" aria-hidden="true"></i></button>
               <% end %>
             <% else %>
-              <button type="button" id="hide-button" class="btn btn-gradient-success btn-rounded btn-fw add-measurement round-circle me-2"><i class="fa fa-plus" aria-hidden="true"></i></button>
+              <button type="button" id="hide-button" class="btn btn-gradient-success btn-rounded btn-fw add-measurement round-circle me-2" style="height: 48px;"><i class="fa fa-plus" aria-hidden="true"></i></button>
             <% end %>
-            <%= item_form.select :particular_id, options_for_select(@particulars.map { |particular| [particular.name, particular.id] }, item_form.object.particular_id), { prompt: "Select item"}, { class: "form-control form-select select-particulars me-2", style: "color: black; background-color: white; padding: 11px;" } %>
-            <%= item_form.number_field :qty, class: "form-control measurement me-2" %>
-            <%= item_form.number_field :price, class: "form-control measurement me-2" %>
-            <%= item_form.number_field :amount, class: "form-control measurement me-2" %>
+            <div class="d-flex col-md-12" style="gap: 95px;margin-left: 40px;">
+              <div class="col-md-2">
+                <%= item_form.select :particular_id, options_for_select(@particulars.map { |particular| [particular.name, particular.id] }, item_form.object.particular_id), { prompt: "Select particular"}, { class: "form-control form-select select-particulars me-2", style: "color: black; background-color: white; padding: 11px;" } %>
+                <p id="sales_invoice_sales_invoice_items_attributes_0_particular_id_error" class="error_message"></p>
+              </div>
+              <div class="col-md-2">
+                <%= item_form.number_field :qty, class: "form-control measurement me-2" %>
+                <p id="sales_invoice_sales_invoice_items_attributes_0_qty_error" class="error_message"></p>
+              </div>
+              <div class="col-md-2">
+                <%= item_form.number_field :price, class: "form-control measurement me-2" %>
+                <p id="sales_invoice_sales_invoice_items_attributes_0_price_error" class="error_message"></p>
+              </div>
+              <div class="col-md-3" style="max-width: 230px;">
+                <%= item_form.number_field :amount, class: "form-control measurement me-2" %>
+                <p id="sales_invoice_sales_invoice_items_attributes_0_amount_error" class="error_message"></p>
+              </div>
+            </div>
           </div>
-          <p id="sales_invoice_sales_invoice_items_attributes_0_particular_id_error" class="error_message"></p>
         </div>
       <% end %>
     </div>
@@ -96,7 +109,7 @@
     let index = 1;
     $('.add-measurement').click(function() {
       index++;
-      $('.measurement-fields').append('<div class="form-group"><div class="d-flex customerTable multiply-value-1"><button type="button" class="btn btn-gradient-danger btn-rounded btn-fw remove-measurement round-circle me-2"><i class="fa fa-trash" aria-hidden="true"></i></button><select id="sales_invoice_sales_invoice_items_attributes_['+ index +']_particular_id" name="sales_invoice[sales_invoice_items_attributes]['+ index +'][particular_id]" class="form-control form-select select-particulars me-2" style="color: black; background-color: white; padding: 11px;"><option value="">Select value</option><% @particulars.each do |particular| %><option value="<%= particular.id %>"><%= particular.name %></option><% end %></select><input type="text" class="form-control measurement me-2" name="sales_invoice[sales_invoice_items_attributes]['+ index +'][qty]"><input type="text" class="form-control measurement me-2" name="sales_invoice[sales_invoice_items_attributes]['+ index +'][price]"><input type="text" class="form-control measurement me-2" name="sales_invoice[sales_invoice_items_attributes]['+ index +'][amount]"></div><p id="sales_invoice_sales_invoice_items_attributes_['+ index +']_particular_id_error" class="error_message"></p></div>');
+      $('.measurement-fields').append('<div class="fields"><div class="form-group"><div class="d-flex customerTable multiply-value-1"><button type="button" class="btn btn-gradient-danger btn-rounded btn-fw remove-measurement round-circle me-2" style="height: 48px;"><i class="fa fa-trash" aria-hidden="true"></i></button><div class="d-flex col-md-12" style="gap: 95px;margin-left: 40px;"><div class="col-md-2"><select id="sales_invoice_sales_invoice_items_attributes_['+ index +']_particular_id" name="sales_invoice[sales_invoice_items_attributes]['+ index +'][particular_id]" class="form-control form-select select-particulars me-2" style="color: black; background-color: white; padding: 11px;"><option value="">Select particular</option><% @particulars.each do |particular| %><option value="<%= particular.id %>"><%= particular.name %></option><% end %></select><p id="sales_invoice_sales_invoice_items_attributes_['+ index +']_particular_id_error" class="error_message"></p></div><div class="col-md-2"><input type="number" id="sales_invoice_sales_invoice_items_attributes_['+ index +']_qty" class="form-control measurement me-2" name="sales_invoice[sales_invoice_items_attributes]['+ index +'][qty]"><p id="sales_invoice_sales_invoice_items_attributes_['+ index +']_qty_error" class="error_message"></p></div><div class="col-md-2"><input type="number" id="sales_invoice_sales_invoice_items_attributes_['+ index +']_price" class="form-control measurement me-2" name="sales_invoice[sales_invoice_items_attributes]['+ index +'][price]"><p id="sales_invoice_sales_invoice_items_attributes_['+ index +']_price_error" class="error_message"></p></div><div class="col-md-3" style="max-width: 230px;"><input type="number" id="sales_invoice_sales_invoice_items_attributes_['+ index +']_amount" class="form-control measurement me-2" name="sales_invoice[sales_invoice_items_attributes]['+ index +'][amount]"><p id="sales_invoice_sales_invoice_items_attributes_['+ index +']_amount_error" class="error_message"></p></div></div></div></div></div>');
     });
 
     $('.measurement-fields').on('click', '.remove-measurement', function() {
@@ -190,7 +203,7 @@
 
     // Function to validate form
     function validateForm() {
-      const fields = document.querySelectorAll(`input[name="sales_invoice[customer_id]"], input[name="sales_invoice[bill_date]"], input[name="sales_invoice[trial_date]"], input[name="sales_invoice[delievery_date]"], select[name="sales_invoice[sales_invoice_items_attributes][0][particular_id]"], select[name="sales_invoice[sales_invoice_items_attributes][${index}][particular_id]"]`);
+      const fields = document.querySelectorAll(`input[name="sales_invoice[customer_id]"], input[name="sales_invoice[bill_date]"], input[name="sales_invoice[trial_date]"], input[name="sales_invoice[delievery_date]"], select[name="sales_invoice[sales_invoice_items_attributes][0][particular_id]"], select[name="sales_invoice[sales_invoice_items_attributes][${index}][particular_id]"], input[name="sales_invoice[sales_invoice_items_attributes][0][qty]"], input[name="sales_invoice[sales_invoice_items_attributes][${index}][qty]"], input[name="sales_invoice[sales_invoice_items_attributes][0][price]"], input[name="sales_invoice[sales_invoice_items_attributes][${index}][price]"], input[name="sales_invoice[sales_invoice_items_attributes][0][amount]"], input[name="sales_invoice[sales_invoice_items_attributes][${index}][amount]"]`);
       let isValid = true;
 
       fields.forEach(field => {
@@ -199,6 +212,14 @@
         if (field.value.trim() === '') {
           if (field.id === 'selected_customer_id') {
             errorElement.innerText = `Customer phone number can't be blank.`;
+          } else if (field.id.includes('particular_id')) {
+            errorElement.innerText = `Sale item can't be blank.`;
+          } else if (field.id.includes('qty')) {
+            errorElement.innerText = `Quantity can't be blank.`;
+          } else if (field.id.includes('price')) {
+            errorElement.innerText = `Price can't be blank.`;
+          } else if (field.id.includes('amount')) {
+            errorElement.innerText = `Amount can't be blank.`;
           } else {
             const fieldName = field.name.split('[')[1].split(']')[0].split('_').join(' ');
             errorElement.innerText = `${fieldName.charAt(0).toUpperCase()}${fieldName.slice(1)} can't be blank.`;

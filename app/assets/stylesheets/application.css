@@ -8708,7 +8708,7 @@ fieldset:disabled .btn {
   color: #984a5a;
   background-color: #ffe5ea;
   border-color: #ffd8e0;
-  padding: 5px 7px;
+  /* padding: 5px 7px; */
 }
 
 .alert-error-message{
@@ -19626,7 +19626,7 @@ code {
 
 select.form-control {
   padding: .4375rem .75rem;
-  border: 0;
+  /* border: 0; */
   outline: 1px solid #ebedf2;
   color: #c9c8c8;
 }
@@ -21461,14 +21461,10 @@ dl li {
 }
 
 .flash.notice {
-    margin-left: 504px;
-    margin-top: 60px;
-    color: green;
+  color: green;
 }
 .flash.error {
-    margin-left: 504px;
-    margin-top: 60px;
-    color: red;
+  color: red;
 }
 .pointer-events {
   pointer-events: none;
@@ -21540,5 +21536,16 @@ select#customer_particulars_particular {
 }
 .error_message {
   color: red;
-  font-size: .8125rem;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.flash-message {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  text-align: center;
+  width: 25%;
+  border-radius: 50px;
 }

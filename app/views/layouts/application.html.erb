@@ -33,8 +33,11 @@
               <span class="mdi mdi-menu"></span>
             </button>
             <% flash.each do |key, value| %>
-              <div class="flash <%= key %>">
-                <%= value %>
+              <div class="alert alert-<%= key == 'error' ? 'danger' : 'success' %> alert-dismissible fade show flash-message" role="alert">
+                <div class="flash <%= key %>">
+                  <%= value %>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="font-size: 10px;margin-right: 10px;"></button>
               </div>
             <% end %>
             <ul class="navbar-nav navbar-nav-right">
@@ -88,5 +91,13 @@
     <% else %>
       <%= yield %>
     <% end %>
+    <script>
+      $(document).ready(function() {
+        const flashMessageContainer = $('.flash-message');
+        setTimeout(() => {
+          flashMessageContainer.hide();
+        }, 5000);
+      });
+    </script>
   </body>
 </html>
