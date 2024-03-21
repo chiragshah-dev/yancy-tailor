@@ -116,13 +116,7 @@ $(document).ready(function() {
       formData.append('file', file);
       var csrfToken = $('meta[name="csrf-token"]').attr('content'); // Get CSRF token
 
-      // Check if the modal should be shown from session storage
-      var showPdfModal = sessionStorage.getItem('pdfModal123');
-      if (showPdfModal) {
-        $('#pdfModal123').modal('show');
-        // Clear the flag from sessionStorage
-        sessionStorage.removeItem('pdfModal123');
-      }
+
 
       // AJAX call to import customers
       $.ajax({
@@ -143,10 +137,10 @@ $(document).ready(function() {
           var finalFailed = f_record.failed_customer_record;
           var successCount = f_record.success_count
           var failedCount = f_record.failed_count
-
+          var allSuccess = f_record.all_success
           // Construct the URL with the query parameter
           var downloadUrl = '<%= url_for(controller: "customers", action: "download_failed_records", format: :csv) %>' + '?failed_records=' + encodeURIComponent(JSON.stringify(finalFailed));
-        
+
           // Generate the download link dynamically
           var downloadLink = $('<a>', {
             href: downloadUrl,
@@ -154,20 +148,48 @@ $(document).ready(function() {
             text: 'Download Failed Records'
           });
 
+          // Attach click event handler to the download link
+          downloadLink.on('click', function(e) {
+            e.preventDefault(); // Prevent default action of the link
+            
+            // Create temporary anchor element
+            var tempLink = document.createElement('a');
+            tempLink.href = downloadUrl;
+            tempLink.setAttribute('download', ''); // Set download attribute
+            
+            // Append temporary anchor element to the body and trigger click event
+            document.body.appendChild(tempLink);
+            tempLink.click();
+
+            // Remove temporary anchor element after a short delay
+            setTimeout(function() {
+              document.body.removeChild(tempLink);
+            }, 1000); // Adjust the delay time as needed
+
+            // Trigger page reload after a delay
+            setTimeout(function() {
+              location.reload(); // Reload the page
+            }, 1500); // Adjust the delay time as needed
+          });
+
           // Clear existing content and insert the download link into the modal body
           $('#pdfModal123 .modal-body').empty().append('<div class="modal-content"><div><p><h5> Success records: ' + successCount + ' <br> Failed records: ' + finalFailed.length + ' <br>Click the button below to download the failed records.</h5></p></div></div>').append(downloadLink);
 
           // Add CSS to center the download link
-          $(downloadLink).css({
-              'display': 'block',
-              'margin': '0 200px'
+          downloadLink.css({
+            'display': 'block',
+            'margin': '0 200px'
           });
 
           // Show the modal or reload the page based on failedCount
-          if (failedCount > 0) {
-              $('#pdfModal123').modal('show');
+          if (failedCount > 0 && !allSuccess) {
+            $('#pdfModal123').modal('show');
           } else {
-              location.reload();
+            console.log("Reloading the page...");
+            location.reload();
+          }
+          if (allSuccess) {
+            location.reload();
           }
         },
 

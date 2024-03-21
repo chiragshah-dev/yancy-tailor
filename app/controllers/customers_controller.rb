@@ -79,27 +79,30 @@ class CustomersController < ApplicationController
     csv_text = params[:file].read
     csv = CSV.parse(csv_text, headers: true)
     obj = []
-  
+
     csv.each do |row|
       next if Customer.where(mobile: row.to_hash["mobile"]).present?
-  
+
       obj << Customer.new(name: row.to_hash["name"], mobile: row.to_hash["mobile"], address: row.to_hash["address"], city: row.to_hash["city"], state: row.to_hash["state"], country: row.to_hash["country"])
     end
 
     @imported_data = Customer.import(obj)
     @failed_customer_record = @imported_data.failed_instances
-    # flash[:notice] = "Data Imported Successfully"
     @all_count = csv.size
     @failed_count = @imported_data.failed_instances.size
     @success_count = @all_count - @failed_count
+    @all_success = @failed_count.zero?
 
     if @failed_customer_record.any?
       respond_to do |format|
-        format.js { render json: { failed_customer_record: @failed_customer_record, all_count: @all_count, failed_count: @failed_count, success_count: @success_count } }
+        format.js { render json: { failed_customer_record: @failed_customer_record, all_count: @all_count, failed_count: @failed_count, success_count: @success_count, all_success: @all_success } }
       end
+      flash[:notice] = "Failed customer record exported successfully"
     else
-      flash[:notice] = "Data Imported Successfully"
-      redirect_to customers_path
+      respond_to do |format|
+        format.js { render json: { failed_customer_record: @failed_customer_record, all_count: @all_count, failed_count: @failed_count, success_count: @success_count, all_success: @all_success } }
+      end
+      flash[:notice] = "Customer record imported successfully"
     end
   end
 
