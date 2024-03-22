@@ -16,7 +16,6 @@ class Users::RegistrationsController < Devise::RegistrationsController
     super do |resource|
       company = Company.new(name: params[:company_name], mobile: params[:company_mobile], email: params[:company_email])
       company.logo.attach(params[:user][:logo])
-      binding.pry
       if company.save
         resource.update(company_id: company.id)
       end
