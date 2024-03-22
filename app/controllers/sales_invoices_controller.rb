@@ -2,7 +2,17 @@ class SalesInvoicesController < ApplicationController
     before_action :set_sales_invoice, only: [:destroy, :edit, :update]
 
     def index
-        @sales_invoices = SalesInvoice.paginate( page: params[:page], per_page: 5).order("created_at DESC")
+        if params[:filter_type] == "Today"
+            start_of_day = DateTime.now.beginning_of_day
+            end_of_day = DateTime.now.end_of_day
+            @sales_invoices = SalesInvoice.where(is_deleted: false, delievery_date: start_of_day..end_of_day).paginate( page: params[:page], per_page: 5).order("created_at DESC")
+        elsif params[:filter_type] == "Month"
+            start_of_month = Time.zone.now.beginning_of_month
+            end_of_month = Time.zone.now.end_of_month
+            @sales_invoices = SalesInvoice.where(is_deleted: false, delievery_date: start_of_month..end_of_month).paginate( page: params[:page], per_page: 5).order("created_at DESC")
+        else
+            @sales_invoices = SalesInvoice.where(is_deleted: false).paginate( page: params[:page], per_page: 5).order("created_at DESC")
+        end
     end
 
     def new
@@ -14,6 +24,7 @@ class SalesInvoicesController < ApplicationController
 
     def create
         @sales_invoice = SalesInvoice.new(sales_invoices_params)
+        @sales_invoice.due_amount = @sales_invoice.total_amount
         if @sales_invoice.save
             redirect_to sales_invoices_path, notice: "Invoice created successfully"
         else
@@ -25,6 +36,8 @@ class SalesInvoicesController < ApplicationController
     end
 
     def update
+        paid_amount = @sales_invoice.customer_payments.sum(:payment_amount).to_f
+        @sales_invoice.due_amount = @sales_invoice.total_amount - paid_amount
         if @sales_invoice.update(sales_invoices_params)
           redirect_to sales_invoices_path, notice: "Invoice updated successfully"
         else
@@ -33,7 +46,7 @@ class SalesInvoicesController < ApplicationController
     end
 
     def destroy
-        @sales_invoice.destroy
+        @sales_invoice.update(is_deleted: true)
         redirect_to sales_invoices_path, notice: "Invoice deleted successfully"
     end
 

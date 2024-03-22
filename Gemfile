@@ -50,7 +50,9 @@ gem "nested_form"
 gem 'wicked_pdf'
 gem "wkhtmltopdf-binary", group: :development
 gem 'activerecord-import'
-
+gem 'bootstrap'
+gem 'sassc-rails'
+gem 'jquery-rails'
 
 # Use Sass to process CSS
 # gem "sassc-rails"

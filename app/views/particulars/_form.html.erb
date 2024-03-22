@@ -6,7 +6,16 @@
         <%= form.text_field :name, class: "form-control" %>
         <p id="particular_name_error" class="error_message"></p>
       </div>
-      <% if params[:action] == "edit" %>
+      <div class="measurement-fields mt-3">
+        <div class="form-group">
+          <label for="measurement" class="">Measurement</label>
+        </div>
+        <div class="d-flex">
+          <input type="text" class="form-control measurement me-2" name="particular[measurement][]">
+          <button type="button" id="hide-button" class="btn btn-gradient-success btn-rounded btn-fw add-measurement round-circle"><i class="fa fa-plus" aria-hidden="true"></i>
+          </button>
+        </div>
+        <% if params[:action] == "edit" %>
         <% @particular.measurement.each do |measurement_type| %>
           <div class="form-group">
             <div class="form-group">
@@ -21,15 +30,6 @@
           </div>
         <% end %>
       <% end %>
-      <div class="measurement-fields mt-3">
-        <div class="form-group">
-          <label for="measurement" class="">Measurement</label>
-        </div>
-        <div class="d-flex">
-          <input type="text" class="form-control measurement me-2" name="particular[measurement][]">
-          <button type="button" id="hide-button" class="btn btn-gradient-success btn-rounded btn-fw add-measurement round-circle"><i class="fa fa-plus" aria-hidden="true"></i>
-          </button>
-        </div>
       </div>
     </div>
   </div>

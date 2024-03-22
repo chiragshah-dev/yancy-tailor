@@ -21552,6 +21552,12 @@ select#customer_particulars_particular {
   width: 25%;
   border-radius: 50px;
 }
+.card-header-home {
+  height: 150px;
+}
+.date-css-class {
+  width: 35%;
+}
 .custom-dropdown {
   display: inline-block;
   position: relative;

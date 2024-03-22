@@ -1,13 +1,36 @@
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<!-- Include Bootstrap CSS and JavaScript -->
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
 <div class="main-panel">
   <div class="content-wrapper">
     <div class="row">
       <div class="col-12 grid-margin">
         <div class="card">
+
+        <div class="modal fade" id="pdfModal123" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body p-0">
+                <div class="ratio ratio-16x9">
+                <div>
+                
+              </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
           <div class="card-body">
             <div class="header-buttons">
-            <%= button_to "New Customer", new_customer_path, class:"btn btn-gradient-info btn-rounded btn-fw", method: :get%>
-            <button id="import_button" class="btn btn-gradient-info btn-rounded btn-fw">Import File</button>
-            <input type="file" id="file_input" style="display:none;">
+              <%= link_to "New Customer", new_customer_path, class: "btn btn-gradient-info btn-rounded btn-fw", method: :get %>
+              <button id="import_button" class="btn btn-gradient-info btn-rounded btn-fw">Import File</button>
+              <input type="file" id="file_input" style="display:none;">
             </div>
 
             <div class="row mb-3 mt-3">
@@ -36,10 +59,10 @@
                       <td><%= customer.city %></td>
                       <td>
                         <div class="d-flex justify-content-end">
-                          <%= button_to edit_customer_path(customer), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2" do %>
+                          <%= link_to edit_customer_path(customer), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Edit" do %>
                             <i class="mdi mdi-grease-pencil"></i>
                           <% end %>
-                          <%= button_to customer_path(customer), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw round-circle" do %>
+                          <%= button_to customer_path(customer), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw round-circle", title: "Delete" do %>
                             <i class="mdi mdi-delete"></i>
                           <% end %>
                         </div>
@@ -58,30 +81,34 @@
 </div>
 
 <script>
-  document.getElementById("searchInput").addEventListener("keyup", function() {
-    const searchText = this.value.toLowerCase();
-    const rows = document.getElementById("customerTable").getElementsByTagName("tr");
-    Array.from(rows).forEach(function(row) {
-      const cells = row.getElementsByTagName("td");
-      let found = false;
-      Array.from(cells).forEach(function(cell) {
-        const cellText = cell.textContent.toLowerCase();
-        if (cellText.indexOf(searchText) > -1) {
-          found = true;
-        }
-      });
-      if (found) {
-        row.style.display = "";
-      } else {
-        row.style.display = "none";
+// Function to show/hide table rows based on search input
+document.getElementById("searchInput").addEventListener("keyup", function() {
+  const searchText = this.value.toLowerCase();
+  const rows = document.getElementById("customerTable").getElementsByTagName("tr");
+  Array.from(rows).forEach(function(row) {
+    const cells = row.getElementsByTagName("td");
+    let found = false;
+    Array.from(cells).forEach(function(cell) {
+      const cellText = cell.textContent.toLowerCase();
+      if (cellText.indexOf(searchText) > -1) {
+        found = true;
       }
     });
+    if (found) {
+      row.style.display = "";
+    } else {
+      row.style.display = "none";
+    }
   });
-  $(document).ready(function() {
+});
+
+$(document).ready(function() {
+  // Trigger file input on import button click
   $('#import_button').on('click', function() {
     $('#file_input').trigger('click');
   });
 
+  // Handle file input change event
   $('#file_input').on('change', function() {
     var file = $(this)[0].files[0];
     if (file) {
@@ -89,6 +116,9 @@
       formData.append('file', file);
       var csrfToken = $('meta[name="csrf-token"]').attr('content'); // Get CSRF token
 
+
+
+      // AJAX call to import customers
       $.ajax({
         url: '/import_customers', // Change this to your import file route
         type: 'POST',
@@ -100,8 +130,69 @@
           'X-CSRF-Token': csrfToken // Include CSRF token in headers
         },
         success: function(response) {
-          location.reload();
+          // Set flag to show modal after page reload
+          sessionStorage.setItem('pdfModal123', 'true');
+          // Access failed_customer_record from the response
+          var f_record = JSON.parse(response);
+          var finalFailed = f_record.failed_customer_record;
+          var successCount = f_record.success_count
+          var failedCount = f_record.failed_count
+          var allSuccess = f_record.all_success
+          // Construct the URL with the query parameter
+          var downloadUrl = '<%= url_for(controller: "customers", action: "download_failed_records", format: :csv) %>' + '?failed_records=' + encodeURIComponent(JSON.stringify(finalFailed));
+
+          // Generate the download link dynamically
+          var downloadLink = $('<a>', {
+            href: downloadUrl,
+            class: 'btn btn-primary',
+            text: 'Download Failed Records'
+          });
+
+          // Attach click event handler to the download link
+          downloadLink.on('click', function(e) {
+            e.preventDefault(); // Prevent default action of the link
+            
+            // Create temporary anchor element
+            var tempLink = document.createElement('a');
+            tempLink.href = downloadUrl;
+            tempLink.setAttribute('download', ''); // Set download attribute
+            
+            // Append temporary anchor element to the body and trigger click event
+            document.body.appendChild(tempLink);
+            tempLink.click();
+
+            // Remove temporary anchor element after a short delay
+            setTimeout(function() {
+              document.body.removeChild(tempLink);
+            }, 1000); // Adjust the delay time as needed
+
+            // Trigger page reload after a delay
+            setTimeout(function() {
+              location.reload(); // Reload the page
+            }, 1500); // Adjust the delay time as needed
+          });
+
+          // Clear existing content and insert the download link into the modal body
+          $('#pdfModal123 .modal-body').empty().append('<div class="modal-content"><div><p><h5> Success records: ' + successCount + ' <br> Failed records: ' + finalFailed.length + ' <br>Click the button below to download the failed records.</h5></p></div></div>').append(downloadLink);
+
+          // Add CSS to center the download link
+          downloadLink.css({
+            'display': 'block',
+            'margin': '0 200px'
+          });
+
+          // Show the modal or reload the page based on failedCount
+          if (failedCount > 0 && !allSuccess) {
+            $('#pdfModal123').modal('show');
+          } else {
+            console.log("Reloading the page...");
+            location.reload();
+          }
+          if (allSuccess) {
+            location.reload();
+          }
         },
+
         error: function(xhr, status, error) {
           // Handle error here
           console.error(xhr.responseText);
@@ -109,6 +200,8 @@
       });
     }
   });
+
+
 });
 
 </script>
