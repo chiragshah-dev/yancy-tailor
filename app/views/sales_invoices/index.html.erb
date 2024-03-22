@@ -39,8 +39,9 @@
                       <td><%= sales_invoice.total_amount.to_f %></td>
                       <td>
                         <div class="d-flex justify-content-end">
-                          <% if sales_invoice.due_amount.to_f > 0 %>
+                          <% if (sales_invoice.customer_payments&.sum(:payment_amount).to_f < sales_invoice.total_amount.to_f) %>
                             <%= link_to "Payment", new_customer_payment_path(id: sales_invoice.id), class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Pay" %>
+                          
                           <% end %>
 
                           <%= link_to edit_sales_invoice_path(sales_invoice), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Edit" do %>

@@ -7328,11 +7328,11 @@ fieldset:disabled .btn {
 
 .nav-link {
   display: block;
-  padding: 0.5rem 1rem;
   color: #0d6efd;
   text-decoration: none;
   -webkit-transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
   transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+  width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -19134,7 +19134,7 @@ code {
 }
 
 .card .card-body {
-  padding: 2.5rem 2.5rem;
+  padding: 20px;
 }
 
 .card .card-body+.card-body {
@@ -20260,8 +20260,8 @@ dl li {
   -moz-transition: width 0.25s ease, background 0.25s ease;
   -ms-transition: width 0.25s ease, background 0.25s ease;
   background: #fff;
-  width: 260px;
-  height: 70px;
+  width: 186px;
+  height: 41px;
 }
 
 @media (max-width: 991px) {
@@ -20278,6 +20278,10 @@ dl li {
   padding: .25rem 0;
   width: 100%;
   background-color: white;
+  display: flex;
+  justify-content: center;
+  margin-top: 67px;
+
 }
 
 .navbar .navbar-brand-wrapper .navbar-brand:active,
@@ -20287,8 +20291,8 @@ dl li {
 }
 
 .navbar .navbar-brand-wrapper .navbar-brand img {
-  width: calc(260px - 120px);
-  max-width: 100%;
+  width: 100%;
+  max-width: 120px;
   height: 100%;
   margin: auto;
   vertical-align: middle;
@@ -21383,7 +21387,7 @@ dl li {
 
 .main-panel {
   margin: 20px;
-  width: 1443px;
+  width: 80%;
 }
 
 .particulars-class {
@@ -21553,7 +21557,7 @@ select#customer_particulars_particular {
   border-radius: 50px;
 }
 .card-header-home {
-  height: 150px;
+  height: 100px;
 }
 .date-css-class {
   width: 35%;
@@ -21593,4 +21597,25 @@ select#customer_particulars_particular {
 }
 .profile-image {
   width: 40px;
+}
+
+.card h2 {
+  font-size: 18px;
+}
+
+.search-customer-invoice {
+    list-style: none;
+    background: #f1eaea;
+    padding: 18px;
+    height: 105px;
+    overflow-x: scroll;
+}
+.search-customer-invoice li:hover{
+  background: white;
+}
+.project-logo {
+  background-size: cover;
+  height: 100px;
+  width: 115px;
+  background-image: url('http://yaancy.aspireedgesolutions.com/assets/profile-7b8be1e98116a918dfc4c0eb0e332df5254bad252c4db8be5dfbb053d2c5da51.png');
 }

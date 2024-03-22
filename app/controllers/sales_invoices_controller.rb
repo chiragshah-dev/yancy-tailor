@@ -24,7 +24,6 @@ class SalesInvoicesController < ApplicationController
 
     def create
         @sales_invoice = SalesInvoice.new(sales_invoices_params)
-        @sales_invoice.due_amount = @sales_invoice.total_amount
         if @sales_invoice.save
             redirect_to sales_invoices_path, notice: "Invoice created successfully"
         else
@@ -37,7 +36,6 @@ class SalesInvoicesController < ApplicationController
 
     def update
         paid_amount = @sales_invoice.customer_payments.sum(:payment_amount).to_f
-        @sales_invoice.due_amount = @sales_invoice.total_amount - paid_amount
         if @sales_invoice.update(sales_invoices_params)
           redirect_to sales_invoices_path, notice: "Invoice updated successfully"
         else

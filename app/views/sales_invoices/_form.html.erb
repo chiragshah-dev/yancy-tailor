@@ -179,20 +179,22 @@
             dataType: 'json',
             success: function(data) {
               resultsList.empty();
+              var searchCustomerDiv = $('<div class="search-customer-invoice">');
               data.forEach(function(cityName) {
-                const trimmedCityName = cityName[0].trim() + " " + cityName[1].trim()
-                const li = $('<li>').text(trimmedCityName).css('cursor', 'pointer');
-                resultsList.append(li);
-                li.on('click', function() {
-                  inputField.val(cityName[1]);
-                  console.log(trimmedCityName);
-                  selectedCityIdInput.val(cityName[2]);
-                  $('#customer_name').val(cityName[0]);
-                  
-                  $('#autocomplete-results_cities').val(cityName[1]);
-                  resultsList.empty();
-                });
+                  const trimmedCityName = cityName[0].trim() + " " + cityName[1].trim()
+                  const li = $('<li>').text(trimmedCityName).css('cursor', 'pointer');
+                  searchCustomerDiv.append(li); // Append li to the div
+                  li.on('click', function() {
+                      inputField.val(cityName[1]);
+                      console.log(trimmedCityName);
+                      selectedCityIdInput.val(cityName[2]);
+                      $('#customer_name').val(cityName[0]);
+
+                      $('#autocomplete-results_cities').val(cityName[1]);
+                      resultsList.empty();
+                  });
               });
+              resultsList.append(searchCustomerDiv);
             },
             error: function(xhr, status, error) {
               console.error('Error fetching data:', error);
