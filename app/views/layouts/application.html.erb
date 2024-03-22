@@ -90,6 +90,13 @@
                   <i class="mdi mdi-human-child menu-icon"></i>
                 </a>
               </li>
+              <li class="nav-item">
+                <% @company = current_user.company %>
+                <a class="nav-link" href="<%= edit_company_path(@company) %>">
+                  <span class="menu-title">Company Setting</span>
+                  <i class="mdi mdi-bank menu-icon"></i>
+                </a>
+              </li>
             </ul>
           </nav>
           <%= yield %>

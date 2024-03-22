@@ -53,7 +53,10 @@ gem 'activerecord-import'
 gem 'bootstrap'
 gem 'sassc-rails'
 gem 'jquery-rails'
+gem 'active_storage_validations'
 
+# Optional, to use :dimension validator or :aspect_ratio validator
+gem 'ruby-vips', '~> 2.1', '>= 2.1.4'
 # Use Sass to process CSS
 # gem "sassc-rails"
 

@@ -9,7 +9,7 @@
         <div class="card">
 
         <div class="modal fade" id="pdfModal123" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-          <div class="modal-dialog modal-lg" role="document">
+          <div class="modal-dialog modal-lg w-25" role="document">
             <div class="modal-content">
               <div class="modal-header">
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -172,12 +172,13 @@ $(document).ready(function() {
           });
 
           // Clear existing content and insert the download link into the modal body
-          $('#pdfModal123 .modal-body').empty().append('<div class="modal-content"><div><p><h5> Success records: ' + successCount + ' <br> Failed records: ' + finalFailed.length + ' <br>Click the button below to download the failed records.</h5></p></div></div>').append(downloadLink);
+          $('#pdfModal123 .modal-body').empty().append('<div class="modal-content text-center"><div><p><h5><span class="text-success">Success records: ' + successCount + ' </span><br> <span class="text-danger">Failed records: ' + finalFailed.length + ' </span><br><br><b>Click the below button to download the failed records.</b></h5></p></div></div>').append(downloadLink);
 
           // Add CSS to center the download link
           downloadLink.css({
             'display': 'block',
-            'margin': '0 200px'
+            'margin': '0 100px',
+            'margin-bottom': '40px'
           });
 
           // Show the modal or reload the page based on failedCount
