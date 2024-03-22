@@ -76,17 +76,58 @@ class CustomersController < ApplicationController
 
   def import_customers
     csv_text = params[:file].read
-    csv = CSV.parse(csv_text, :headers => true)
+    csv = CSV.parse(csv_text, headers: true)
     obj = []
+
     csv.each do |row|
-      if Customer.where(mobile: row.to_hash["mobile"]).present?
-        next
-      end
+      next if Customer.where(mobile: row.to_hash["mobile"]).present?
+
       obj << Customer.new(name: row.to_hash["name"], mobile: row.to_hash["mobile"], address: row.to_hash["address"], city: row.to_hash["city"], state: row.to_hash["state"], country: row.to_hash["country"])
     end
-    Customer.import(obj)
-    flash[:notice] = "Data Imported Succesfully"
-    # redirect_to customers_path, notice: "Data Imported Succesfully"
+
+    @imported_data = Customer.import(obj)
+    @failed_customer_record = @imported_data.failed_instances
+    @all_count = csv.size
+    @failed_count = @imported_data.failed_instances.size
+    @success_count = @all_count - @failed_count
+    @all_success = @failed_count.zero?
+
+    if @failed_customer_record.any?
+      respond_to do |format|
+        format.js { render json: { failed_customer_record: @failed_customer_record, all_count: @all_count, failed_count: @failed_count, success_count: @success_count, all_success: @all_success } }
+      end
+      flash[:notice] = "Failed customer record exported successfully"
+    else
+      respond_to do |format|
+        format.js { render json: { failed_customer_record: @failed_customer_record, all_count: @all_count, failed_count: @failed_count, success_count: @success_count, all_success: @all_success } }
+      end
+      flash[:notice] = "Customer record imported successfully"
+    end
+  end
+
+  def download_failed_records
+    failed_records = JSON.parse(params[:failed_records])
+    filtered_hash_array = failed_records.map do |hash|
+      hash.select { |key, _| ['name', 'mobile', 'address', 'city', 'state', 'country'].include?(key) }
+    end
+
+    respond_to do |format|
+      format.csv do
+        # Generate CSV content for failed records
+        csv_data = CSV.generate(headers: true) do |csv|
+          # Add headers
+          csv << ["name", "mobile", "address", "city", "state", "country"]
+      
+          # Iterate over each hash and write values to CSV
+          filtered_hash_array.each do |record|
+            csv << record.values_at("name", "mobile", "address", "city", "state", "country")
+          end
+        end
+  
+        # Send CSV file to the user
+        send_data csv_data, filename: "failed_records_#{Time.now.strftime('%Y%m%d_%H%M%S')}.csv"
+      end
+    end
   end
 
   private
@@ -94,5 +135,4 @@ class CustomersController < ApplicationController
   def customer_params
     params.require(:customer).permit(:name, :address, :mobile, :city, :state, :country, :alternative_mobile)
   end
-
 end

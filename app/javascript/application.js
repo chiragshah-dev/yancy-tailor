@@ -11,3 +11,7 @@ import "custom/vendor.bundle.base"
 import "custom/Chart.min"
 import "custom/nested_form"
 import "custom_js"
+
+//= require jquery3
+//= require popper
+//= require bootstrap-sprockets
