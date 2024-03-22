@@ -12,9 +12,10 @@
             </div>
             </br><h4 class="card-title">Employees</h4>
             <div class="table-responsive scroll-table">
-              <table class="table">
-                <thead class="sticky-header btn-gradient-primary">
-                  <tr>
+            <table class="table">
+            <thead class="sticky-header btn-gradient-primary">
+            <tr>
+                  <th> </th>
                   <th class="table-name-width"> Name </th>
                   <th> Email </th>
                   <th> Address </th>
@@ -24,21 +25,11 @@
                   <th> Status </th>
                   <th> HomePhone </th>
                   <th> HiringDate </th>
-                  <th> </th>
                   </tr>
                 </thead>
                 <tbody id="customerTable">
                   <% @employees.each do |employee|%>
                     <tr>
-                      <td><%= employee.name %></td>
-                      <td><%= employee.email %></td>
-                      <td><%= employee.address %></td>
-                      <td><%= employee.city %></td>
-                      <td><%= employee.mobile %></td>
-                      <td><%= employee.dob %></td>
-                      <td><%= employee.maritial_status.titleize %></td>
-                      <td><%= employee.home_phone %></td>
-                      <td><%= employee.hiring_date %></td>
                       <td>
                         <div class="d-flex justify-content-end">
                           <%= link_to edit_employee_path(employee), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Edit" do %>
@@ -49,6 +40,15 @@
                           <% end %>
                         </div>
                       </td>
+                      <td><%= employee.name %></td>
+                      <td><%= employee.email %></td>
+                      <td><%= employee.address %></td>
+                      <td><%= employee.city %></td>
+                      <td><%= employee.mobile %></td>
+                      <td><%= employee.dob.strftime("%d-%m-%y") %></td>
+                      <td><%= employee.maritial_status.titleize %></td>
+                      <td><%= employee.home_phone %></td>
+                      <td><%= employee.hiring_date.strftime("%d-%m-%y") %></td>
                     </tr>
                   <% end %>
                 </tbody>

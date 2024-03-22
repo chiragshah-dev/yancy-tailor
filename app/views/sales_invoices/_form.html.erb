@@ -61,15 +61,15 @@
                 <p id="sales_invoice_sales_invoice_items_attributes_0_particular_id_error" class="error_message"></p>
               </div>
               <div class="col-md-2 me-1">
-                <%= item_form.number_field :qty, class: "form-control measurement" %>
+                <%= item_form.number_field :qty, class: "form-control measurement", step: "any" %>
                 <p id="sales_invoice_sales_invoice_items_attributes_0_qty_error" class="error_message"></p>
               </div>
               <div class="col-md-2 me-1">
-                <%= item_form.number_field :price, class: "form-control measurement" %>
+                <%= item_form.number_field :price, class: "form-control measurement", step: "any" %>
                 <p id="sales_invoice_sales_invoice_items_attributes_0_price_error" class="error_message"></p>
               </div>
               <div class="col-md-2" style="max-width: 230px;">
-                <%= item_form.number_field :amount, class: "form-control measurement" %>
+                <%= item_form.number_field :amount, class: "form-control measurement", step: "any" %>
                 <p id="sales_invoice_sales_invoice_items_attributes_0_amount_error" class="error_message"></p>
               </div>
               <%= item_form.check_box :_destroy, class:"d-none" %>
