@@ -24,8 +24,16 @@
         <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
           <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
             <a class="navbar-brand brand-logo" href="<%= root_path %>">
-              <%= image_tag (current_user.company.logo.attached? ? current_user.company.logo : "tailor_default.png"), alt: "Profile Avatar" %>
+              <% if current_user.company.logo.attached? %>
+                <% background_company_logo = current_user.company.logo %>
+              <% else %>
+                <% background_company_logo = "" %>
+              <% end %>
+              <div class="project-logo" style="background-image: url('<%= url_for(background_company_logo) %>')">
+                
+              </div>
             </a>
+
             <a class="navbar-brand brand-logo-mini" href="index.html"><%= image_tag "tailor_default.png", alt: "Profile Avatar" %></a>
           </div>
           <div class="navbar-menu-wrapper d-flex align-items-stretch">
@@ -88,6 +96,13 @@
                 <a class="nav-link" href="<%= employees_path %>">
                   <span class="menu-title">Employee</span>
                   <i class="mdi mdi-human-child menu-icon"></i>
+                </a>
+              </li>
+              <li class="nav-item">
+                <% @company = current_user.company %>
+                <a class="nav-link" href="<%= edit_company_path(@company) %>">
+                  <span class="menu-title">Company Setting</span>
+                  <i class="mdi mdi-bank menu-icon"></i>
                 </a>
               </li>
             </ul>

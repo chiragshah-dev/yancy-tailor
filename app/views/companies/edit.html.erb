@@ -1,0 +1,17 @@
+<div class="main-panel">
+  <div class="content-wrapper">
+    <div class="row">
+      <div class="col-12 grid-margin">
+        <div class="card"> 
+          <div class="d-flex back-button">
+            <h4 class="ms-2 mb-0">Edit Company</h4>
+          </div>
+          
+          <%= form_with model: current_user.company, url: company_path(current_user.company), id: 'company_form' do |form| %>
+            <%= render 'form', company: current_user.company, form: form %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

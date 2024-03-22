@@ -1,0 +1,61 @@
+<div class="card-body">
+  <div class='row'>
+    <div class="col-sm-6 mb-3">
+      <%= form.label :name, class: "form-label mb-2" %><span class="required">*</span>
+      <%= form.text_field :name, class: "form-control" %>
+      <p id="company_name_error" class="error_message"></p>
+    </div>
+    <div class="col-sm-6 mb-3">
+      <%= form.label :mobile, class: "form-label mb-3" %><span class="required">*</span>
+      <%= form.number_field :mobile, class: "form-control", disabled: true %>
+    </div>
+    <div class="col-sm-6 mb-3">
+      <%= form.label :email, class: "form-label mb-3" %>
+      <%= form.text_field :email, class: "form-control"%>
+    </div>
+    <div class="col-sm-6 mb-3">
+      <%= form.label :address, class: "form-label mb-3" %>
+      <%= form.text_field :address, class: "form-control"%>
+    </div>
+    <div class="col-sm-6 mb-3">
+      <%= form.label :logo, class: "form-label mb-3" %>
+      <%= form.file_field :logo, class: "form-control"%>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-gradient-primary btn-rounded btn-fw mt-3">Submit</button>
+</div>
+
+<script>
+  // Function to validate form
+  function validateForm() {
+    const fields = document.querySelectorAll('input[name="company[name]"]');
+    let isValid = true;
+
+    fields.forEach(field => {
+      const errorElement = document.getElementById(`${field.id}_error`);
+      errorElement.innerText = '';
+      if (field.value.trim() === '') {
+        const fieldName = field.name.split('[')[1].split(']')[0].split('_').join(' ');
+        errorElement.innerText = `${fieldName.charAt(0).toUpperCase()}${fieldName.slice(1)} can't be blank.`;
+        isValid = false;
+      }
+    });
+
+    return isValid;
+  }
+
+  // Form submission event listener
+  document.getElementById('company_form').addEventListener('submit', function(event) {
+    if (!validateForm()) {
+      event.preventDefault(); // Prevent form submission
+    }
+  });
+
+  $(document).ready(function() {
+    $('input[name="company[mobile]"]').on('input', function() {
+      if ($(this).val().length > 10) {
+        $(this).val($(this).val().slice(0, 10)); // Truncate to 10 characters
+      }
+    });
+  });
+</script>

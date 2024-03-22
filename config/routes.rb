@@ -13,6 +13,8 @@ Rails.application.routes.draw do
   resources :particulars
   resources :sales_invoices
   resources :customer_payments
+  resources :companies
+
   get "customers_list", to:"sales_invoices#customers_list"
   get "get_sales_invoice", to:"home#get_sales_invoice"
   get "generate_pdf", to:"sales_invoices#generate_pdf"

@@ -11,8 +11,8 @@
 
     <div class="col-sm-6">
       <%= form.label :payment_amount, class: "form-label" %>
-      <input type="text" name="customer_payment[payment_amount]", class="form-control" value="<%= @customer_payment.sales_invoice.present? ? @customer_payment.sales_invoice.due_amount.to_f : "" %>">
-
+      <% panding_payment = @customer_payment.sales_invoice.total_amount.to_f - @customer_payment.sales_invoice.customer_payments&.sum(:payment_amount).to_f%>
+      <input type="text" name="customer_payment[payment_amount]", class="form-control" value="<%= @customer_payment.sales_invoice.present? ? panding_payment : "" %>">
     </div>
 
     <div class="col-sm-6">
@@ -23,7 +23,7 @@
 
     <div class="col-sm-6">
       <%= form.label :payment_mode, class: "form-label" %><br />
-      <%= form.radio_button :payment_mode, 'by_cash', id: "payment_mode_cash", class: "payment-mode-radio" %> By Cash<br />
+      <%= form.radio_button :payment_mode, 'by_cash', id: "payment_mode_cash", class: "payment-mode-radio", checked: true %> By Cash<br />
       <%= form.radio_button :payment_mode, 'by_cheque', id: "payment_mode_cheque", class: "payment-mode-radio" %> By Cheque<br />
       <div id="check_number_input" style="display: none;">
         <%= form.label :cheque_number, "Check Number", class: "form-label" %><br />
@@ -44,13 +44,12 @@
       var chequeRadio = document.getElementById("payment_mode_cheque");
       var checkNumberInput = document.getElementById("check_number_input");
 
-      chequeRadio.addEventListener("change", function() {
+      $("#payment_mode_cheque").on("change", function() {
           if (this.checked) {
               checkNumberInput.style.display = "block";
           }
       });
-
-      cashRadio.addEventListener("change", function() {
+      $("#payment_mode_cash").on("change", function() {
           if (this.checked) {
               checkNumberInput.style.display = "none";
           }
