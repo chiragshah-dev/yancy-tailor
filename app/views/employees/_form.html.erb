@@ -41,12 +41,12 @@
 
 		<div class="col-sm-6 mb-3">
 			<%= form.label :dob, class: "form-label" %>
-			<%= form.date_field :dob, class: "form-control" %>
+			<%= form.date_field :dob, class: "form-control", max: Date.today %>
 		</div>
 
 		<div class="col-sm-6 mb-3">
 			<%= form.label :hiring_date, class: "form-label" %><span class="required">*</span>
-			<%= form.date_field :hiring_date, class: "form-control" %>
+			<%= form.date_field :hiring_date, class: "form-control", min: Date.today %>
 			<p id="employee_hiring_date_error" class="error_message"></p>
 		</div>
 

@@ -64,7 +64,7 @@
 
                 <div class="col-sm-6 mb-3">
                   <%= form.label :dob, class: "form-label" %>
-                  <%= form.date_field :dob, class: "form-control", value: current_user.dob.present? ? current_user.dob.to_date.strftime('%Y-%m-%d') : '' %>
+                  <%= form.date_field :dob, class: "form-control", max: Date.today, value: current_user.dob.present? ? current_user.dob.to_date.strftime('%Y-%m-%d') : '' %>
                 </div>
 
                 <div class="col-sm-6 mb-3">
