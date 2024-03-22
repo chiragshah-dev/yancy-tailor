@@ -57,7 +57,7 @@
 
 		<div class="col-lg-6 mb-3">
 			<%= form.label :maritial_status, class:"form-label mb-3" %>
-			<%= form.select :particular, options_for_select([['Select Marital Status', ''], ['Married', 'married'], ['Un Married', 'un_married']], selected: @employee.id.present? ? @employee.maritial_status : "Select Marital Status"), { prompt: 'Select value' }, { class: "form-control form-select select-particulars p-3",  style: "color: black; background-color: white;" } %>
+			<%= form.select :particular, options_for_select([['Married', 'married'], ['Un Married', 'un_married']], selected: @employee.id.present? ? @employee.maritial_status : "Select Marital Status"), { prompt: 'Select value' }, { class: "form-control form-select select-particulars p-3",  style: "color: black; background-color: white;" } %>
 		</div>
 	</div>
 
