@@ -9,7 +9,6 @@ class CustomerPaymentsController < ApplicationController
   def create
     sales_invoice = SalesInvoice.find(params[:customer_payment][:sales_invoice_id])
     @customer_payment = sales_invoice.customer_payments.create(customer_payment_params)
-    sales_invoice.update(due_amount: (sales_invoice.due_amount.to_f - params[:customer_payment][:payment_amount].to_f))
     if @customer_payment
       redirect_to sales_invoices_path, notice: "customer payment created successfully"
     else
