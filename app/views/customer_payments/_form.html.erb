@@ -1,55 +1,58 @@
 <div class="card-body">
   <div class='row'>
-    <div class="col-sm-6">
+    <div class="col-sm-6 mb-3">
       <%= form.label "Customer Name: ", class: "form-label" %>
-      <input type="text" class="form-control" value="<%= @customer_payment.sales_invoice.present? ? @customer_payment.sales_invoice.customer.name : "" %>">
+      <input type="text" class="form-control" value="<%= @customer_payment.sales_invoice.present? ? @customer_payment.sales_invoice.customer.name : "" %>" disabled>
     </div>
-    <div class="col-sm-6">
+    <div class="col-sm-6 mb-3">
       <%= form.label :mobile, class: "form-label" %>
-      <input type="number" class="form-control" value="<%= @customer_payment.sales_invoice.present? ? @customer_payment.sales_invoice.customer.mobile : "" %>">
+      <input type="number" class="form-control" value="<%= @customer_payment.sales_invoice.present? ? @customer_payment.sales_invoice.customer.mobile : "" %>" disabled>
     </div>
 
-    <div class="col-sm-6">
-      <%= form.label :payment_amount, class: "form-label" %>
+    <div class="col-sm-6 mb-3">
+      <%= form.label :payment_amount, class: "form-label" %><span class="required">*</span>
       <% panding_payment = @customer_payment.sales_invoice.total_amount.to_f - @customer_payment.sales_invoice.customer_payments&.sum(:payment_amount).to_f%>
-      <input type="text" name="customer_payment[payment_amount]", class="form-control" value="<%= @customer_payment.sales_invoice.present? ? panding_payment : "" %>">
+      <input type="text" name="customer_payment[payment_amount]", class="form-control" value="<%= @customer_payment.sales_invoice.present? ? panding_payment : "" %>" id="payment_amount">
+      <p id="payment_amount_error" class="error_message"></p>
     </div>
 
-    <div class="col-sm-6">
+    <div class="col-sm-6 mb-3">
       <%= form.label "Total Bill Amount: ", class: "form-label" %>
-      <input type="text" class="form-control" value="<%= @customer_payment.sales_invoice.present? ? @customer_payment.sales_invoice.total_amount.to_f : "" %>">
+      <input type="text" class="form-control" value="<%= @customer_payment.sales_invoice.present? ? @customer_payment.sales_invoice.total_amount.to_f : "" %>" disabled>
     </div>
     <%= form.hidden_field :sales_invoice_id, id: 'selected_sales_invoice_id', value: @customer_payment.sales_invoice.id%>
 
-    <div class="col-sm-6">
-      <%= form.label :payment_mode, class: "form-label" %><br />
+    <div class="col-sm-6 mb-3">
+      <%= form.label :payment_mode, class: "form-label" %><span class="required">*</span><br />
       <%= form.radio_button :payment_mode, 'by_cash', id: "payment_mode_cash", class: "payment-mode-radio", checked: true %> By Cash<br />
       <%= form.radio_button :payment_mode, 'by_cheque', id: "payment_mode_cheque", class: "payment-mode-radio" %> By Cheque<br />
       <div id="check_number_input" style="display: none;">
-        <%= form.label :cheque_number, "Check Number", class: "form-label" %><br />
+        <%= form.label :cheque_number, "Check Number", class: "form-label" %><span class="required">*</span><br />
         <%= form.text_field :cheque_number, id: "check_number_field", class:"form-control"%>
+        <p id="check_number_field_error" class="error_message"></p>
       </div>
     </div>
-    <div class="col-sm-6">
-      <%= form.label :payment_date, class: "form-label" %>
-      <%= form.date_field :payment_date, class: "form-control", required: true %>
+    <div class="col-sm-6 mb-3">
+      <%= form.label :payment_date, class: "form-label" %><span class="required">*</span>
+      <%= form.date_field :payment_date, class: "form-control", min: Date.today %>
+      <p id="customer_payment_payment_date_error" class="error_message"></p>
     </div>
   </div>
   <button type="submit" class="btn btn-primary">Submit</button>
 </div>
 
 <script>
-  document.addEventListener("DOMContentLoaded", function() {
+    $(document).ready(function() {
       var cashRadio = document.getElementById("payment_mode_cash");
       var chequeRadio = document.getElementById("payment_mode_cheque");
       var checkNumberInput = document.getElementById("check_number_input");
 
-      $("#payment_mode_cheque").on("change", function() {
+      $("#payment_mode_cheque").on("click", function() {
           if (this.checked) {
               checkNumberInput.style.display = "block";
           }
       });
-      $("#payment_mode_cash").on("change", function() {
+      $("#payment_mode_cash").on("click", function() {
           if (this.checked) {
               checkNumberInput.style.display = "none";
           }
@@ -69,5 +72,30 @@
     $("form").on("submit", function() {
       return validatePaymentMode();
     });
+  });
+
+  // Function to validate form
+  function validateForm() {
+    const fields = document.querySelectorAll('input[name="customer_payment[payment_amount]"], input[name="customer_payment[cheque_number]"], input[name="customer_payment[payment_date]"]');
+    let isValid = true;
+
+    fields.forEach(field => {
+      const errorElement = document.getElementById(`${field.id}_error`);
+      errorElement.innerText = '';
+      if (field.value.trim() === '') {
+        const fieldName = field.name.split('[')[1].split(']')[0].split('_').join(' ');
+        errorElement.innerText = `${fieldName.charAt(0).toUpperCase()}${fieldName.slice(1)} can't be blank.`;
+        isValid = false;
+      }
+    });
+
+    return isValid;
+  }
+
+  // Form submission event listener
+  document.getElementById('customer_payment').addEventListener('submit', function(event) {
+    if (!validateForm()) {
+      event.preventDefault(); // Prevent form submission
+    }
   });
 </script>
