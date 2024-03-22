@@ -40,6 +40,7 @@
                   <tr>
                     <th> Name </th>
                     <th> Mobile </th>
+                    <th> Invoice Number </th>
                     <th> Payment amount </th>
                     <th> Payment mode </th>
                     <th> Payment date </th>
@@ -50,6 +51,7 @@
                     <tr>
                       <td><%= customer_payment.sales_invoice.customer.name %></td>
                       <td><%= customer_payment.sales_invoice.customer.mobile %></td>
+                      <td><%= customer_payment.sales_invoice.invoice_number %></td>
                       <td><%= customer_payment.payment_amount %></td>
                       <td><%= customer_payment.payment_mode == "by_cash" ? "Cash" : "Cheque" %></td>
                       <td><%= customer_payment.payment_date.strftime("%d-%m-%y") %></td>
