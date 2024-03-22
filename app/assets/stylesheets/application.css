@@ -21545,6 +21545,7 @@ select#customer_particulars_particular {
   color: red;
   font-size: 12px;
   margin-top: 4px;
+  margin-bottom: 0px;
 }
 .flash-message {
   position: absolute;
@@ -21597,6 +21598,49 @@ select#customer_particulars_particular {
 }
 .profile-image {
   width: 40px;
+  height: 40px;
+}
+.profile-image-container {
+  width: 120px;
+  height: 120px;
+  border-radius: 100%;
+  text-align: center;
+  font-size: 50px;
+  color: white;
+  background-color: #00abf0;
+}
+.upload-image {
+  position: absolute;
+  left: 21px;
+  top: 0;
+  display: block;
+  height: 100%;
+  border-radius: 77px;
+  opacity: 0;
+}
+.close-button {
+  position: absolute;
+  left: 106px;
+  top: 3px;
+  background: black;
+  border: 0;
+  border-radius: 25px;
+  width: 27px;
+  line-height: 25px;
+  color: #fff;
+}
+#profile-response-message {
+  position: absolute;
+  top: 100px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  text-align: center;
+  width: 30%;
+}
+.response-message {
+  color: green;
+  border-radius: 50px;
 }
 
 .card h2 {
