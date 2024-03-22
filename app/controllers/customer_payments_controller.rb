@@ -1,6 +1,10 @@
 class CustomerPaymentsController < ApplicationController
 	before_action :set_customer_payment, only:[:edit, :update, :show, :destroy]
 
+  def index
+    @customer_payments = CustomerPayment.paginate( page: params[:page], per_page: 5).order("created_at DESC")
+  end
+
   def new
     sales_invoice = SalesInvoice.find(params[:id])
     @customer_payment = sales_invoice.customer_payments.new
