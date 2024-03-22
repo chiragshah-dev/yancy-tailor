@@ -15,8 +15,8 @@
               <table class="table">
                 <thead class="sticky-header btn-gradient-primary">
                   <tr>
-                  <th> Id </th>
                   <th> Invoice Number </th>
+                  <th> Customer Name </th>
                   <th> Bill Date </th>
                   <th> Trail Date </th>
                   <th> Delievery Date </th>
@@ -29,7 +29,7 @@
                 <tbody id="customerTable">
                   <% @sales_invoices.each do |sales_invoice|%>
                     <tr>
-                      <td><%= sales_invoice.id %></td>
+                      <td><%= sales_invoice.customer.name %></td>
                       <td><%= sales_invoice.invoice_number %></td>
                       <td><%= sales_invoice.bill_date.strftime("%d-%m-%y") %></td>
                       <td><%= sales_invoice.trial_date.strftime("%d-%m-%y") %></td>

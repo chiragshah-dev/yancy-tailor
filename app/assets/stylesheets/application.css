@@ -21487,9 +21487,10 @@ dl li {
 }
 
 .row-calss {
-    margin-top: 13px;
-    height: 35px;
-    margin-left: 30px;
+  margin-top: 13px;
+  height: 35px;
+  margin-left: 2px;
+  text-align: center;
 }
 
 .table-header {

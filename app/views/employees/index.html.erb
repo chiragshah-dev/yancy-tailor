@@ -15,7 +15,6 @@
               <table class="table">
                 <thead class="sticky-header btn-gradient-primary">
                   <tr>
-                  <th> Id </th>
                   <th class="table-name-width"> Name </th>
                   <th> Email </th>
                   <th> Address </th>
@@ -31,7 +30,6 @@
                 <tbody id="customerTable">
                   <% @employees.each do |employee|%>
                     <tr>
-                      <td><%= employee.id %></td>
                       <td><%= employee.name %></td>
                       <td><%= employee.email %></td>
                       <td><%= employee.address %></td>
