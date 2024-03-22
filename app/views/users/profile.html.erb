@@ -1,0 +1,192 @@
+<div class="main-panel">
+  <div id="profile-response-message"></div>
+  <div class="container w-50">
+    <%= render "devise/shared/error_messages", resource: current_user %>
+  </div>
+  <div class="content-wrapper">
+    <div class="row">
+      <div class="col-12 grid-margin">
+        <div class="card"> 
+          <div class="d-flex back-button">
+            <%= button_to root_path, method: :get, class: "btn btn-gradient-success btn-rounded btn-fw round-circle" do %>
+              <i class="fa fa-long-arrow-left" aria-hidden="true"></i>
+            <% end %>
+            <h4 class="ms-2 mb-0">User Profile</h4>
+          </div>
+
+          <%= form_with model: current_user, url: update_profile_path, method: :put, id: 'profile' do |form| %>
+            <div class="card-body">
+              <div class='row'>
+                <label class="form-label mb-3">Profile image</label>
+                <div class="col-sm-12 mb-3" style="position: relative;">
+                  <%= image_tag (current_user.profile_image.attached? ? current_user.profile_image : "profile.png"), alt: "Profile Avatar", class: 'rounded-circle', id: 'profile_image', style: "width: 120px; height: 120px;" %>
+                  <input type="file" id="upload_profile_image" name="profile_image" class="form-control" hidden>
+                  <label for="upload_profile_image" class='btn btn-info me-3 upload-image'>Upload</label>
+                  <button type="button" class='close-button' id='close-button'>&times;</button>
+                </div>
+
+                <div class="col-sm-6 mb-3">
+                  <label for="phone" class="form-label">Phone</label>
+                  <input type="number" id="phone" name="phone" class="form-control" value="<%= current_user.phone%>" disabled>
+                </div>
+
+                <div class="col-sm-6 mb-3">
+                  <label for="email" class="form-label">Email</label>
+                  <input type="text" id="email" name="email" class="form-control" value="<%= current_user.email%>" disabled>
+                </div>
+
+                <div class="col-sm-6 mb-3">
+                  <%= form.label :name, class: "form-label" %><span class="required">*</span>
+                  <%= form.text_field :name, class: "form-control", value: current_user.name %>
+                  <p id="user_name_error" class="error_message"></p>
+                </div>
+
+                <div class="col-sm-6 mb-3">
+                  <%= form.label :address, class: "form-label" %><span class="required">*</span>
+                  <%= form.text_field :address, class: "form-control", value: current_user.address %>
+                  <p id="user_address_error" class="error_message"></p>
+                </div>
+
+                <div class="col-sm-6 mb-3">
+                  <%= form.label :city, class: "form-label" %>
+                  <%= form.text_field :city, class: "form-control", value: current_user.city %>
+                </div>
+
+                <div class="col-sm-6 mb-3">
+                  <%= form.label :state, class: "form-label" %>
+                  <%= form.text_field :state, class: "form-control", value: current_user.state %>
+                </div>
+
+                <div class="col-sm-6 mb-3">
+                  <%= form.label :country, class: "form-label" %>
+                  <%= form.text_field :country, class: "form-control", value: current_user.country %>
+                </div>
+
+                <div class="col-sm-6 mb-3">
+                  <%= form.label :dob, class: "form-label" %>
+                  <%= form.date_field :dob, class: "form-control", value: current_user.dob.present? ? current_user.dob.to_date.strftime('%Y-%m-%d') : '' %>
+                </div>
+
+                <div class="col-sm-6 mb-3">
+                  <%= form.label :home_phone, class: "form-label" %>
+                  <%= form.number_field :home_phone, class: "form-control", value: current_user.home_phone %>
+                </div>
+
+                <div class="col-lg-6 mb-3">
+                  <%= form.label :maritial_status, class:"form-label" %>
+                  <%= form.select :maritial_status, options_for_select([['Select Marital Status', ''], ['Married', 'married'], ['Un Married', 'un_married']], selected: current_user.id.present? ? current_user.maritial_status : "Select Marital Status"), { prompt: 'Select value' }, { class: "form-control form-select select-particulars p-3",  style: "color: black; background-color: white;" } %>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-gradient-primary btn-rounded btn-fw">Submit</button>
+              <%= link_to "Cancel", root_path, class: "btn btn-gradient-success btn-rounded btn-fw", id: "cancel-button"%>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Function to validate form
+  function validateForm() {
+    const fields = document.querySelectorAll('input[name="user[name]"], input[name="user[address]"]');
+    let isValid = true;
+
+    fields.forEach(field => {
+      const errorElement = document.getElementById(`${field.id}_error`);
+      errorElement.innerText = '';
+      if (field.value.trim() === '') {
+        const fieldName = field.name.split('[')[1].split(']')[0].split('_').join(' ');
+        errorElement.innerText = `${fieldName.charAt(0).toUpperCase()}${fieldName.slice(1)} can't be blank.`;
+        isValid = false;
+      }
+    });
+
+    return isValid;
+  }
+
+  // Form submission event listener
+  document.getElementById('profile').addEventListener('submit', function(event) {
+    if (!validateForm()) {
+      event.preventDefault(); // Prevent form submission
+    }
+  });
+
+  <% if current_user.profile_image.present? %>
+    $('#close-button').show();
+  <% else %>
+    $('#close-button').hide();
+  <% end %>
+
+  document.getElementById('upload_profile_image').addEventListener('change', function(event) {
+    const csrfToken = $('meta[name="csrf-token"]').attr('content'); // Get CSRF token
+    var formData = new FormData()
+    formData.append('profile_image', event.target.files[0]);
+
+    $.ajax({
+      type: 'POST',
+      url: '/update_profile_image',
+      headers: {
+        'X-CSRF-Token': csrfToken // Include CSRF token in headers
+      },
+      processData: false,
+      contentType: false,
+      data: formData,
+      success: (response) => {
+        $('#profile_image').attr('src', response.newImageUrl);
+        $('#dropdown-profile-image').attr('src', response.newImageUrl);
+        $('#profile-response-message').html(`
+          <div class="alert alert-success alert-dismissible fade show response-message" role="alert">
+            <div id="error_explanation" data-turbo-cache="false">
+              ${response.message}
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="font-size: 10px;margin-right: 10px;"></button>
+          </div>
+        `);
+        $('#close-button').show();
+
+        const responseMessageContainer = $('#profile-response-message');
+        setTimeout(() => {
+          responseMessageContainer.html('');
+        }, 5000);
+      },
+      error: function(error) {
+        console.error('Error:', error);
+      }
+    });
+  });
+
+  document.getElementById('close-button').addEventListener('click', function(event) {
+    const csrfToken = $('meta[name="csrf-token"]').attr('content'); // Get CSRF token
+    $.ajax({
+      type: 'DELETE',
+      url: '/remove_profile_image',
+      headers: {
+        'X-CSRF-Token': csrfToken // Include CSRF token in headers
+      },
+      success: (response) => {
+        $('#profile_image').attr('src', response.newImageUrl);
+        $('#dropdown-profile-image').attr('src', response.newImageUrl);
+        $('#profile-response-message').html(`
+          <div class="alert alert-success alert-dismissible fade show response-message" role="alert">
+            <div id="error_explanation" data-turbo-cache="false">
+              ${response.message}
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="font-size: 10px;margin-right: 10px;"></button>
+          </div>
+        `);
+        $('#close-button').hide();
+
+        const responseMessageContainer = $('#profile-response-message');
+        setTimeout(() => {
+          responseMessageContainer.html('');
+        }, 5000);
+      },
+      error: function(error) {
+        console.error('Error:', error);
+      }
+    });
+  });
+</script>

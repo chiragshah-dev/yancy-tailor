@@ -18,6 +18,10 @@ Rails.application.routes.draw do
   get "generate_pdf", to:"sales_invoices#generate_pdf"
   post "import_customers", to:"customers#import_customers"
   post "change_password", to:"users#change_password"
+  get "profile", to:"users#profile"
+  put "update_profile", to:"users#update_profile"
+  post "update_profile_image", to:"users#update_profile_image"
+  delete "remove_profile_image", to:"users#remove_profile_image"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Defines the root path route ("/")
