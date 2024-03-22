@@ -31,10 +31,24 @@
                 <%= f.password_field :password_confirmation, autocomplete: "current-password", class:"form-control form-control-lg" %>
                 <p id="user_password_confirmation_error" class="error_message"></p>
               </div>
-              
+
               <div class="form-group">
-                <%= f.label :logo %><br />
-                <%= f.file_field :logo, autocomplete: "current-password", class:"form-control form-control-lg" %>
+                <%= f.label "Company Name" %><br />
+                <input type="text" name="company_name" class="form-control form-control-lg">
+              </div> 
+
+              <div class="form-group">
+                <%= f.label "Company Email" %><br />
+                <input type="text" name="company_email" class="form-control form-control-lg">
+              </div> 
+
+              <div class="form-group">
+                <%= f.label "Company Mobile" %><br />
+                <input type="number" name="company_mobile" class="form-control form-control-lg">
+              </div>
+              <div class="form-group">
+                <%= f.label :profile_image %><br />
+                <%= f.file_field :profile_image, autocomplete: "current-password", class:"form-control form-control-lg" %>
               </div> 
               <% if devise_mapping.rememberable? %>
                 <div class="field">

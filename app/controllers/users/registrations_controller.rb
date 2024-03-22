@@ -14,8 +14,9 @@ class Users::RegistrationsController < Devise::RegistrationsController
   # POST /resource
   def create
     super do |resource|
-      company = Company.new(name: params[:company_name], mobile: params[:company_mobile], email: params[:company_email], address: params[:company_address])
+      company = Company.new(name: params[:company_name], mobile: params[:company_mobile], email: params[:company_email])
       company.logo.attach(params[:user][:logo])
+      binding.pry
       if company.save
         resource.update(company_id: company.id)
       end
@@ -50,7 +51,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   # If you have extra params to permit, append them to the sanitizer.
   def configure_sign_up_params
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:phone, :email])
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:phone, :email, :profile_image])
   end
 
   # def after_sign_up_path_for(resource)
