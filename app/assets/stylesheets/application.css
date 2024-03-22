@@ -21552,3 +21552,39 @@ select#customer_particulars_particular {
   width: 25%;
   border-radius: 50px;
 }
+.custom-dropdown {
+  display: inline-block;
+  position: relative;
+}
+.custom-dropdown-options {
+  display: none;
+  position: absolute;
+  overflow: auto;
+  right: 0;
+  width: 160px;
+  background-color:#fff;
+  border-radius: 5px;
+  box-shadow: 0px 10px 10px 0px rgba(0,0,0,0.4);
+}
+.custom-dropdown-options a,
+.custom-dropdown-options a#change-password {
+  display: block;
+  color: #000000;
+  padding: 5px;
+  text-decoration: none;
+  padding: 10px 20px;
+}
+.custom-dropdown-options a:hover {
+  color: #0a0a23;
+  background-color: #ddd;
+  border-radius: 5px;
+}
+.custom-dropdown:hover .custom-dropdown-options {
+  display: block;
+}
+#change-password-errors {
+  padding: 10px 20px 0;
+}
+.profile-image {
+  width: 40px;
+}
