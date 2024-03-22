@@ -12,8 +12,13 @@
     <div class="col-sm-6 mb-3">
       <%= form.label :payment_amount, class: "form-label" %><span class="required">*</span>
       <% panding_payment = @customer_payment.sales_invoice.total_amount.to_f - @customer_payment.sales_invoice.customer_payments&.sum(:payment_amount).to_f%>
-      <input type="text" name="customer_payment[payment_amount]", class="form-control" value="<%= @customer_payment.sales_invoice.present? ? panding_payment : "" %>" id="payment_amount">
+      <input type="number" name="customer_payment[payment_amount]", class="form-control" value="<%= @customer_payment.sales_invoice.present? ? panding_payment : "" %>" id="payment_amount", step="any">
       <p id="payment_amount_error" class="error_message"></p>
+    </div>
+
+    <div class="col-sm-6 mb-3">
+      <%= form.label "Invoice number: ", class: "form-label" %>
+      <input type="text" class="form-control" value="<%= @customer_payment.sales_invoice.present? ? @customer_payment.sales_invoice.invoice_number : "" %>" disabled>
     </div>
 
     <div class="col-sm-6 mb-3">

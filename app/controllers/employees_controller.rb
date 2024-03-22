@@ -22,8 +22,8 @@ class EmployeesController < ApplicationController
   end
 
   def update
-    employee = EmployeeService.set_employee(params)
-    if @employee = employee.update(employee_params)
+    @employee = EmployeeService.set_employee(params)
+    if @employee.update(employee_params)
       redirect_to employees_path, notice: "Employee updated successfully"
     else
       redirect_back(fallback_location: root_path, flash: { error: @employee.errors.full_messages.join(', ') } )
