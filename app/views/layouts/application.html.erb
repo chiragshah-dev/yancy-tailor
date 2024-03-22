@@ -26,10 +26,10 @@
             <a class="navbar-brand brand-logo" href="<%= root_path %>">
               <% if current_user.company.logo.attached? %>
                 <% background_company_logo = current_user.company.logo %>
+                <div class="project-logo" style="background-image: url('<%= url_for(background_company_logo) %>')">
               <% else %>
-                <% background_company_logo = "" %>
+                <div class="project-logo" style="background-image: image_path('tailor_default.png')">
               <% end %>
-              <div class="project-logo" style="background-image: url('<%= url_for(background_company_logo) %>')">
                 
               </div>
             </a>
