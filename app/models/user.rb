@@ -6,6 +6,7 @@ class User < ApplicationRecord
   validates :phone, uniqueness: true
   belongs_to :company
   validates :phone, format: { with: /\A(\+\d{1,3})?\d{10}\z/, message: "should be a valid phone number" }
+  has_one_attached :profile_image
 
   def email_required?
   false

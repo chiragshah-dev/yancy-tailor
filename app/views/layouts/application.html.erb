@@ -41,8 +41,15 @@
               </div>
             <% end %>
             <ul class="navbar-nav navbar-nav-right">
-              <li class="nav-item nav-logout d-none d-lg-block">
-                <%= link_to "Logout", destroy_user_session_path, data: { turbo_method: :delete, turbo: true }, class: 'btn btn-gradient-danger w-100 text-start' %>
+              <li>
+                <div class="custom-dropdown">
+                  <button class="btn"><%= image_tag (current_user.profile_image.attached? ? current_user.profile_image : "profile.png"), alt: "Profile Avatar", class: 'profile-image' %></button>
+                  <div class="custom-dropdown-options">
+                    <a href="#">Profile</a>
+                    <a role="button" id="change-password">Change Password</a>
+                    <%= link_to "Logout", destroy_user_session_path, data: { turbo_method: :delete, turbo: true } %>
+                  </div>
+                </div>
               </li>
             </ul>
             <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
@@ -91,12 +98,25 @@
     <% else %>
       <%= yield %>
     <% end %>
+    <div class="modal" id="change-password-model" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Change Password</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <%= render "users/change_password" %>
+        </div>
+      </div>
+    </div>
     <script>
       $(document).ready(function() {
         const flashMessageContainer = $('.flash-message');
         setTimeout(() => {
           flashMessageContainer.hide();
         }, 5000);
+
+        $('#change-password').on('click', () => $('#change-password-model').modal('show'));
       });
     </script>
   </body>

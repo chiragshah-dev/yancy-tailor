@@ -17,6 +17,7 @@ Rails.application.routes.draw do
   get "get_sales_invoice", to:"home#get_sales_invoice"
   get "generate_pdf", to:"sales_invoices#generate_pdf"
   post "import_customers", to:"customers#import_customers"
+  post "change_password", to:"users#change_password"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Defines the root path route ("/")
