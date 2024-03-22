@@ -1,0 +1,116 @@
+<div class="main-panel">
+  <div class="content-wrapper">
+    <div class="row">
+      <div class="col-12 grid-margin">
+        <div class="card"> 
+          <div class="d-flex back-button">
+            <h4 class="ms-2 mb-0">Sales Invoice</h4>
+          </div>
+          <%= nested_form_for @sales_invoice, url: sales_invoice_path(@sales_invoice), local: true, method: (@sales_invoice.persisted? ? :patch : :post), multipart: true do |form| %>
+            <div class="card-body">
+              <div class='row'>
+                <div class="col-lg-6 mb-3">
+                  <%= form.label "Customer Phone", class: "form-label mb-3" %><span class="required">*</span>
+                  <input type="number" id="customer_search" name="customer_phone" class="form-control" value="<%= @sales_invoice.customer_id.present? ? @sales_invoice.customer.mobile : "Search customer" %>" disabled>
+                  <%= form.hidden_field :customer_id, id: 'selected_customer_id' %>
+                  <ul id="autocomplete-results_cities" class="autocomplete-results border-0 rounded me-2 mt-1"></ul>
+                  <p id="selected_customer_id_error" class="error_message"></p>
+                </div>
+                <div class="col-lg-6 mb-3">
+                  <%= form.label "Customer Name", class: "form-label mb-3" %>
+                  <input type="text" id="customer_name" class="form-control" value="<%= @sales_invoice.customer_id.present? ? @sales_invoice.customer.name : "" %>" disabled>
+                </div>
+                <div class="col-lg-6 mb-3">
+                  <%= form.label :invoice_number, class: "form-label mb-3" %>
+                  <%= form.text_field :invoice_number, class: "form-control pointer-events" %>
+                </div>
+                <div class="col-lg-6 mb-3">
+                  <%= form.label :bill_date, class: "form-label mb-3" %><span class="required">*</span>
+                  <%= form.date_field :bill_date, class: "form-control", min: Date.today, disabled: true %>
+                  <p id="sales_invoice_bill_date_error" class="error_message"></p>
+                </div>
+                <div class="col-lg-6 mb-3">
+                  <%= form.label :trial_date, class: "form-label mb-3" %><span class="required">*</span>
+                  <%= form.date_field :trial_date, class: "form-control", min: Date.today, disabled: true %>
+                  <p id="sales_invoice_trial_date_error" class="error_message"></p>
+                </div>
+                <div class="col-lg-6 mb-3">
+                  <%= form.label :delievery_date, class: "form-label mb-3" %><span class="required">*</span>
+                  <%= form.date_field :delievery_date, class: "form-control", min: Date.today, disabled: true %>
+                  <p id="sales_invoice_delievery_date_error" class="error_message"></p>
+                </div>
+
+                <div style="padding-top: 15px;">
+                  <div class="table-header btn-gradient-primary">
+                    <div class="row">
+                      <div class="col-md-1 row-calss" style="max-width: 0px"></div>
+                      <div class="col-md-5 row-calss">Particular</div>
+                      <div class="col-md-2 row-calss">Qty</div>
+                      <div class="col-md-2 row-calss">Price</div>
+                      <div class="col-md-2 row-calss">Amount</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="measurement-fields mt-3">
+                  <%= form.fields_for :sales_invoice_items do |item_form| %>
+                    <div class="form-group">
+                      <div class="d-flex customerTable multiply-value-1">
+                        <% if params[:action] == "edit"%>
+                          <% if item_form.object == @sales_invoice.sales_invoice_items.first %>
+                            <button type="button" id="hide-button" class="btn btn-gradient-success btn-rounded btn-fw add-measurement round-circle me-2" style="height: 48px;"><i class="fa fa-plus" aria-hidden="true"></i></button>
+                          <% else %>
+                            <button type="button" class="btn btn-gradient-danger btn-rounded btn-fw remove-measurement round-circle me-2" style="height: 48px;"><i class="fa fa-trash" aria-hidden="true"></i></button>
+                          <% end %>
+                        <% else %>
+                          <button type="button" id="hide-button" class="btn btn-gradient-success btn-rounded btn-fw add-measurement round-circle " style="height: 48px;"><i class="fa fa-plus" aria-hidden="true"></i></button>
+                        <% end %>
+                        <div class="d-flex col-md-12" style="margin-left: 10px;">
+                          <div class="col-md-5 me-1">
+                            <%= item_form.select :particular_id, options_for_select(@particulars.map { |particular| [particular.name, particular.id] }, item_form.object.particular_id), { prompt: "Select particular"}, { class: "form-control form-select select-particulars", style: "color: black; background-color: white; padding: 11px;", disabled: true } %>
+                            <p id="sales_invoice_sales_invoice_items_attributes_0_particular_id_error" class="error_message"></p>
+                          </div>
+                          <div class="col-md-2 me-1">
+                            <%= item_form.number_field :qty, class: "form-control measurement", disabled: true %>
+                            <p id="sales_invoice_sales_invoice_items_attributes_0_qty_error" class="error_message"></p>
+                          </div>
+                          <div class="col-md-2 me-1">
+                            <%= item_form.number_field :price, class: "form-control measurement", disabled: true %>
+                            <p id="sales_invoice_sales_invoice_items_attributes_0_price_error" class="error_message"></p>
+                          </div>
+                          <div class="col-md-2" style="max-width: 230px;">
+                            <%= item_form.number_field :amount, class: "form-control measurement", disabled: true %>
+                            <p id="sales_invoice_sales_invoice_items_attributes_0_amount_error" class="error_message"></p>
+                          </div>
+                          <%= item_form.check_box :_destroy, class:"d-none" %>
+                        </div>
+                      </div>
+                    </div>
+                  <% end %>
+                </div>
+
+                <div class="col-md-12 d-flex flex-wrap justify-content-end">
+                  <div class="total-fields-class col-md-5">
+                    <div class="col-lg-12 mb-3 d-flex justify-content-end align-items-center">
+                      <%= form.label :advance_amount, class: "form-label" %>
+                      <%= form.text_field :advance_amount, class: "form-control pointer-events-1", id:"advance_amount", disabled: true %>
+                    </div>
+
+                    <div class="col-lg-12 mb-3 d-flex justify-content-end align-items-center">
+                      <%= form.label :discount_amount, class: "form-label" %>
+                      <%= form.text_field :discount_amount, class: "form-control pointer-events-1", id:"discount_amount", disabled: true %>
+                    </div>
+
+                    <div class="col-lg-12 mb-3 d-flex justify-content-end align-items-center">
+                      <%= form.label :total_amount, class: "form-label" %>
+                      <%= form.text_field :total_amount, class: "form-control pointer-events pointer-events-1", id: "total_amount", disabled: true %>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

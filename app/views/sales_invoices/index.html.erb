@@ -15,8 +15,8 @@
               <table class="table">
                 <thead class="sticky-header btn-gradient-primary">
                   <tr>
-                  <th> Invoice Number </th>
                   <th> Customer Name </th>
+                  <th> Invoice Number </th>
                   <th> Bill Date </th>
                   <th> Trail Date </th>
                   <th> Delievery Date </th>
@@ -41,17 +41,12 @@
                         <div class="d-flex justify-content-end">
                           <% if (sales_invoice.customer_payments&.sum(:payment_amount).to_f < sales_invoice.total_amount.to_f) %>
                             <%= link_to "Payment", new_customer_payment_path(id: sales_invoice.id), class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Pay" %>
-                          
+                            <%= link_to edit_sales_invoice_path(sales_invoice), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Edit" do %>
+                              <i class="mdi mdi-grease-pencil"></i>
+                            <% end %>
+                          <% else %>
+                            <%= link_to "Show", sales_invoice_path(sales_invoice), class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Show" %>
                           <% end %>
-
-                          <%= link_to edit_sales_invoice_path(sales_invoice), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Edit" do %>
-                            <i class="mdi mdi-grease-pencil"></i>
-                          <% end %>
-                        
-                          <%= button_to sales_invoice_path(sales_invoice), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw round-circle me-2", title: "Delete" do %>
-                            <i class="mdi mdi-delete"></i>
-                          <% end %>
-                        
                           <%= link_to generate_pdf_path(id: sales_invoice.id, format: :pdf), target: "_blank", class: "btn btn-gradient-secondary btn-rounded btn-fw round-circle", title: "Print" do %>
                             <i class="mdi mdi-printer"></i>
                           <% end %>

@@ -15,6 +15,11 @@ class SalesInvoicesController < ApplicationController
         end
     end
 
+    def show
+        @sales_invoice = SalesInvoice.find(params[:id])
+        @particulars = Particular.all
+    end
+
     def new
         @sales_invoice = SalesInvoice.new
         @sales_invoice.sales_invoice_items.build
