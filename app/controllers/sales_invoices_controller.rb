@@ -72,6 +72,19 @@ class SalesInvoicesController < ApplicationController
           end
         end
     end
+    def generate_customer_pdf
+        @invoice = SalesInvoice.find(params[:id])
+        respond_to do |format|
+          format.html
+          format.pdf do
+            render pdf: "Invoice",
+                   template: "sales_invoices/customer_print_pdf",
+                   formats: [:html],
+                   disposition: :inline,
+                   layout: 'pdf'
+          end
+        end
+    end
 
     private
 

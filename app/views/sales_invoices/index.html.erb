@@ -47,9 +47,13 @@
                           <% else %>
                             <%= link_to "Show", sales_invoice_path(sales_invoice), class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Show" %>
                           <% end %>
-                          <%= link_to generate_pdf_path(id: sales_invoice.id, format: :pdf), target: "_blank", class: "btn btn-gradient-secondary btn-rounded btn-fw round-circle", title: "Print" do %>
+                          <%= link_to generate_pdf_path(id: sales_invoice.id, format: :pdf), target: "_blank", class: "btn btn-gradient-dark btn-rounded btn-fw round-circle", title: "Print" do %>
                             <i class="mdi mdi-printer"></i>
                           <% end %>
+                          <%= link_to generate_customer_pdf_path(id: sales_invoice.id, format: :pdf), target: "_blank", class: "btn btn-gradient-secondary btn-rounded btn-fw round-circle", title: "Customer Print" do %>
+                            <i class="mdi mdi-printer"></i>
+                          <% end %>
+                          
                         </div>
                       </td>
                     </tr>

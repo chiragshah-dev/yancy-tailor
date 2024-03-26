@@ -1,221 +1,167 @@
-<html>
+<div class="container">
+  <div class="row pad-top-botm client-info">
+   	<table width="100%" border="0px">
+   		<tr>
+   			<td width="45%">
+   			  <div class="col-lg-6 col-md-6 col-sm-6 ">
+						<%= image_tag (current_user.company.logo.attached? ? current_user.company.logo : asset_url("tailor_default.png")), alt: "Profile Avatar", style:"max-width:100px;" %>
+          </div>
+   			</td>
+   			<td width="10%">&nbsp;
+   			</td>
+   			<td width="45%" align="right">
+   				<div class="col-lg-6 col-md-6 col-sm-6">
+            <strong><p><%= current_user.company.name %></p></strong>
+            <p><b>Address:</b> <%= current_user.company.address %></p>
+         </div>
+   			</td>
+   		</tr>
+   	</table>
+  </div>
+  <div class="row text-center contact-info">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+      <hr>
+      <span>
+        <strong>Email : </strong>  <%= current_user.company.email %> 
+      </span>
+      <span>
+        <strong>Call : </strong>  <%= current_user.company.mobile %> 
+     	</span>
+     	<hr>
+    </div>
+  </div>
+  <div class="row pad-top-botm client-info">
+   	<table width="100%" border="0px" valign="top">
+   		<tr>
+   			<td width="50%" valign="top">
+   				<div>
+         		<h4>  <strong>Client Information</strong></h4>
+           	<b>Name :</b> <%= @invoice.customer.name %>
+           	<br>
+              <b>Address :</b> <%= @invoice.customer.address %>
+           	<br>
+           	<b>Call :</b> <%= @invoice.customer.mobile %> 
+        	</div>
+   			</td>
+   			<td width="50%" align="right" valign="top">
+   				<div>
+            <h4>  <strong>Payment Details </strong></h4>
+        	  <b>Bill Amount :  <%= @invoice.total_amount %> </b>
+            <br>
+            Bill Date :  <%= @invoice.bill_date.strftime("%d-%m-%y") %>
+            <br>
+            <b>Payment Status :  Paid</b>
+            <br>
+            Delivery Date :  <%= @invoice.delievery_date.strftime("%d-%m-%y") %>
+            <br>
+             Trail Date :  <%= @invoice.trial_date.strftime("%d-%m-%y") %>
+	        </div>
+   			</td>
+   		</tr>
+   	</table>
+  </div>
+ 	<div class="row">
+   	<div class="table-responsive" style="width: 100%; ">
+      <table border="1" width="100%" style="width: 100%; ">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+        	<% @invoice.sales_invoice_items.each do |invoice_item|%>
+        	<% customer_particulars = @invoice.customer.customer_particulars.find_by(particular_id: invoice_item.particular_id)&.particular_detail %>
+        		<tr>
+        			<td><span contenteditable style="font-size: 17px;"><strong><%= invoice_item.particular&.name %></strong></span><br>
+        				<% customer_particulars.each do |key, value| %>
+							    <%= key %>: <%= value %>&nbsp;
+							  <% end %>
+							<td align="center"><span contenteditable><%= invoice_item.qty %></span></td>
+							<td align="center"><span data-prefix></span><span contenteditable><%= invoice_item.price %></span></td>
+							<td align="center"><span data-prefix></span><span><%= invoice_item.amount.to_f %></span></td>
+            </tr>
+        	<% end %>
+        </tbody>
+      </table>
+      <br>
+      <br> 
+      <div class="ttl-amts">
+        <strong> Advance Amount:</strong><%= @invoice.advance_amount.to_f %>
+      </div>
+      <hr>     
+      <div class="ttl-amts">
+        <strong> Discount Amount:</strong><%= @invoice.discount_amount.to_f %>
+      </div>
+      <hr>
+      <div class="ttl-amts">
+        <h4> <strong>Total Amount :<%= @invoice.total_amount %></strong> </h4>
+      </div>
+   	</div>
+ 	</div>
+ 	<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+      <strong> Notes: </strong>
+      <ol>
+        <li>
+          Customers will not have to dispute if there is a change in the delivery of clothes for the reasons.</li>
+        <li>If the customer does not take clothes in one month then we will not be responsible.</li>
+        <li>Without a bill, the clothes will not be given.</li>
+        <li>Will remain a holiday on Sunday</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+
+
+<style type="text/css">
 	
-	<body>
-		<header>
-			<address contenteditable>
-				<p>Name: <%= @invoice.customer.name %></p>
-				<p>Company Name: <%= current_user.company.name %></p>
-			</address>
-		</header>
-		<article>
-			<h1>Recipient</h1>
-			<div style="margin-left: 200px; color: red;">|| Shree Ganeshay Namah ||</div></br>
-			<table class="inventory">
-				<tbody>
-					<tr>
-						<td ><span contenteditable><%= image_tag (current_user.company.logo.attached? ? current_user.company.logo : "tailor_default.png"), alt: "Profile Avatar", style:"max-width:100px;" %></span></td>
-						<td></td>
-					</tr>
-					
-				</tbody>
-			</table>
-			
-			<table class="inventory">
-				<thead>
-					<tr>
-						<th><span contenteditable>Item</span></th>
-						<th><span contenteditable>Qty</span></th>
-						<th><span contenteditable>Price</span></th>
-						<th><span contenteditable>Amount</span></th>
-					</tr>
-				</thead>
-				<tbody>
-					<% @invoice.sales_invoice_items.each do |invoice_item|%>
-						<tr>
-							<td><span contenteditable><%= invoice_item.particular&.name %></span></td>
-							<td><span contenteditable><%= invoice_item.qty %></span></td>
-							<td><span data-prefix></span><span contenteditable><%= invoice_item.price %></span></td>
-							<td><span data-prefix></span><span><%= invoice_item.amount.to_f %></span></td>
-						</tr>
-					<% end %>
-						<tr>
-							<td colspan="2" rowspan="2"> 
-								<table style="width:100%;" border="0" class="td-class">
-									<tr style="color: red;">
-										<td style="width:15px;">Note:</td>
-										<td style="width:85px;">1) Customers will not have to dispute if there is a
-							change in the delivery of clothes for the reasons.</br>
-							2) If the customer does not take clothes in one month
-							then we will not be responsible.</br>
-							3) Without a bill, the clothes will not be given.</br>
-							4)Will remain a holiday on Sunday</td>
-									</tr>
-								</table>
-							</td>
-							<td><span contenteditable>Discount</span></td>
-							<td><span contenteditable><%= @invoice.total_amount.to_f - @invoice.discount_amount.to_f %></span></td>
-						</tr>
-						<tr>
-							<td><span contenteditable>Total</span></td>
-							<td><span contenteditable><%= @invoice.total_amount.to_f %></span></td>
-						</tr>
-				</tbody>
-			</table>
-
-		</article>
-	</body>
-</html>
-
-<style>
-	/* reset */
-
-*
-{
-	border: 0;
-	box-sizing: content-box;
-	color: inherit;
-	font-family: inherit;
-	font-size: inherit;
-	font-style: inherit;
-	font-weight: inherit;
-	line-height: inherit;
-	list-style: none;
-	margin: 0;
-	padding: 0;
-	text-decoration: none;
-	vertical-align: top;
+	/* =============================================================
+   GENERAL STYLES
+ ============================================================ */
+body {
+    font-family: 'Open Sans', sans-serif;
+    font-size:16px;
+    line-height:30px;
+}
+.pad-top-botm {
+    padding-bottom:40px;
+    padding-top:60px;
 }
 
-/* content editable */
+/* =============================================================
+   PAGE STYLES
+ ============================================================ */
 
-*[contenteditable] { border-radius: 0.25em; min-width: 1em; outline: 0; }
-
-*[contenteditable] { cursor: pointer; }
-
-*[contenteditable]:hover, *[contenteditable]:focus, td:hover *[contenteditable], td:focus *[contenteditable], img.hover { background: #DEF; box-shadow: 0 0 1em 0.5em #DEF; }
-
-span[contenteditable] { display: inline-block; }
-
-/* heading */
-
-h1 { font: bold 100% sans-serif; letter-spacing: 0.5em; text-align: center; text-transform: uppercase; }
-
-/* table */
-
-table { font-size: 75%; table-layout: fixed; width: 100%; }
-table { border-collapse: separate; border-spacing: 2px; }
-th, td { border-width: 1px; padding: 0.5em; position: relative; text-align: left; }
-th, td { border-radius: 0.25em; border-style: solid; }
-th { background: #EEE; border-color: #BBB; }
-td { border-color: #DDD; }
-
-.td-class td {
-	border: 0 !important;
+.contact-info span {
+    font-size:14px;
+    padding:0px 50px 0px 50px;
 }
 
-/* page */
-
-html { font: 16px/1 'Open Sans', sans-serif; overflow: auto; padding: 0.5in; }
-html { background: #999; cursor: default; }
-
-body { box-sizing: border-box; height: 11in; margin: 0 auto; overflow: hidden; padding: 0.5in; width: 8.5in; }
-body { background: #FFF; border-radius: 1px; box-shadow: 0 0 1in -0.25in rgba(0, 0, 0, 0.5); }
-
-/* header */
-
-header { margin: 0 0 3em; }
-header:after { clear: both; content: ""; display: table; }
-
-header h1 { background: #000; border-radius: 0.25em; color: #FFF; margin: 0 0 1em; padding: 0.5em 0; }
-header address { float: left; font-size: 75%; font-style: normal; line-height: 1.25; margin: 0 1em 1em 0; }
-header address p { margin: 0 0 0.25em; }
-header span, header img { display: block; float: right; }
-header span { margin: 0 0 1em 1em; max-height: 25%; max-width: 60%; position: relative; }
-header img { max-height: 100%; max-width: 100%; }
-header input { cursor: pointer; -ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=0)"; height: 100%; left: 0; opacity: 0; position: absolute; top: 0; width: 100%; }
-
-/* article */
-
-article, article address, table.meta, table.inventory { margin: 0 0 3em; }
-article:after { clear: both; content: ""; display: table; }
-article h1 { clip: rect(0 0 0 0); position: absolute; }
-
-article address { float: left; font-size: 125%; font-weight: bold; }
-
-/* table meta & balance */
-
-table.meta, table.balance { float: right; width: 36%; }
-table.meta:after, table.balance:after { clear: both; content: ""; display: table; }
-
-/* table meta */
-
-table.meta th { width: 40%; }
-table.meta td { width: 60%; }
-
-/* table items */
-
-table.inventory { clear: both; width: 100%; }
-table.inventory th { font-weight: bold; text-align: center; }
-
-table.inventory td:nth-child(1) { width: 26%; }
-table.inventory td:nth-child(2) { width: 38%; }
-table.inventory td:nth-child(3) { text-align: right; width: 12%; }
-table.inventory td:nth-child(4) { text-align: right; width: 12%; }
-table.inventory td:nth-child(5) { text-align: right; width: 12%; }
-
-/* table balance */
-
-table.balance th, table.balance td { width: 50%; }
-table.balance td { text-align: right; }
-
-/* aside */
-
-aside h1 { border: none; border-width: 0 0 1px; margin: 0 0 1em; }
-aside h1 { border-color: #999; border-bottom-style: solid; }
-
-/* javascript */
-
-.add, .cut
-{
-	border-width: 1px;
-	display: block;
-	font-size: .8rem;
-	padding: 0.25em 0.5em;	
-	float: left;
-	text-align: center;
-	width: 0.6em;
+.contact-info hr {
+    margin-top: 0px;
+margin-bottom: 0px;
 }
 
-.add, .cut
-{
-	background: #9AF;
-	box-shadow: 0 1px 2px rgba(0,0,0,0.2);
-	background-image: -moz-linear-gradient(#00ADEE 5%, #0078A5 100%);
-	background-image: -webkit-linear-gradient(#00ADEE 5%, #0078A5 100%);
-	border-radius: 0.5em;
-	border-color: #0076A3;
-	color: #FFF;
-	cursor: pointer;
-	font-weight: bold;
-	text-shadow: 0 -1px 2px rgba(0,0,0,0.333);
+.client-info {
+    font-size: 15px;
+    display: flex;
+    justify-content: space-between;
 }
 
-.add { margin: -2.5em 0 0; }
-
-.add:hover { background: #00ADEE; }
-
-.cut { opacity: 0; position: absolute; top: 0; left: -1.5em; }
-.cut { -webkit-transition: opacity 100ms ease-in; }
-
-tr:hover .cut { opacity: 1; }
-
-@media print {
-	* { -webkit-print-color-adjust: exact; }
-	html { background: none; padding: 0; }
-	body { box-shadow: none; margin: 0; }
-	span:empty { display: none; }
-	.add, .cut { display: none; }
+.ttl-amts {
+    text-align:right;
 }
 
-@page { margin: 0; }
+tr, td {
+    padding: 5px;
+}
+
+th {
+    background: blue;
+    color: white;
+}
 </style>
