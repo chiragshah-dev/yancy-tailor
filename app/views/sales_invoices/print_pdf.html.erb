@@ -46,15 +46,11 @@
    			<td width="50%" align="right" valign="top">
    				<div>
             <h4>  <strong>Payment Details </strong></h4>
-        	  <b>Bill Amount :  <%= @invoice.total_amount %> </b>
+            <strong>Bill Date :</strong>  <%= @invoice.bill_date.strftime("%d-%m-%y") %>
             <br>
-            Bill Date :  <%= @invoice.bill_date.strftime("%d-%m-%y") %>
+            <strong>Delivery Date :</strong>  <%= @invoice.delievery_date.strftime("%d-%m-%y") %>
             <br>
-            <b>Payment Status :  Paid</b>
-            <br>
-            Delivery Date :  <%= @invoice.delievery_date.strftime("%d-%m-%y") %>
-            <br>
-             Trail Date :  <%= @invoice.trial_date.strftime("%d-%m-%y") %>
+             <strong>Trail Date :</strong>  <%= @invoice.trial_date.strftime("%d-%m-%y") %>
 	        </div>
    			</td>
    		</tr>
@@ -75,9 +71,11 @@
         	<% @invoice.sales_invoice_items.each do |invoice_item|%>
         	<% customer_particulars = @invoice.customer.customer_particulars.find_by(particular_id: invoice_item.particular_id)&.particular_detail %>
         		<tr>
-        			<td><span contenteditable style="font-size: 17px;"><strong><%= invoice_item.particular&.name %></strong></span><br>
-        				<% customer_particulars.each do |key, value| %>
-							    <%= key %>: <%= value %>&nbsp;
+        			<td><span contenteditable style="font-size: 17px;"><strong><%= invoice_item.particular&.name %></strong></span>
+        				<% if customer_particulars.present? %><br>
+	        				<% customer_particulars.each do |key, value| %>
+								    <%= key %>: <%= value %>&nbsp;
+								  <% end %>
 							  <% end %>
 							<td align="center"><span contenteditable><%= invoice_item.qty %></span></td>
 							<td align="center"><span data-prefix></span><span contenteditable><%= invoice_item.price %></span></td>
@@ -89,15 +87,15 @@
       <br>
       <br> 
       <div class="ttl-amts">
-        <strong> Advance Amount:</strong><%= @invoice.advance_amount.to_f %>
+        <strong> Advance Amount: </strong><%= @invoice.advance_amount.to_f %>
       </div>
       <hr>     
       <div class="ttl-amts">
-        <strong> Discount Amount:</strong><%= @invoice.discount_amount.to_f %>
+        <strong> Discount Amount: </strong><%= @invoice.discount_amount.to_f %>
       </div>
       <hr>
       <div class="ttl-amts">
-        <h4> <strong>Total Amount :<%= @invoice.total_amount %></strong> </h4>
+        <h4> <strong>Total Amount:</strong> <%= @invoice.total_amount %></strong> </h4>
       </div>
    	</div>
  	</div>
