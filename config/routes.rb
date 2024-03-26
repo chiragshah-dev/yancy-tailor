@@ -18,6 +18,7 @@ Rails.application.routes.draw do
   get "customers_list", to:"sales_invoices#customers_list"
   get "get_sales_invoice", to:"home#get_sales_invoice"
   get "generate_pdf", to:"sales_invoices#generate_pdf"
+  get "generate_customer_pdf", to:"sales_invoices#generate_customer_pdf"
   post "import_customers", to:"customers#import_customers"
   post "change_password", to:"users#change_password"
   get "profile", to:"users#profile"
