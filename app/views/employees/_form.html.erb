@@ -46,7 +46,7 @@
 
 		<div class="col-sm-6 mb-3">
 			<%= form.label :hiring_date, class: "form-label" %><span class="required">*</span>
-			<%= form.date_field :hiring_date, class: "form-control", min: Date.today %>
+			<%= form.date_field :hiring_date, class: "form-control", value: @employee.hiring_date.present? ? @employee.hiring_date.strftime('%Y-%m-%d') : Date.today.strftime('%Y-%m-%d') %>
 			<p id="employee_hiring_date_error" class="error_message"></p>
 		</div>
 

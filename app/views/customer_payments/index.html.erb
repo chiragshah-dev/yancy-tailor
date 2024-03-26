@@ -54,7 +54,7 @@
                       <td><%= customer_payment.sales_invoice.invoice_number %></td>
                       <td><%= customer_payment.payment_amount %></td>
                       <td><%= customer_payment.payment_mode == "by_cash" ? "Cash" : "Cheque" %></td>
-                      <td><%= customer_payment.payment_date.strftime("%d-%m-%y") %></td>
+                      <td><%= customer_payment.payment_date.present? ? customer_payment.payment_date.strftime("%d-%m-%y") : '' %></td>
                     </tr>
                   <% end %>
                 </tbody>

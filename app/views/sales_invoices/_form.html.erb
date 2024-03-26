@@ -17,17 +17,17 @@
     </div>
     <div class="col-lg-6 mb-3">
       <%= form.label :bill_date, class: "form-label mb-3" %><span class="required">*</span>
-      <%= form.date_field :bill_date, class: "form-control", min: Date.today %>
+      <%= form.date_field :bill_date, class: "form-control", min: @sales_invoice.bill_date.present? ? '' : Date.today, value: @sales_invoice.bill_date.present? ? @sales_invoice.bill_date.strftime('%Y-%m-%d') : Date.today.strftime('%Y-%m-%d') %>
       <p id="sales_invoice_bill_date_error" class="error_message"></p>
     </div>
     <div class="col-lg-6 mb-3">
       <%= form.label :trial_date, class: "form-label mb-3" %><span class="required">*</span>
-      <%= form.date_field :trial_date, class: "form-control", min: Date.today %>
+      <%= form.date_field :trial_date, class: "form-control", min: @sales_invoice.trial_date.present? ? '' : Date.today, value: @sales_invoice.trial_date.present? ? @sales_invoice.trial_date.strftime('%Y-%m-%d') : Date.today.strftime('%Y-%m-%d') %>
       <p id="sales_invoice_trial_date_error" class="error_message"></p>
     </div>
     <div class="col-lg-6 mb-3">
       <%= form.label :delievery_date, class: "form-label mb-3" %><span class="required">*</span>
-      <%= form.date_field :delievery_date, class: "form-control", min: Date.today %>
+      <%= form.date_field :delievery_date, class: "form-control", min: @sales_invoice.delievery_date.present? ? '' : Date.today, value: @sales_invoice.delievery_date.present? ? @sales_invoice.delievery_date.strftime('%Y-%m-%d') : Date.today.strftime('%Y-%m-%d') %>
       <p id="sales_invoice_delievery_date_error" class="error_message"></p>
     </div>
 
