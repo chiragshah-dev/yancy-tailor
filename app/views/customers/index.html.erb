@@ -140,12 +140,19 @@ $(document).ready(function() {
 
           // Construct the URL with the query parameter
           var downloadUrl = '<%= url_for(controller: "customers", action: "download_failed_records", format: :xlsx) %>';
+          var okUrl = '<%= url_for(controller: "customers", action: "index") %>';
 
           // Generate the download link dynamically
           var downloadLink = $('<a>', {
             href: downloadUrl,
             class: 'btn btn-primary',
             text: 'Download Failed Records'
+          });
+
+          var okLink = $('<a>', {
+            href: okUrl,
+            class: 'btn btn-primary',
+            text: 'Ok'
           });
 
           // Attach click event handler to the download link
@@ -190,11 +197,21 @@ $(document).ready(function() {
             }, 1500); // Adjust the delay time as needed
           });
 
+          downloadLink.on('click', function(e) {
+            location.reload();
+          });
+
           // Clear existing content and insert the download link into the modal body
-          $('#pdfModal123 .modal-body').empty().append('<div class="modal-content text-center"><div><p><h5><span class="text-success">Success records: ' + successCount + ' </span><br> <span class="text-danger">Failed records: ' + finalFailed.length + ' </span><br><br><b>Click the below button to download the failed records.</b></h5></p></div></div>').append(downloadLink);
+          $('#pdfModal123 .modal-body').empty().append('<div class="modal-content text-center"><div><p><h5><span class="text-success">Success records: ' + successCount + ' </span><br> <span class="text-danger">Failed records: ' + finalFailed.length + ' </span><br><br><b>Click the below button to download the failed records.</b></h5></p></div></div>').append(downloadLink).append(okLink);
 
           // Add CSS to center the download link
           downloadLink.css({
+            'display': 'block',
+            'margin': '0 100px',
+            'margin-bottom': '40px'
+          });
+
+          okLink.css({
             'display': 'block',
             'margin': '0 100px',
             'margin-bottom': '40px'
