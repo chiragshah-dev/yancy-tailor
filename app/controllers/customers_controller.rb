@@ -100,8 +100,7 @@ class CustomersController < ApplicationController
   
       obj << Customer.new(name: row["cname"], address: row["address1"], city: row["city"], mobile: row["mobileno"], alternative_mobile: row["alternatemono"], state: row["state1"])
     end
-  
-    obj
+    obj = obj.uniq { |customer| customer.mobile }
 
     @imported_data = Customer.import(obj)
     @failed_customer_record = @imported_data.failed_instances
