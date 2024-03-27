@@ -28,13 +28,13 @@
                 <% background_company_logo = current_user.company.logo %>
                 <div class="project-logo" style="background-image: url('<%= url_for(background_company_logo) %>')">
               <% else %>
-                <div class="project-logo" style="background-image: image_path('tailor_default.png')">
+                <div class="project-logo" style="background-image: image_path('tailor_premium.jpg')">
               <% end %>
                 
               </div>
             </a>
 
-            <a class="navbar-brand brand-logo-mini" href="index.html"><%= image_tag current_user.company.logo.attached? ? current_user.company.logo : "tailor_default.png", alt: "Profile Avatar" %></a>
+            <a class="navbar-brand brand-logo-mini" href="index.html"><%= image_tag current_user.company.logo.attached? ? current_user.company.logo : "tailor_premium.jpg", alt: "Profile Avatar" %></a>
           </div>
           <div class="navbar-menu-wrapper d-flex align-items-stretch">
             <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">

@@ -2,6 +2,9 @@
 <!-- Include Bootstrap CSS and JavaScript -->
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
+<div id="loader" style="display: none;">
+  Loading...
+</div>
 <div class="main-panel">
   <div class="content-wrapper">
     <div class="row">
@@ -116,7 +119,7 @@ $(document).ready(function() {
       var csrfToken = $('meta[name="csrf-token"]').attr('content'); // Get CSRF token
 
 
-
+      $('#loader').show();
       // AJAX call to import customers
       $.ajax({
         url: '/import_customers', // Change this to your import file route
@@ -227,11 +230,13 @@ $(document).ready(function() {
           if (allSuccess) {
             location.reload();
           }
+          $('#loader').hide();
         },
 
         error: function(xhr, status, error) {
           // Handle error here
           console.error(xhr.responseText);
+          $('#loader').hide();
         }
       });
     }

@@ -20304,9 +20304,9 @@ dl li {
 }
 
 .navbar .navbar-brand-wrapper .navbar-brand.brand-logo-mini img {
-  width: calc(90px - 50px);
+  width: 100%;
   max-width: 100%;
-  height: 43px;
+  height: 25px;
   margin: auto;
 }
 
@@ -21664,7 +21664,7 @@ select#customer_particulars_particular {
   background-size: cover;
   height: 100px;
   width: 100%;
-  background-image: url('tailor_default.png');
+  background-image: url('tailor_premium.jpg');
 }
 #advance_search {
   border: 1px solid #d9d9d9;
@@ -21673,4 +21673,10 @@ select#customer_particulars_particular {
 }
 #advance_search .date-css-class {
   width: 42%;
+}
+
+div#loader {
+    position: absolute;
+    top: 83px;
+    left: 50%;
 }
