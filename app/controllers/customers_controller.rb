@@ -113,7 +113,7 @@ class CustomersController < ApplicationController
       respond_to do |format|
         format.js { render json: { failed_customer_record: @failed_customer_record, all_count: @all_count, failed_count: @failed_count, success_count: @success_count, all_success: @all_success } }
       end
-      flash[:notice] = "Failed customer record downloaded successfully"
+      # flash[:notice] = "Failed customer record downloaded successfully"
     else
       respond_to do |format|
         format.js { render json: { failed_customer_record: @failed_customer_record, all_count: @all_count, failed_count: @failed_count, success_count: @success_count, all_success: @all_success } }
