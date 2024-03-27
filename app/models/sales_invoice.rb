@@ -3,6 +3,7 @@ class SalesInvoice < ApplicationRecord
 	accepts_nested_attributes_for :sales_invoice_items, allow_destroy: true
 	belongs_to :customer
 	has_many :customer_payments
+	enum status: [:pending, :in_progress, :completed] 
 
 
 	validate :date_range_check

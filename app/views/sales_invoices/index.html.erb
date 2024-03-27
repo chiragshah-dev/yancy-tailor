@@ -1,4 +1,5 @@
 <div class="main-panel">
+  <div id="profile-response-message" style="margin-top: -20px !important;"></div>
   <div class="content-wrapper">
     <div class="row">
       <div class="col-12 grid-margin">
@@ -23,6 +24,7 @@
                   <th> Advance Amount </th>
                   <th> Discount Amount </th>
                   <th> Total Amount </th>
+                  <th> Status </th>
                   <th> </th>
                   </tr>
                 </thead>
@@ -38,6 +40,15 @@
                       <td><%= sales_invoice.discount_amount.to_f %></td>
                       <td><%= sales_invoice.total_amount.to_f %></td>
                       <td>
+                        <select class="statusDropdown form-control form-select select-particulars" data-invoice-id="<%= sales_invoice.id %>" style="color: black; background-color: white; width: 115px;">
+                            <option value="pending" <%= sales_invoice.status == "pending" ? "selected" : "" %>>Pending</option>
+                            <option value="in_progress" <%= sales_invoice.status == "in_progress" ? "selected" : "" %>>In Progress</option>
+                            <option value="completed" <%= sales_invoice.status == "completed" ? "selected" : "" %>>Completed</option>
+                          </select>
+                          
+                        </select>
+                      </td>
+                      <td>
                         <div class="d-flex justify-content-end">
                           <% if (sales_invoice.customer_payments&.sum(:payment_amount).to_f < sales_invoice.total_amount.to_f) %>
                             <%= link_to "Payment", new_customer_payment_path(id: sales_invoice.id), class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Pay" %>
@@ -47,7 +58,7 @@
                           <% else %>
                             <%= link_to "Show", sales_invoice_path(sales_invoice), class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Show" %>
                           <% end %>
-                          <%= link_to generate_pdf_path(id: sales_invoice.id, format: :pdf), target: "_blank", class: "btn btn-gradient-dark btn-rounded btn-fw round-circle", title: "Print" do %>
+                          <%= link_to generate_pdf_path(id: sales_invoice.id, format: :pdf), target: "_blank", class: "btn btn-gradient-dark btn-rounded btn-fw round-circle", title: "Shop Print" do %>
                             <i class="mdi mdi-printer"></i>
                           <% end %>
                           <%= link_to generate_customer_pdf_path(id: sales_invoice.id, format: :pdf), target: "_blank", class: "btn btn-gradient-secondary btn-rounded btn-fw round-circle", title: "Customer Print" do %>
@@ -86,6 +97,36 @@
       } else {
         row.style.display = "none";
       }
+    });
+  });
+
+  document.querySelectorAll('.statusDropdown').forEach(function(dropdown) {
+    dropdown.addEventListener("change", function() {
+      var status = this.value;
+      var invoiceId = this.dataset.invoiceId;
+      const csrfToken = $('meta[name="csrf-token"]').attr('content'); // Get CSRF token
+      $.ajax({
+        type: 'POST',
+        url: '/update_status',
+        headers: {
+          'X-CSRF-Token': csrfToken // Include CSRF token in headers
+        },
+        data: {
+          status: status,
+          id: invoiceId
+        },
+        success: function(response){
+          $('#profile-response-message').html(`
+          <div class="alert alert-success alert-dismissible fade show response-message" role="alert">
+            <div id="error_explanation" data-turbo-cache="false">
+              ${response.message}
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="font-size: 10px;margin-right: 10px;"></button>
+          </div>
+        `);
+         
+        }
+      })
     });
   });
 </script>
