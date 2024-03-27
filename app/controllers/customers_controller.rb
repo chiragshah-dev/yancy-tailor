@@ -102,12 +102,20 @@ class CustomersController < ApplicationController
     end
     obj = obj.uniq { |customer| customer.mobile }
 
+    # @imported_data = Customer.import(obj)
+    # @failed_customer_record = @imported_data.failed_instances
+    # @all_count = csv.size
+    # @failed_count = @imported_data.failed_instances.size
+    # @success_count = @all_count - @failed_count
+    # @all_success = @failed_count.zero?
+
     @imported_data = Customer.import(obj)
     @failed_customer_record = @imported_data.failed_instances
     @all_count = csv.size
-    @failed_count = @imported_data.failed_instances.size
-    @success_count = @all_count - @failed_count
+    @success_count = @imported_data.ids.size
+    @failed_count = csv.size - @imported_data.ids.size
     @all_success = @failed_count.zero?
+
     if @failed_customer_record.any?
       respond_to do |format|
         format.js { render json: { failed_customer_record: @failed_customer_record, all_count: @all_count, failed_count: @failed_count, success_count: @success_count, all_success: @all_success } }
