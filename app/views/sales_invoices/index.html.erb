@@ -6,6 +6,47 @@
         <div class="card">
           <div class="card-body">
             <%= link_to "New Sales Invoice", new_sales_invoice_path, class: "btn btn-gradient-info btn-rounded btn-fw", method: :get %>
+            <button type="button" class="btn btn-gradient-info btn-rounded btn-fw ms-3" id="advance_search_button">Advance Search</button>
+            <div class="mt-4" id="advance_search" style="display: none;">
+              <div class="row d-flex align-items-center mb-4">
+                <div class="col-3">Bill Date:- </div>
+                <div class="col-9 d-flex align-items-center justify-content-between">
+                  <%= label_tag 'From:' %>
+                  <%= date_field_tag :from_date, DateTime.now.strftime("%d/%m/%Y"), id: 'bill_start-date', class: 'date-css-class' %>
+
+                  <%= label_tag 'To:' %>
+                  <%= date_field_tag :to_date, DateTime.now.strftime("%d/%m/%Y"), id: 'bill_end-date', class: 'date-css-class' %>
+                </div>
+              </div>
+
+              <div class="row d-flex align-items-center mb-4">
+                <div class="col-3">Trail Date:- </div>
+                <div class="col-9 d-flex align-items-center justify-content-between">
+                  <%= label_tag 'From:' %>
+                  <%= date_field_tag :from_date, DateTime.now.strftime("%d/%m/%Y"), id: 'trail_start-date', class: 'date-css-class' %>
+
+                  <%= label_tag 'To:' %>
+                  <%= date_field_tag :to_date, DateTime.now.strftime("%d/%m/%Y"), id: 'trail_end-date', class: 'date-css-class' %>
+                </div>
+              </div>
+
+              <div class="row d-flex align-items-center mb-4">
+                <div class="col-3">Delivery Date:- </div>
+                <div class="col-9 d-flex align-items-center justify-content-between">
+                  <%= label_tag 'From:' %>
+                  <%= date_field_tag :from_date, DateTime.now.strftime("%d/%m/%Y"), id: 'delivery_start-date', class: 'date-css-class' %>
+
+                  <%= label_tag 'To:' %>
+                  <%= date_field_tag :to_date, DateTime.now.strftime("%d/%m/%Y"), id: 'delivery_end-date', class: 'date-css-class' %>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center justify-content-end" id="search_buttons" style="display: none;">
+                <button type="button" class="btn btn-gradient-info btn-rounded btn-fw" id="apply_advance_search_button">Apply Search</button>
+                <button type="button" class="btn btn-gradient-info btn-rounded btn-fw ms-3 me-2" id="clear_advance_search_button">Clear Search</button>
+              </div>
+            </div>
+
             <div class="row mb-3 mt-3">
               <div class="col-md-12">
                 <input type="text" id="searchInput" class="form-control" placeholder="Search...">
@@ -33,9 +74,9 @@
                     <tr>
                       <td><%= sales_invoice.customer.name %></td>
                       <td><%= sales_invoice.invoice_number %></td>
-                      <td><%= sales_invoice.bill_date.strftime("%d-%m-%y") %></td>
-                      <td><%= sales_invoice.trial_date.strftime("%d-%m-%y") %></td>
-                      <td><%= sales_invoice.delievery_date.strftime("%d-%m-%y") %></td>
+                      <td id="billDate"><%= sales_invoice.bill_date.strftime("%d-%m-%Y") %></td>
+                      <td id="trailDate"><%= sales_invoice.trial_date.strftime("%d-%m-%Y") %></td>
+                      <td id="deliveryDate"><%= sales_invoice.delievery_date.strftime("%d-%m-%Y") %></td>
                       <td><%= sales_invoice.advance_amount.to_f %></td>
                       <td><%= sales_invoice.discount_amount.to_f %></td>
                       <td><%= sales_invoice.total_amount.to_f %></td>
@@ -93,6 +134,60 @@
         }
       });
       if (found) {
+        row.style.display = "";
+      } else {
+        row.style.display = "none";
+      }
+    });
+  });
+
+  $("#advance_search_button").on("click", () => {
+    $('#advance_search').toggle();
+  });
+
+  $('#clear_advance_search_button').on('click', function() {
+    $('#bill_start-date').val('');
+    $('#bill_end-date').val('');
+    $('#trail_start-date').val('');
+    $('#trail_end-date').val('');
+    $('#delivery_start-date').val('');
+    $('#delivery_end-date').val('');
+
+    const rows = document.getElementById("customerTable").getElementsByTagName("tr");
+    Array.from(rows).forEach(function(row) {
+      row.style.display = "";
+    });
+  });
+
+  $('#apply_advance_search_button').on('click', function() {
+    const billStartDateValue = $('#bill_start-date').val();
+    const billEndDateValue = $('#bill_end-date').val();
+
+    const trailStartDateValue = $('#trail_start-date').val();
+    const trailEndDateValue = $('#trail_end-date').val();
+
+    const deliveryStartDateValue = $('#delivery_start-date').val();
+    const deliveryEndDateValue = $('#delivery_end-date').val();
+
+    const rows = document.getElementById("customerTable").getElementsByTagName("tr");
+    Array.from(rows).forEach(function(row) {
+      const billDateCell = row.querySelector("td#billDate");
+      const trailDateCell = row.querySelector("td#trailDate");
+      const deliveryDateCell = row.querySelector("td#deliveryDate");
+
+      const billDateCellValue= moment(billDateCell.textContent, 'DD-MM-YYYY');
+      const trailDateCellValue= moment(trailDateCell.textContent, 'DD-MM-YYYY');
+      const deliveryDateCellValue= moment(deliveryDateCell.textContent, 'DD-MM-YYYY');
+
+      if ((!billStartDateValue || !billEndDateValue || 
+          (billDateCellValue.isSameOrAfter(moment(billStartDateValue, 'YYYY-MM-DD')) && 
+          billDateCellValue.isSameOrBefore(moment(billEndDateValue, 'YYYY-MM-DD')))) &&
+        (!trailStartDateValue || !trailEndDateValue || 
+          (trailDateCellValue.isSameOrAfter(moment(trailStartDateValue, 'YYYY-MM-DD')) && 
+          trailDateCellValue.isSameOrBefore(moment(trailEndDateValue, 'YYYY-MM-DD')))) &&
+        (!deliveryStartDateValue || !deliveryEndDateValue || 
+          (deliveryDateCellValue.isSameOrAfter(moment(deliveryStartDateValue, 'YYYY-MM-DD')) && 
+          deliveryDateCellValue.isSameOrBefore(moment(deliveryEndDateValue, 'YYYY-MM-DD'))))) {
         row.style.display = "";
       } else {
         row.style.display = "none";
