@@ -1,5 +1,7 @@
 require "will_paginate"
 require "csv"
+require 'roo'
+require 'axlsx'
 class CustomersController < ApplicationController
 
   def index
@@ -75,15 +77,31 @@ class CustomersController < ApplicationController
   end
 
   def import_customers
-    csv_text = params[:file].read
-    csv = CSV.parse(csv_text, headers: true)
-    obj = []
-
-    csv.each do |row|
-      next if Customer.where(mobile: row.to_hash["mobile"]).present?
-
-      obj << Customer.new(name: row.to_hash["name"], mobile: row.to_hash["mobile"], address: row.to_hash["address"], city: row.to_hash["city"], state: row.to_hash["state"], country: row.to_hash["country"])
+    if params[:file].content_type == "text/csv" || params[:file].content_type == "application/vnd.ms-excel"
+      csv_text = params[:file].read
+      csv = CSV.parse(csv_text, headers: true)
+    elsif params[:file].content_type == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      xlsx = Roo::Excelx.new(params[:file].path)
+      headers = xlsx.sheet(0).row(1)
+      csv = []
+      (2..xlsx.sheet(0).last_row).each do |i|
+        row = Hash[[headers, xlsx.sheet(0).row(i)].transpose]
+        csv << row
+      end
+    else
+      # Handle unsupported file type
+      return []
     end
+  
+    obj = []
+  
+    csv.each do |row|
+      next if Customer.where(mobile: row["mobileno"]).present?
+  
+      obj << Customer.new(name: row["cname"], address: row["address1"], city: row["city"], mobile: row["mobileno"], alternative_mobile: row["alternatemono"], state: row["state1"])
+    end
+  
+    obj
 
     @imported_data = Customer.import(obj)
     @failed_customer_record = @imported_data.failed_instances
@@ -91,7 +109,6 @@ class CustomersController < ApplicationController
     @failed_count = @imported_data.failed_instances.size
     @success_count = @all_count - @failed_count
     @all_success = @failed_count.zero?
-
     if @failed_customer_record.any?
       respond_to do |format|
         format.js { render json: { failed_customer_record: @failed_customer_record, all_count: @all_count, failed_count: @failed_count, success_count: @success_count, all_success: @all_success } }
@@ -106,26 +123,42 @@ class CustomersController < ApplicationController
   end
 
   def download_failed_records
-    failed_records = JSON.parse(params[:failed_records])
-    filtered_hash_array = failed_records.map do |hash|
-      hash.select { |key, _| ['name', 'mobile', 'address', 'city', 'state', 'country'].include?(key) }
+    failed_records_params = params[:failed_records]
+    failed_records = []
+  
+    # Convert ActionController::Parameters object into a hash
+    params[:failed_records].each do |record|
+      converted_record = {
+        "name" => record[:name],
+        "address" => record[:address],
+        "city" => record[:city],
+        "mobile" => record[:mobile],
+        "alternative_mobile" => record[:alternative_mobile],
+        "state" => record[:state]
+      }
+  
+      # Add the converted record to the array
+      failed_records << converted_record
     end
-
+  
+    @filtered_hash_array = failed_records.map do |hash|
+      hash.select { |key, _| ['name', 'address', 'city', 'mobile', 'alternative_mobile', 'state'].include?(key) }
+    end
+  
     respond_to do |format|
       format.csv do
         # Generate CSV content for failed records
         csv_data = CSV.generate(headers: true) do |csv|
           # Add headers
-          csv << ["name", "mobile", "address", "city", "state", "country"]
+          csv << ["cname", "address1", "city", "mobileno", "alternatemono", "state1"]
       
           # Iterate over each hash and write values to CSV
-          filtered_hash_array.each do |record|
-            csv << record.values_at("name", "mobile", "address", "city", "state", "country")
+          @filtered_hash_array.each do |record|
+            csv << record.values_at('name', 'address', 'city', 'mobile', 'alternative_mobile', 'state')
           end
         end
-  
-        # Send CSV file to the user
-        send_data csv_data, filename: "failed_records_#{Time.now.strftime('%Y%m%d_%H%M%S')}.csv"
+
+        send_data csv_data, filename: "failed_records_#{Time.now.strftime('%Y%m%d_%H%M%S')}.csv", type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
       end
     end
   end

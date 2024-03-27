@@ -137,8 +137,9 @@ $(document).ready(function() {
           var successCount = f_record.success_count
           var failedCount = f_record.failed_count
           var allSuccess = f_record.all_success
+
           // Construct the URL with the query parameter
-          var downloadUrl = '<%= url_for(controller: "customers", action: "download_failed_records", format: :csv) %>' + '?failed_records=' + encodeURIComponent(JSON.stringify(finalFailed));
+          var downloadUrl = '<%= url_for(controller: "customers", action: "download_failed_records", format: :xlsx) %>';
 
           // Generate the download link dynamically
           var downloadLink = $('<a>', {
@@ -149,6 +150,24 @@ $(document).ready(function() {
 
           // Attach click event handler to the download link
           downloadLink.on('click', function(e) {
+            // Send JSON data in the request body
+            $.ajax({
+              url: '/download_failed_records',
+              type: 'POST',
+              dataType: 'json',
+              data: JSON.stringify({ failed_records: finalFailed }),
+              contentType: 'application/json',
+              headers: {
+                'X-CSRF-Token': csrfToken // Include CSRF token in headers
+              },
+              success: function(response) {
+                // Handle success, maybe trigger download from the response
+              },
+              error: function(xhr, status, error) {
+                console.error(xhr.responseText);
+              }
+            });
+
             e.preventDefault(); // Prevent default action of the link
             
             // Create temporary anchor element
