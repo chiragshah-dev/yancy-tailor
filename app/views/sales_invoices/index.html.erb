@@ -219,7 +219,10 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="font-size: 10px;margin-right: 10px;"></button>
           </div>
         `);
-         
+        const responseMessageContainer = $('#profile-response-message');
+        setTimeout(() => {
+          responseMessageContainer.html('');
+        }, 5000);
         }
       })
     });

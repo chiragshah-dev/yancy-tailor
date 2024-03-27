@@ -18,6 +18,7 @@ class ParticularService
     end
   
     def self.update(params, particular)
+      params[:measurement] = params[:measurement].reject(&:empty?)
       if @particular = particular.update(params)
         true
       else
