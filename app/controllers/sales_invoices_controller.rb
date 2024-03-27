@@ -1,5 +1,5 @@
 class SalesInvoicesController < ApplicationController
-    before_action :set_sales_invoice, only: [:destroy, :edit, :update]
+    before_action :set_sales_invoice, only: [:destroy, :edit, :update, :update_status]
 
     def index
         if params[:filter_type] == "Today"
@@ -83,6 +83,14 @@ class SalesInvoicesController < ApplicationController
                    disposition: :inline,
                    layout: 'pdf'
           end
+        end
+    end
+
+    def update_status
+        if @sales_invoice.update(status: params[:status])
+          render json: { message: "Status Updated successfully"}
+        else
+          redirect_back(fallback_location: root_path, flash: { error: @sales_invoice.errors.full_messages.join(', ') } )
         end
     end
 
