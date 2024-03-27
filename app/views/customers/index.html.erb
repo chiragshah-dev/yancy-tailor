@@ -202,7 +202,7 @@ $(document).ready(function() {
           });
 
           // Clear existing content and insert the download link into the modal body
-          $('#pdfModal123 .modal-body').empty().append('<div class="modal-content text-center"><div><p><h5><span class="text-success">Success records: ' + successCount + ' </span><br> <span class="text-danger">Failed records: ' + finalFailed.length + ' </span><br><br><b>Click the below button to download the failed records.</b></h5></p></div></div>').append(downloadLink).append(okLink);
+          $('#pdfModal123 .modal-body').empty().append('<div class="modal-content text-center"><div><p><h5><span class="text-success">Success records: ' + successCount + ' </span><br> <span class="text-danger">Failed records: ' + failedCount + ' </span><br><br><b>Click the below button to download the failed records.</b></h5></p></div></div>').append(downloadLink).append(okLink);
 
           // Add CSS to center the download link
           downloadLink.css({
