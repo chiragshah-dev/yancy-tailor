@@ -7,7 +7,8 @@ Rails.application.routes.draw do
   root to: "home#index"
 
   resources :customers
-  get 'download_failed_records', to:"customers#download_failed_records"
+  # Route for downloading failed records as CSV
+  post 'download_failed_records', to: 'customers#download_failed_records'
 
   resources :employees
   resources :particulars
