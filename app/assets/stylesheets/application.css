@@ -21563,6 +21563,8 @@ select#customer_particulars_particular {
 }
 .date-css-class {
   width: 35%;
+  color: #969090;
+  font-size: 14px;
 }
 .custom-dropdown {
   display: inline-block;
@@ -21663,4 +21665,12 @@ select#customer_particulars_particular {
   height: 100px;
   width: 115px;
   background-image: url('tailor_default.png');
+}
+#advance_search {
+  border: 1px solid #d9d9d9;
+  border-radius: 20px;
+  padding: 22px 12px;
+}
+#advance_search .date-css-class {
+  width: 42%;
 }
