@@ -34,7 +34,7 @@
               </div>
             </a>
 
-            <a class="navbar-brand brand-logo-mini" href="index.html"><%= image_tag "tailor_default.png", alt: "Profile Avatar" %></a>
+            <a class="navbar-brand brand-logo-mini" href="index.html"><%= image_tag current_user.company.logo.attached? ? current_user.company.logo : "tailor_default.png", alt: "Profile Avatar" %></a>
           </div>
           <div class="navbar-menu-wrapper d-flex align-items-stretch">
             <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">

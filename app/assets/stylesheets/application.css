@@ -20260,7 +20260,7 @@ dl li {
   -moz-transition: width 0.25s ease, background 0.25s ease;
   -ms-transition: width 0.25s ease, background 0.25s ease;
   background: #fff;
-  width: 186px;
+  width: 250px;
   height: 41px;
 }
 
@@ -20275,7 +20275,7 @@ dl li {
   font-size: 1.5rem;
   line-height: 48px;
   margin-right: 0;
-  padding: .25rem 0;
+  padding: 10px;
   width: 100%;
   background-color: white;
   display: flex;
@@ -21663,7 +21663,7 @@ select#customer_particulars_particular {
 .project-logo {
   background-size: cover;
   height: 100px;
-  width: 115px;
+  width: 100%;
   background-image: url('tailor_default.png');
 }
 #advance_search {
