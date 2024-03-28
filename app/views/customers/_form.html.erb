@@ -43,33 +43,33 @@
         <% customers_particulars = Particular.find(@ids)%>
         <% particulars = @particulars - customers_particulars %>
         <% particulars.each do |particular| %>
-          <div id="<%= particular.id %>_particular" class="particular col-sm-12 d-none">
+          <div id="<%= particular.id %>_particular" class="particular row col-sm-12 d-none">
             <% particular.measurement.each do |measurement| %>
-              <div class="col-sm-12 mb-3">
+              <div class="col-sm-6 mb-3">
                 <label class="form-label mb-3" ><%= measurement %></label>
-                <input type="number" name="<%= particular.name %>_<%= measurement %>" class="form-control">
+                <input type="text" name="<%= particular.name %>_<%= measurement %>" class="form-control">
             </div>
             <% end %>
           </div>
         <% end %>
         <% customers_particulars.each do |particular| %>
           <% customer_particular = @customer.customer_particulars.find_by(particular_id: particular.id)%>
-          <div id="<%= particular.id %>_particular" class="particular col-sm-12 d-none">
+          <div id="<%= particular.id %>_particular" class="particular row col-sm-12 d-none">
             <% particular.measurement.each do |measurement| %>
-              <div class="col-sm-12 mb-3">
+              <div class="col-sm-6 mb-3">
                 <label class="form-label mb-3" ><%= measurement %></label>
-                <input type="number" name="<%= particular.name %>_<%= measurement %>" value="<%= customer_particular.particular_detail[measurement.to_s]%>" class="form-control">
+                <input type="text" name="<%= particular.name %>_<%= measurement %>" value="<%= customer_particular.particular_detail[measurement.to_s]%>" class="form-control">
             </div>
             <% end %>
           </div>
         <% end %>
       <% else %>
         <% @particulars.each do |particular| %>
-          <div id="<%= particular.id %>_particular" class="particular col-sm-12 d-none">
+          <div id="<%= particular.id %>_particular" class="particular row col-sm-12 d-none">
             <% particular.measurement.each do |measurement| %>
-              <div class="col-sm-12 mb-3">
+              <div class="col-sm-6 mb-3">
                 <label class="form-label mb-3"><%= measurement %></label>
-                <input type="number" name="<%= particular.name %>_<%= measurement %>" class="form-control">
+                <input type="text" name="<%= particular.name %>_<%= measurement %>" class="form-control">
             </div>
             <% end %>
           </div>
