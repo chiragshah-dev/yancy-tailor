@@ -9,6 +9,7 @@ class ParticularService
     end
   
     def self.create(params)
+      params[:measurement] = params[:measurement].reject(&:empty?)
       @particular = Particular.new(params)
       if @particular.save
         true

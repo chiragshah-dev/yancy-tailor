@@ -2,9 +2,9 @@
   <div class='row'>
     <div class="col-lg-6 mb-3">
       <%= form.label "Customer Phone", class: "form-label mb-3" %><span class="required">*</span>
-      <input type="number" id="customer_search" name="customer_phone" class="form-control" value="<%= @sales_invoice.customer_id.present? ? @sales_invoice.customer.mobile : "Search customer" %>">
+      <input type="text" id="customer_search" name="customer_phone" class="form-control" value="<%= @sales_invoice.customer_id.present? ? @sales_invoice.customer.mobile : "" %>">
       <%= form.hidden_field :customer_id, id: 'selected_customer_id' %>
-      <ul id="autocomplete-results_cities" class="autocomplete-results border-0 rounded me-2 mt-1"></ul>
+      <ul id="autocomplete-results_cities" class="autocomplete-results border-0 rounded mt-3 p-0"></ul>
       <p id="selected_customer_id_error" class="error_message"></p>
     </div>
     <div class="col-lg-6 mb-3">
@@ -82,12 +82,12 @@
       <div class="total-fields-class col-md-5">
         <div class="col-lg-12 mb-3 d-flex justify-content-end align-items-center">
           <%= form.label :advance_amount, class: "form-label" %>
-          <%= form.text_field :advance_amount, class: "form-control pointer-events-1", id:"advance_amount" %>
+          <%= form.number_field :advance_amount, class: "form-control pointer-events-1", id:"advance_amount" %>
         </div>
 
         <div class="col-lg-12 mb-3 d-flex justify-content-end align-items-center">
           <%= form.label :discount_amount, class: "form-label" %>
-          <%= form.text_field :discount_amount, class: "form-control pointer-events-1", id:"discount_amount" %>
+          <%= form.number_field :discount_amount, class: "form-control pointer-events-1", id:"discount_amount" %>
         </div>
 
         <div class="col-lg-12 mb-3 d-flex justify-content-end align-items-center">

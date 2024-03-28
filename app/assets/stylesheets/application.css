@@ -21532,7 +21532,7 @@ select#customer_particulars_particular {
 
 .particular {
   background-color: #e2e2e2;
-  padding: 42px;
+  padding: 30px 0 15px;
   border-radius: 25px;
 }
 .pointer-events-1{
@@ -21652,10 +21652,13 @@ select#customer_particulars_particular {
 
 .search-customer-invoice {
     list-style: none;
-    background: #f1eaea;
+    background: var(--bs-gray-200);
     padding: 18px;
     height: 105px;
-    overflow-x: scroll;
+    overflow-y: scroll;
+}
+.search-customer-invoice li{
+  font-size: 12px;
 }
 .search-customer-invoice li:hover{
   background: white;

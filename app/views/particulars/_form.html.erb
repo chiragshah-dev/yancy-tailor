@@ -2,19 +2,20 @@
   <div class='row'>
     <div class="form-group">
       <div class="mb-3">
-        <%= form.label :name, class: "form-label mb-3" %> <span class="required">*</span>
+        <%= form.label :name, class: "form-label mb-3" %><span class="required">*</span>
         <%= form.text_field :name, class: "form-control" %>
         <p id="particular_name_error" class="error_message"></p>
       </div>
       <div class="measurement-fields mt-3">
         <div class="form-group">
-          <label for="measurement" class="">Measurement</label>
+          <label for="measurement" class="">Measurement</label><span class="required">*</span>
         </div>
         <div class="d-flex mb-4">
-          <input type="text" class="form-control measurement me-2" name="particular[measurement][]">
+          <input type="text" class="form-control measurement me-2" name="particular[measurement][]" id="particular_measurement">
           <button type="button" id="hide-button" class="btn btn-gradient-success btn-rounded btn-fw add-measurement round-circle"><i class="fa fa-plus" aria-hidden="true"></i>
           </button>
         </div>
+        <p id="particular_measurement_error" class="error_message"></p>
         <% if params[:action] == "edit" %>
         <% @particular.measurement.each do |measurement_type| %>
           <div class="form-group">
@@ -50,7 +51,12 @@
 
   // Function to validate form
   function validateForm() {
-    const fields = document.querySelectorAll('input[name="particular[name]"]');
+    <% if params[:action] == "new" %>
+      const fields = document.querySelectorAll('input[name="particular[name]"], input[id="particular_measurement"]');
+    <% else %>
+      const fields = document.querySelectorAll('input[name="particular[name]"]');
+    <% end %>
+
     let isValid = true;
 
     fields.forEach(field => {
