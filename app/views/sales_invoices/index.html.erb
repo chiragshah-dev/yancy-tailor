@@ -57,25 +57,45 @@
               <table class="table">
                 <thead class="sticky-header btn-gradient-primary">
                   <tr>
+                  <th> </th>
                   <th> Customer Name </th>
-                  <th> Invoice Number </th>
+                  <th> Invoice No. </th>
                   <th> Bill Date </th>
-                  <th> Trail Date </th>
+                  <th style="display: none;"> Trail Date </th>
                   <th> Delievery Date </th>
-                  <th> Advance Amount </th>
-                  <th> Discount Amount </th>
+                  <th> Adv. Amount </th>
+                  <th> Disc. Amount </th>
                   <th> Total Amount </th>
                   <th> Status </th>
-                  <th> </th>
                   </tr>
                 </thead>
                 <tbody id="customerTable">
                   <% @sales_invoices.each do |sales_invoice|%>
                     <tr>
+                      <td>
+                        <div class="d-flex">
+                          <% if (sales_invoice.customer_payments&.sum(:payment_amount).to_f < sales_invoice.total_amount.to_f) %>
+                            <%= link_to edit_sales_invoice_path(sales_invoice), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Edit" do %>
+                              <i class="mdi mdi-grease-pencil"></i>
+                            <% end %>
+                          <% else %>
+                            <%= link_to "Show", sales_invoice_path(sales_invoice), class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Show" %>
+                          <% end %>
+                          <%= link_to generate_pdf_path(id: sales_invoice.id, format: :pdf), target: "_blank", class: "btn btn-gradient-dark btn-rounded btn-fw round-circle me-2", title: "Shop Print" do %>
+                            <i class="mdi mdi-printer"></i>
+                          <% end %>
+                          <%= link_to generate_customer_pdf_path(id: sales_invoice.id, format: :pdf), target: "_blank", class: "btn btn-gradient-secondary btn-rounded btn-fw round-circle me-2", title: "Customer Print" do %>
+                            <i class="mdi mdi-printer"></i>
+                          <% end %>
+                          <% if (sales_invoice.customer_payments&.sum(:payment_amount).to_f < sales_invoice.total_amount.to_f) %>
+                            <%= link_to "Payment", new_customer_payment_path(id: sales_invoice.id), class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Pay" %>
+                          <% end %>
+                        </div>
+                      </td>
                       <td><%= sales_invoice.customer.name %></td>
                       <td><%= sales_invoice.invoice_number %></td>
                       <td id="billDate"><%= sales_invoice.bill_date.strftime("%d-%m-%Y") %></td>
-                      <td id="trailDate"><%= sales_invoice.trial_date.strftime("%d-%m-%Y") %></td>
+                      <td id="trailDate" style="display: none;"><%= sales_invoice.trial_date.strftime("%d-%m-%Y") %></td>
                       <td id="deliveryDate"><%= sales_invoice.delievery_date.strftime("%d-%m-%Y") %></td>
                       <td><%= sales_invoice.advance_amount.to_f %></td>
                       <td><%= sales_invoice.discount_amount.to_f %></td>
@@ -88,25 +108,6 @@
                           </select>
                           
                         </select>
-                      </td>
-                      <td>
-                        <div class="d-flex justify-content-end">
-                          <% if (sales_invoice.customer_payments&.sum(:payment_amount).to_f < sales_invoice.total_amount.to_f) %>
-                            <%= link_to "Payment", new_customer_payment_path(id: sales_invoice.id), class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Pay" %>
-                            <%= link_to edit_sales_invoice_path(sales_invoice), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Edit" do %>
-                              <i class="mdi mdi-grease-pencil"></i>
-                            <% end %>
-                          <% else %>
-                            <%= link_to "Show", sales_invoice_path(sales_invoice), class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Show" %>
-                          <% end %>
-                          <%= link_to generate_pdf_path(id: sales_invoice.id, format: :pdf), target: "_blank", class: "btn btn-gradient-dark btn-rounded btn-fw round-circle", title: "Shop Print" do %>
-                            <i class="mdi mdi-printer"></i>
-                          <% end %>
-                          <%= link_to generate_customer_pdf_path(id: sales_invoice.id, format: :pdf), target: "_blank", class: "btn btn-gradient-secondary btn-rounded btn-fw round-circle", title: "Customer Print" do %>
-                            <i class="mdi mdi-printer"></i>
-                          <% end %>
-                          
-                        </div>
                       </td>
                     </tr>
                   <% end %>
