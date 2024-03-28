@@ -138,6 +138,32 @@
         }, 5000);
 
         $('#change-password').on('click', () => $('#change-password-model').modal('show'));
+        var navItems = document.querySelectorAll(".nav-item");
+
+        // Get the current URL
+        var currentUrl = window.location.href;
+
+        // Add click event listener to each navigation item
+        navItems.forEach(function(navItem) {
+          var navLink = navItem.querySelector(".nav-link");
+          var linkUrl = navLink.getAttribute("href");
+          // Check if the link URL matches the current URL
+          if (currentUrl.includes(linkUrl)) {
+            if (linkUrl == "/"){
+              if (currentUrl == (window.location.origin + "/")){
+                navItem.classList.add("active");
+              }
+            }else{
+              navItem.classList.add("active");
+            }
+          }
+          navItem.addEventListener("click", function() {
+            navItems.forEach(function(item) {
+                item.classList.remove("active");
+            });
+            this.classList.add("active");
+          });
+        });
       });
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
