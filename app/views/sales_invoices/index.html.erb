@@ -63,9 +63,9 @@
                   <th> Bill Date </th>
                   <th style="display: none;"> Trail Date </th>
                   <th> Delievery Date </th>
+                  <th> Total Amount </th>
                   <th> Adv. Amount </th>
                   <th> Disc. Amount </th>
-                  <th> Total Amount </th>
                   <th> Status </th>
                   </tr>
                 </thead>
@@ -97,9 +97,9 @@
                       <td id="billDate"><%= sales_invoice.bill_date.strftime("%d-%m-%Y") %></td>
                       <td id="trailDate" style="display: none;"><%= sales_invoice.trial_date.strftime("%d-%m-%Y") %></td>
                       <td id="deliveryDate"><%= sales_invoice.delievery_date.strftime("%d-%m-%Y") %></td>
+                      <td><%= sales_invoice.total_amount.to_f %></td>
                       <td><%= sales_invoice.advance_amount.to_f %></td>
                       <td><%= sales_invoice.discount_amount.to_f %></td>
-                      <td><%= sales_invoice.total_amount.to_f %></td>
                       <td>
                         <select class="statusDropdown form-control form-select select-particulars" data-invoice-id="<%= sales_invoice.id %>" style="color: black; background-color: white; width: 115px;">
                             <option value="pending" <%= sales_invoice.status == "pending" ? "selected" : "" %>>Pending</option>
