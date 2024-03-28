@@ -37,7 +37,7 @@
         <%= f.select :particular, options_for_select(@particulars.map{|o| [o.name, o.id]}), { prompt: 'Select value' }, { class: "form-control form-select select-particulars", style: "color: black; background-color: white;" } %>
       </div>
     <% end %>
-    <div class="col-sm-12">
+    <div class="col-sm-12" style="margin-left: 18px;">
       <% if params[:action] == "edit" %>
         <% @ids = @customer.customer_particulars.pluck(:particular_id)%>
         <% customers_particulars = Particular.find(@ids)%>
