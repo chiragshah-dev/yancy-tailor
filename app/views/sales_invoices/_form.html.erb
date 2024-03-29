@@ -1,10 +1,9 @@
 <div class="card-body">
   <div class='row'>
-    <div class="col-lg-6 mb-3">
+    <div class="col-lg-6 mb-3 autocomplete">
       <%= form.label "Customer Phone", class: "form-label mb-3" %><span class="required">*</span>
-      <input type="text" id="customer_search" name="customer_phone" class="form-control" value="<%= @sales_invoice.customer_id.present? ? @sales_invoice.customer.mobile : "" %>">
+      <input type="text" id="customer_search" name="customer_phone" class="form-control" value="<%= @sales_invoice.customer_id.present? ? @sales_invoice.customer.mobile : "" %>" onkeypress="allowNumbersOnly(event)">
       <%= form.hidden_field :customer_id, id: 'selected_customer_id' %>
-      <ul id="autocomplete-results_cities" class="autocomplete-results border-0 rounded mt-3 p-0"></ul>
       <p id="selected_customer_id_error" class="error_message"></p>
     </div>
     <div class="col-lg-6 mb-3">
@@ -13,7 +12,7 @@
     </div>
     <div class="col-lg-6 mb-3">
       <%= form.label :invoice_number, class: "form-label mb-3" %>
-      <%= form.text_field :invoice_number, class: "form-control pointer-events" %>
+      <%= form.text_field :invoice_number, class: "form-control pointer-events", disabled: true %>
     </div>
     <div class="col-lg-6 mb-3">
       <%= form.label :bill_date, class: "form-label mb-3" %><span class="required">*</span>
@@ -69,7 +68,7 @@
                 <p id="sales_invoice_sales_invoice_items_attributes_0_price_error" class="error_message"></p>
               </div>
               <div class="col-md-2" style="max-width: 230px;">
-                <%= item_form.number_field :amount, class: "form-control measurement", step: "any" %>
+                <%= item_form.number_field :amount, class: "form-control measurement", step: "any", disabled: true %>
               </div>
               <%= item_form.check_box :_destroy, class:"d-none" %>
             </div>
@@ -92,7 +91,7 @@
 
         <div class="col-lg-12 mb-3 d-flex justify-content-end align-items-center">
           <%= form.label :total_amount, class: "form-label" %>
-          <%= form.text_field :total_amount, class: "form-control pointer-events pointer-events-1", id: "total_amount" %>
+          <%= form.text_field :total_amount, class: "form-control pointer-events pointer-events-1", id: "total_amount", disabled: true %>
         </div>
       </div>
     </div>
@@ -108,7 +107,7 @@
     let index = 1;
     $('.add-measurement').click(function() {
       index++;
-      $('.measurement-fields').append('<div class="fields"><div class="form-group"><div class="d-flex customerTable multiply-value-1"><button type="button" class="btn btn-gradient-danger btn-rounded btn-fw remove-measurement round-circle" style="height: 48px;"><i class="fa fa-trash" aria-hidden="true"></i></button><div class="d-flex col-md-12" style="margin-left: 10px;"><div class="col-md-5 me-1"><select id="sales_invoice_sales_invoice_items_attributes_['+ index +']_particular_id" name="sales_invoice[sales_invoice_items_attributes]['+ index +'][particular_id]" class="form-control form-select select-particulars me-2" style="color: black; background-color: white; padding: 11px;"><option value="">Select particular</option><% @particulars.each do |particular| %><option value="<%= particular.id %>"><%= particular.name %></option><% end %></select><p id="sales_invoice_sales_invoice_items_attributes_['+ index +']_particular_id_error" class="error_message"></p></div><div class="col-md-2 me-1"><input type="number" id="sales_invoice_sales_invoice_items_attributes_['+ index +']_qty" class="form-control measurement me-2" name="sales_invoice[sales_invoice_items_attributes]['+ index +'][qty]"><p id="sales_invoice_sales_invoice_items_attributes_['+ index +']_qty_error" class="error_message"></p></div><div class="col-md-2 me-1"><input type="number" id="sales_invoice_sales_invoice_items_attributes_['+ index +']_price" class="form-control measurement me-2" name="sales_invoice[sales_invoice_items_attributes]['+ index +'][price]"><p id="sales_invoice_sales_invoice_items_attributes_['+ index +']_price_error" class="error_message"></p></div><div class="col-md-2" style="max-width: 230px;"><input type="number" id="sales_invoice_sales_invoice_items_attributes_['+ index +']_amount" class="form-control measurement me-2" name="sales_invoice[sales_invoice_items_attributes]['+ index +'][amount]"></div></div></div></div></div>');
+      $('.measurement-fields').append('<div class="fields"><div class="form-group"><div class="d-flex customerTable multiply-value-1"><button type="button" class="btn btn-gradient-danger btn-rounded btn-fw remove-measurement round-circle" style="height: 48px;"><i class="fa fa-trash" aria-hidden="true"></i></button><div class="d-flex col-md-12" style="margin-left: 10px;"><div class="col-md-5 me-1"><select id="sales_invoice_sales_invoice_items_attributes_['+ index +']_particular_id" name="sales_invoice[sales_invoice_items_attributes]['+ index +'][particular_id]" class="form-control form-select select-particulars me-2" style="color: black; background-color: white; padding: 11px;"><option value="">Select particular</option><% @particulars.each do |particular| %><option value="<%= particular.id %>"><%= particular.name %></option><% end %></select><p id="sales_invoice_sales_invoice_items_attributes_['+ index +']_particular_id_error" class="error_message"></p></div><div class="col-md-2 me-1"><input type="number" id="sales_invoice_sales_invoice_items_attributes_['+ index +']_qty" class="form-control measurement me-2" name="sales_invoice[sales_invoice_items_attributes]['+ index +'][qty]"><p id="sales_invoice_sales_invoice_items_attributes_['+ index +']_qty_error" class="error_message"></p></div><div class="col-md-2 me-1"><input type="number" id="sales_invoice_sales_invoice_items_attributes_['+ index +']_price" class="form-control measurement me-2" name="sales_invoice[sales_invoice_items_attributes]['+ index +'][price]"><p id="sales_invoice_sales_invoice_items_attributes_['+ index +']_price_error" class="error_message"></p></div><div class="col-md-2" style="max-width: 230px;"><input type="number" id="sales_invoice_sales_invoice_items_attributes_['+ index +']_amount" class="form-control measurement me-2" name="sales_invoice[sales_invoice_items_attributes]['+ index +'][amount]" disabled></div></div></div></div></div>');
     });
 
     $('.measurement-fields').on('click', '.remove-measurement', function() {
@@ -164,53 +163,111 @@
       $('#total_amount').val(totalAmount.toFixed(2));
     });
 
-    const inputField = $('#customer_search');
-    const resultsList = $('#autocomplete-results_cities');
-    const selectedCityIdInput = $('#selected_customer_id');
-
-    if (inputField.length) {
-      inputField.on('input', function() {
-        const input = inputField.val().trim();
-        if (input.length >= 3) {
-          $.ajax({
-            url: `/customers_list?term=${input}`,
-            method: 'GET',
-            dataType: 'json',
-            success: function(data) {
-              resultsList.empty();
-              var searchCustomerDiv = $('<div class="search-customer-invoice">');
-              data.forEach(function(cityName) {
-                  const trimmedCityName = cityName[0].trim() + " " + cityName[1].trim()
-                  const li = $('<li>').text(trimmedCityName).css('cursor', 'pointer');
-                  searchCustomerDiv.append(li); // Append li to the div
-                  li.on('click', function() {
-                      inputField.val(cityName[1]);
-                      console.log(trimmedCityName);
-                      selectedCityIdInput.val(cityName[2]);
-                      $('#customer_name').val(cityName[0]);
-
-                      $('#autocomplete-results_cities').val(cityName[1]);
-                      resultsList.empty();
-                  });
-              });
-              resultsList.append(searchCustomerDiv);
-            },
-            error: function(xhr, status, error) {
-              console.error('Error fetching data:', error);
-            }
-          });
-        } else {
-          resultsList.empty();
+    function autocomplete(inp, arr) {
+      /*the autocomplete function takes two arguments,
+      the text field element and an array of possible autocompleted values:*/
+      var currentFocus;
+      /*execute a function when someone writes in the text field:*/
+      inp.addEventListener("input", function(e) {
+        var a, b, i, val = this.value;
+        /*close any already open lists of autocompleted values*/
+        closeAllLists();
+        if (!val) { return false;}
+        currentFocus = -1;
+        /*create a DIV element that will contain the items (values):*/
+        a = document.createElement("DIV");
+        a.setAttribute("id", this.id + "autocomplete-list");
+        a.setAttribute("class", "autocomplete-items");
+        /*append the DIV element as a child of the autocomplete container:*/
+        this.parentNode.appendChild(a);
+        /*for each item in the array...*/
+        for (i = 0; i < arr.length; i++) {
+          /*check if the item starts with the same letters as the text field value:*/
+          if (arr[i].includes(val)) {
+            /*create a DIV element for each matching element:*/
+            b = document.createElement("DIV");
+            /*make the matching letters bold:*/
+            const valIndex = arr[i].indexOf(val);
+            const customerDetails = arr[i].split(' ').slice(0, -1).join(' ');
+            const newText = customerDetails.slice(0, valIndex) + '<strong>' + val + '</strong>' + customerDetails.slice(valIndex + val.length);
+            b.innerHTML += newText;
+            /*insert a input field that will hold the current array item's value:*/
+            b.innerHTML += "<input type='hidden' value='" + arr[i] + "'>";
+            /*execute a function when someone clicks on the item value (DIV element):*/
+            b.addEventListener("click", function(e) {
+              /*insert the value for the autocomplete text field:*/
+              const customerDetails = this.getElementsByTagName("input")[0].value.split(' ');
+              inp.value = customerDetails[customerDetails.length - 2];
+              $('#selected_customer_id').val(customerDetails[customerDetails.length - 1]);
+              $('#customer_name').val(customerDetails.slice(0, -2).join(' '));
+              /*close the list of autocompleted values,
+              (or any other open lists of autocompleted values:*/
+              closeAllLists();
+            });
+            a.appendChild(b);
+          }
         }
       });
-      
-      inputField.on('input', function() {
-          const blankInput = inputField.val().trim();
-          if (blankInput === '') {
-              selectedCityIdInput.val('');
+      /*execute a function presses a key on the keyboard:*/
+      inp.addEventListener("keydown", function(e) {
+        var x = document.getElementById(this.id + "autocomplete-list");
+        if (x) x = x.getElementsByTagName("div");
+        if (e.keyCode == 40) {
+          /*If the arrow DOWN key is pressed,
+          increase the currentFocus variable:*/
+          currentFocus++;
+          /*and and make the current item more visible:*/
+          addActive(x);
+        } else if (e.keyCode == 38) { //up
+          /*If the arrow UP key is pressed,
+          decrease the currentFocus variable:*/
+          currentFocus--;
+          /*and and make the current item more visible:*/
+          addActive(x);
+        } else if (e.keyCode == 13) {
+          /*If the ENTER key is pressed, prevent the form from being submitted,*/
+          e.preventDefault();
+          if (currentFocus > -1) {
+            /*and simulate a click on the "active" item:*/
+            if (x) x[currentFocus].click();
           }
+        }
+      });
+      function addActive(x) {
+        /*a function to classify an item as "active":*/
+        if (!x) return false;
+        /*start by removing the "active" class on all items:*/
+        removeActive(x);
+        if (currentFocus >= x.length) currentFocus = 0;
+        if (currentFocus < 0) currentFocus = (x.length - 1);
+        /*add class "autocomplete-active":*/
+        x[currentFocus].classList.add("autocomplete-active");
+      }
+      function removeActive(x) {
+        /*a function to remove the "active" class from all autocomplete items:*/
+        for (var i = 0; i < x.length; i++) {
+          x[i].classList.remove("autocomplete-active");
+        }
+      }
+      function closeAllLists(elmnt) {
+        /*close all autocomplete lists in the document,
+        except the one passed as an argument:*/
+        var x = document.getElementsByClassName("autocomplete-items");
+        for (var i = 0; i < x.length; i++) {
+          if (elmnt != x[i] && elmnt != inp) {
+            x[i].parentNode.removeChild(x[i]);
+          }
+        }
+      }
+      /*execute a function when someone clicks in the document:*/
+      document.addEventListener("click", function (e) {
+        closeAllLists(e.target);
       });
     }
+
+    const customersString = "<%= @customers %>".replace(/&quot;/g, '"');
+    const customers = JSON.parse(customersString);
+    autocomplete(document.getElementById("customer_search"), customers.map(customer => customer.join(' ')));
 
     // Function to validate form
     function validateForm() {
@@ -257,4 +314,11 @@
       });
     <% end %>
   });
+
+  function allowNumbersOnly(e) {
+    var code = (e.which) ? e.which : e.keyCode;
+    if (code > 31 && (code < 48 || code > 57)) {
+      e.preventDefault();
+    }
+  }
 </script>
