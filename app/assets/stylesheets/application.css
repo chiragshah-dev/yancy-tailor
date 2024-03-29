@@ -21694,10 +21694,20 @@ div#loader {
 .sidebar-icon-only .navbar .navbar-brand-wrapper .navbar-brand, .sidebar-icon-only .sidebar{
   margin-top: 0px;
 }
+/* For WebKit (Chrome, Safari) and Firefox */
 input[type=number]::-webkit-inner-spin-button, 
-input[type=number]::-webkit-outer-spin-button { 
+input[type=number]::-webkit-outer-spin-button,
+input[type=number] {
+  -moz-appearance: textfield;
+}
+/* For Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+/* For WebKit (Chrome, Safari) */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button {
   -webkit-appearance: none;
-  -moz-appearance: none;
   appearance: none;
   margin: 0;
 }
