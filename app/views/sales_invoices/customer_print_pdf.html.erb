@@ -35,22 +35,16 @@
    		<tr>
    			<td width="50%" valign="top">
    				<div>
-         		<h4><strong>Client Information</strong></h4>
+         		<strong>Client Information</strong></br>
            	<b>Name :</b> <%= @invoice.customer.name %>
-           	<br>
-              <b>Address :</b> <%= @invoice.customer.address %>
            	<br>
            	<b>Call :</b> <%= @invoice.customer.mobile %>  
         	</div>
    			</td>
    			<td width="50%" align="right" valign="top">
           <div>
-            <h4>  <strong>Payment Details </strong></h4>
+            <strong>Payment Details </strong></br>
             <strong>Bill Date :</strong>  <%= @invoice.bill_date.strftime("%d-%m-%y") %>
-            <br>
-            <strong>Delivery Date :</strong>  <%= @invoice.delievery_date.strftime("%d-%m-%y") %>
-            <br>
-             <strong>Trail Date :</strong>  <%= @invoice.trial_date.strftime("%d-%m-%y") %>
             <br>
              <strong>Status :</strong>  <%= @invoice.status %>
           </div>
@@ -80,7 +74,6 @@
         	<% end %>
         </tbody>
       </table>
-      <br>
       <div class="ttl-amts">
         <strong> Advance Amount: </strong><%= @invoice.advance_amount.to_f %>
       </div>
