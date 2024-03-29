@@ -25,6 +25,7 @@ class SalesInvoicesController < ApplicationController
         @sales_invoice.sales_invoice_items.build
         @sales_invoice.invoice_number = next_invoice_number
         @particulars = Particular.all
+        @customers = Customer.pluck(:name, :mobile, :id)
     end
 
     def create
@@ -37,6 +38,7 @@ class SalesInvoicesController < ApplicationController
     end
     def edit
         @particulars = Particular.all
+        @customers = Customer.pluck(:name, :mobile, :id)
     end
 
     def update
