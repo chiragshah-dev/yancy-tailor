@@ -20856,6 +20856,8 @@ dl li {
 
 /* Sidebar */
 .sidebar {
+  position: fixed;
+  margin-top: 84px;
   min-height: calc(100vh - 70px);
   background: #ffffff;
   font-family: "ubuntu-regular", sans-serif;
@@ -21119,7 +21121,7 @@ dl li {
 
 /* Layouts */
 .navbar.fixed-top+.page-body-wrapper {
-  padding-top: 140px;
+  padding-top: 50px;
 }
 
 @media (min-width: 992px) {
@@ -21387,7 +21389,8 @@ dl li {
 
 .main-panel {
   margin: 20px;
-  width: 80%;
+  width: 100%;
+  margin-left: 292px;
 }
 
 .particulars-class {
@@ -21682,4 +21685,12 @@ div#loader {
     position: absolute;
     top: 83px;
     left: 50%;
+}
+
+.sidebar-icon-only .main-panel {
+    margin-left: 94px;
+}
+
+.sidebar-icon-only .navbar .navbar-brand-wrapper .navbar-brand, .sidebar-icon-only .sidebar{
+  margin-top: 0px;
 }
