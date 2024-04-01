@@ -21105,8 +21105,8 @@ dl li {
 @media screen and (max-width: 991px) {
   .sidebar-offcanvas {
     position: fixed;
-    max-height: calc(100vh - 70px);
-    top: 70px;
+    max-height: 100%;
+    top: 0;
     bottom: 0;
     overflow: auto;
     right: -260px;
@@ -21116,6 +21116,13 @@ dl li {
 
   .sidebar-offcanvas.active {
     right: 0;
+  }
+  .main-panel {
+    margin: 0;
+    margin-left: 0;
+  }
+  .navbar .navbar-brand-wrapper .navbar-brand {
+    margin-top: 0;
   }
 }
 
@@ -21354,7 +21361,8 @@ dl li {
 
 @media (max-width: 991px) {
   .main-panel {
-    margin-left: 0;
+    margin-left: 0 !important;
+    margin: 0 !important;
     width: 100%;
   }
 }
@@ -21371,8 +21379,8 @@ dl li {
 /*# sourceMappingURL=style.css.map */
 
 .scroll-table {
-  height: 500px;
-  overflow-y: scroll;
+  height: auto;
+  /* overflow-y: scroll; */
 }
 
 .sticky-header {
