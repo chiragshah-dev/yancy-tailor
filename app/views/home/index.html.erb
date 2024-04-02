@@ -61,7 +61,7 @@
             </div>
             <h4 class="card-title">Deleivery Status</h4>
             <div class="table-responsive scroll-table">
-              <table class="table">
+              <table class="table" id="deliveryDataTable">
                 <thead class="sticky-header btn-gradient-primary">
                   <tr>
                     <th>Name</th>
@@ -83,6 +83,7 @@
                   <% end %>
                 </tbody>
               </table>
+              <h4 class="text-center" id="deliveryDataNotFound">Data not found</h4>
             </div>
           </div>
         </div>
@@ -102,7 +103,7 @@
             </div>
             <h4 class="card-title">Total Sales Order</h4>
             <div class="table-responsive scroll-table">
-              <table class="table table-hover ">
+              <table class="table table-hover" id="invoiceTable">
                 <thead class="sticky-header btn-gradient-primary">
                   <tr>
                     <th>Name</th>
@@ -124,6 +125,7 @@
                   <% end %>
                 </tbody>
               </table>
+              <h4 class="text-center" id="salesInvoiceNotFound">Data not found</h4>
             </div>
           </div>
         </div>
@@ -171,9 +173,22 @@
           console.log(data);
         }
       })
-    })
-    
+    });
+
+    <% if @sales_invoices.length > 0 %>
+      $('#salesInvoiceNotFound').hide();
+      $('#invoiceTable').show();
+    <% else %>    
+      $('#salesInvoiceNotFound').show();
+      $('#invoiceTable').hide();
+    <% end %>
+
+    <% if @delivery_status.length > 0 %>
+      $('#deliveryDataNotFound').hide();
+      $('#deliveryDataTable').show();
+    <% else %>    
+      $('#deliveryDataNotFound').show();
+      $('#deliveryDataTable').hide();
+    <% end %>
   })
 </script>
-
-

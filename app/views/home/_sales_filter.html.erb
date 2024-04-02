@@ -4,5 +4,16 @@
     <td><%= sales_invoice.bill_date.strftime("%d-%m-%y") %></td>
     <td><%= sales_invoice.delievery_date.strftime("%d-%m-%y") %></td>
     <td><%= sales_invoice.total_amount.to_f %></td>
+    <td><%= sales_invoice.invoice_number %></td>
   </tr>
 <% end %>
+
+<script>
+  <% if @sales_invoices.length > 0 %>
+    $('#salesInvoiceNotFound').hide();
+    $('#invoiceTable').show();
+  <% else %>    
+    $('#salesInvoiceNotFound').show();
+    $('#invoiceTable').hide();
+  <% end %>
+</script>

@@ -7,3 +7,13 @@
     <td><%= delivery_status.invoice_number %></td>
   </tr>
 <% end %>
+
+<script>
+  <% if @delivery_status.length > 0 %>
+    $('#deliveryDataNotFound').hide();
+    $('#deliveryDataTable').show();
+  <% else %>    
+    $('#deliveryDataNotFound').show();
+    $('#deliveryDataTable').hide();
+  <% end %>
+</script>

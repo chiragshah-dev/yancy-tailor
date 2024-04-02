@@ -12,49 +12,53 @@
             </div>
             </br><h4 class="card-title">Employees</h4>
             <div class="table-responsive scroll-table">
-            <table class="table mb-2">
-            <thead class="sticky-header btn-gradient-primary">
-            <tr>
-                  <th> </th>
-                  <th class="table-name-width"> Name </th>
-                  <th> Email </th>
-                  <th> Address </th>
-                  <th> City </th>
-                  <th> Mobile No. </th>
-                  <th> DOB </th>
-                  <th> Status </th>
-                  <th> Home Phone </th>
-                  <th> Hiring Date </th>
-                  </tr>
-                </thead>
-                <tbody id="customerTable">
-                  <% @employees.each do |employee|%>
+              <% if @employees.length > 0 %>
+                <table class="table mb-2">
+                  <thead class="sticky-header btn-gradient-primary">
                     <tr>
-                      <td>
-                        <div class="d-flex justify-content-end">
-                          <%= link_to edit_employee_path(employee), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Edit" do %>
-                            <i class="mdi mdi-grease-pencil"></i>
-                          <% end %>
-                          <%= button_to employee_path(employee), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw round-circle", title: "Delete" do %>
-                            <i class="mdi mdi-delete"></i>
-                          <% end %>
-                        </div>
-                      </td>
-                      <td><%= employee.name %></td>
-                      <td><%= employee.email %></td>
-                      <td><%= employee.address %></td>
-                      <td><%= employee.city %></td>
-                      <td><%= employee.mobile %></td>
-                      <td><%= employee.dob.strftime("%d-%m-%y") %></td>
-                      <td><%= employee.maritial_status.titleize %></td>
-                      <td><%= employee.home_phone %></td>
-                      <td><%= employee.hiring_date.strftime("%d-%m-%y") %></td>
+                      <th> </th>
+                      <th class="table-name-width"> Name </th>
+                      <th> Email </th>
+                      <th> Address </th>
+                      <th> City </th>
+                      <th> Mobile No. </th>
+                      <th> DOB </th>
+                      <th> Status </th>
+                      <th> Home Phone </th>
+                      <th> Hiring Date </th>
                     </tr>
-                  <% end %>
-                </tbody>
-              </table>
-              <%= will_paginate @employees %>
-              <br/>
+                  </thead>
+                  <tbody id="customerTable">
+                    <% @employees.each do |employee|%>
+                      <tr>
+                        <td>
+                          <div class="d-flex justify-content-end">
+                            <%= link_to edit_employee_path(employee), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Edit" do %>
+                              <i class="mdi mdi-grease-pencil"></i>
+                            <% end %>
+                            <%= button_to employee_path(employee), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw round-circle", title: "Delete" do %>
+                              <i class="mdi mdi-delete"></i>
+                            <% end %>
+                          </div>
+                        </td>
+                        <td><%= employee.name %></td>
+                        <td><%= employee.email %></td>
+                        <td><%= employee.address %></td>
+                        <td><%= employee.city %></td>
+                        <td><%= employee.mobile %></td>
+                        <td><%= employee.dob.strftime("%d-%m-%y") %></td>
+                        <td><%= employee.maritial_status.titleize %></td>
+                        <td><%= employee.home_phone %></td>
+                        <td><%= employee.hiring_date.strftime("%d-%m-%y") %></td>
+                      </tr>
+                    <% end %>
+                  </tbody>
+                </table>
+                <%= will_paginate @employees %>
+                <br/>
+              <% else %>
+                <h4 class="text-center">Data not found</h4>
+              <% end %>
             </div>
           </div>
         </div>

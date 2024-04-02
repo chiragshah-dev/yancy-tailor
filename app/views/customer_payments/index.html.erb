@@ -33,32 +33,36 @@
             </div>
             <h4 class="card-title">Customer Payments</h4>
             <div class="table-responsive scroll-table">
-              <table class="table mb-2">
-                <thead class="sticky-header btn-gradient-primary">
-                  <tr>
-                    <th> Name </th>
-                    <th> Mobile </th>
-                    <th> Invoice Number </th>
-                    <th> Payment amount </th>
-                    <th> Payment mode </th>
-                    <th> Payment date </th>
-                  </tr>
-                </thead>
-                <tbody id="customerPaymentTable">
-                  <% @customer_payments.each do |customer_payment|%>
+              <% if @customer_payments.length > 0 %>
+                <table class="table mb-2">
+                  <thead class="sticky-header btn-gradient-primary">
                     <tr>
-                      <td><%= customer_payment.sales_invoice.customer.name %></td>
-                      <td><%= customer_payment.sales_invoice.customer.mobile %></td>
-                      <td><%= customer_payment.sales_invoice.invoice_number %></td>
-                      <td><%= customer_payment.payment_amount %></td>
-                      <td><%= customer_payment.payment_mode == "by_cash" ? "Cash" : "Cheque" %></td>
-                      <td><%= customer_payment.payment_date.present? ? customer_payment.payment_date.strftime("%d-%m-%y") : '' %></td>
+                      <th> Name </th>
+                      <th> Mobile </th>
+                      <th> Invoice Number </th>
+                      <th> Payment amount </th>
+                      <th> Payment mode </th>
+                      <th> Payment date </th>
                     </tr>
-                  <% end %>
-                </tbody>
-              </table>
-              <%= will_paginate @customer_payments %>
-              <br/>
+                  </thead>
+                  <tbody id="customerPaymentTable">
+                    <% @customer_payments.each do |customer_payment|%>
+                      <tr>
+                        <td><%= customer_payment.sales_invoice.customer.name %></td>
+                        <td><%= customer_payment.sales_invoice.customer.mobile %></td>
+                        <td><%= customer_payment.sales_invoice.invoice_number %></td>
+                        <td><%= customer_payment.payment_amount %></td>
+                        <td><%= customer_payment.payment_mode == "by_cash" ? "Cash" : "Cheque" %></td>
+                        <td><%= customer_payment.payment_date.present? ? customer_payment.payment_date.strftime("%d-%m-%y") : '' %></td>
+                      </tr>
+                    <% end %>
+                  </tbody>
+                </table>
+                <%= will_paginate @customer_payments %>
+                <br/>
+              <% else %>
+                <h4 class="text-center">Data not found</h4>
+              <% end %>
             </div>
           </div>
         </div>
