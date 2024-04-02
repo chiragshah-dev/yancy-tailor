@@ -9616,12 +9616,24 @@ fieldset:disabled .btn {
   }
 }
 
+@media (max-width: 1600px) {
+  .common-class-page .main-panel {
+    width: 75% !important;
+  }
+}
+
 @media (max-width: 991.98px) {
   .modal-fullscreen-lg-down {
     width: 100vw;
     max-width: none;
     height: 100%;
     margin: 0;
+  }
+  .content-wrapper {
+    padding:0 !important;
+  }
+  .common-class-page .main-panel {
+    width: 100% !important;
   }
 
   .modal-fullscreen-lg-down .modal-content {
@@ -21364,6 +21376,11 @@ dl li {
     margin-left: 0 !important;
     margin: 0 !important;
     width: 100%;
+  }
+}
+@media (max-width: 400px) {
+  .pagination a, .pagination em, .pagination span {
+    font-size: 12px;
   }
 }
 
