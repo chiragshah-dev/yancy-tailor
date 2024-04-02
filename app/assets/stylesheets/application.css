@@ -9629,9 +9629,6 @@ fieldset:disabled .btn {
     height: 100%;
     margin: 0;
   }
-  .content-wrapper {
-    padding:0 !important;
-  }
   .common-class-page .main-panel {
     width: 100% !important;
   }
