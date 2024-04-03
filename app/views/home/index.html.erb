@@ -83,7 +83,7 @@
                   <% end %>
                 </tbody>
               </table>
-              <h4 class="text-center" id="deliveryDataNotFound">Data not found</h4>
+              <h4 class="text-center mt-2" id="deliveryDataNotFound" style="display: none;">Data not found</h4>
             </div>
           </div>
         </div>
@@ -125,7 +125,7 @@
                   <% end %>
                 </tbody>
               </table>
-              <h4 class="text-center" id="salesInvoiceNotFound">Data not found</h4>
+              <h4 class="text-center mt-2" id="salesInvoiceNotFound" style="display: none;">Data not found</h4>
             </div>
           </div>
         </div>
@@ -177,18 +177,18 @@
 
     <% if @sales_invoices.length > 0 %>
       $('#salesInvoiceNotFound').hide();
-      $('#invoiceTable').show();
+      $('#salesInvoiceTable').show();
     <% else %>    
       $('#salesInvoiceNotFound').show();
-      $('#invoiceTable').hide();
+      $('#salesInvoiceTable').hide();
     <% end %>
 
     <% if @delivery_status.length > 0 %>
       $('#deliveryDataNotFound').hide();
-      $('#deliveryDataTable').show();
+      $('#customerTable').show();
     <% else %>    
       $('#deliveryDataNotFound').show();
-      $('#deliveryDataTable').hide();
+      $('#customerTable').hide();
     <% end %>
   })
 </script>

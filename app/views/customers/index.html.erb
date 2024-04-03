@@ -42,43 +42,42 @@
             </div>
             <h4 class="card-title">Customers</h4>
             <div class="table-responsive scroll-table">
-              <% if @customers.length > 0 %>
-                <table class="table mb-2">
-                  <thead class="sticky-header btn-gradient-primary">
+              <table class="table mb-2">
+                <thead class="sticky-header btn-gradient-primary">
+                  <tr>
+                    <th> MobileNo </th>
+                    <th class="table-name-width"> Name </th>
+                    <th> Address </th>
+                    <th> City </th>
+                    <th> </th>
+                  </tr>
+                </thead>
+                <tbody id="customerTable">
+                  <% @customers.each do |customer|%>
                     <tr>
-                      <th> MobileNo </th>
-                      <th class="table-name-width"> Name </th>
-                      <th> Address </th>
-                      <th> City </th>
-                      <th> </th>
+                      <td><%= customer.mobile %></td>
+                      <td><%= customer.name %></td>
+                      <td><%= customer.address %></td>
+                      <td><%= customer.city %></td>
+                      <td>
+                        <div class="d-flex justify-content-end">
+                          <%= link_to edit_customer_path(customer), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Edit" do %>
+                            <i class="mdi mdi-grease-pencil"></i>
+                          <% end %>
+                          <%= button_to customer_path(customer), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw round-circle", title: "Delete" do %>
+                            <i class="mdi mdi-delete"></i>
+                          <% end %>
+                        </div>
+                      </td>
                     </tr>
-                  </thead>
-                  <tbody id="customerTable">
-                    <% @customers.each do |customer|%>
-                      <tr>
-                        <td><%= customer.mobile %></td>
-                        <td><%= customer.name %></td>
-                        <td><%= customer.address %></td>
-                        <td><%= customer.city %></td>
-                        <td>
-                          <div class="d-flex justify-content-end">
-                            <%= link_to edit_customer_path(customer), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Edit" do %>
-                              <i class="mdi mdi-grease-pencil"></i>
-                            <% end %>
-                            <%= button_to customer_path(customer), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw round-circle", title: "Delete" do %>
-                              <i class="mdi mdi-delete"></i>
-                            <% end %>
-                          </div>
-                        </td>
-                      </tr>
-                    <% end %>
-                  </tbody>
-                </table>
-                <%= will_paginate @customers %>
-                <br/>
-              <% else %>
+                  <% end %>
+                </tbody>
+              </table>
+              <% if @customers.length.zero? %>
                 <h4 class="text-center">Data not found</h4>
               <% end %>
+              <%= will_paginate @customers %>
+              <br/>
             </div>
           </div>
         </div>
