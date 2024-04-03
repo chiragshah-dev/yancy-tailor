@@ -35,11 +35,15 @@
               <input type="file" id="file_input" style="display:none;">
             </div>
 
-            <div class="row mb-3 mt-3">
-              <div class="col-md-12">
-                <input type="text" id="searchInput" class="form-control" placeholder="Search...">
+            <form action="/customers" method="get">
+              <div class="d-flex justify-content-between mb-3 mt-3">
+                <input type="text" id="search_text" name="search_text" placeholder="Search Customers" class="form-control" value="<%= @search_text %>">
+                <div class="d-flex align-items-center justify-content-end">
+                  <button type="submit" class="btn btn-gradient-info btn-rounded btn-fw ms-3">Search</button>
+                  <button type="submit" class="btn btn-gradient-info btn-rounded btn-fw ms-2" id="clear_search_button">Clear</button>
+                </div>
               </div>
-            </div>
+            </form>
             <h4 class="card-title">Customers</h4>
             <div class="table-responsive scroll-table">
               <table class="table mb-2">
@@ -87,28 +91,11 @@
 </div>
 
 <script>
-// Function to show/hide table rows based on search input
-document.getElementById("searchInput").addEventListener("keyup", function() {
-  const searchText = this.value.toLowerCase();
-  const rows = document.getElementById("customerTable").getElementsByTagName("tr");
-  Array.from(rows).forEach(function(row) {
-    const cells = row.getElementsByTagName("td");
-    let found = false;
-    Array.from(cells).forEach(function(cell) {
-      const cellText = cell.textContent.toLowerCase();
-      if (cellText.indexOf(searchText) > -1) {
-        found = true;
-      }
-    });
-    if (found) {
-      row.style.display = "";
-    } else {
-      row.style.display = "none";
-    }
-  });
-});
-
 $(document).ready(function() {
+  $('#clear_search_button').on('click', function() {
+    $('#search_text').val('');
+  });
+
   // Trigger file input on import button click
   $('#import_button').on('click', function() {
     $('#file_input').trigger('click');
@@ -245,8 +232,5 @@ $(document).ready(function() {
       });
     }
   });
-
-
 });
-
 </script>

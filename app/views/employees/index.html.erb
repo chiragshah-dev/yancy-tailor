@@ -5,11 +5,15 @@
         <div class="card">
           <div class="card-body">
             <%= link_to "New Employee", new_employee_path, class: "btn btn-gradient-info btn-rounded btn-fw", method: :get %>
-            <div class="row mb-3 mt-3">
-              <div class="col-md-12">
-                <input type="text" id="searchInput" class="form-control" placeholder="Search...">
+            <form action="/employees" method="get">
+              <div class="d-flex justify-content-between mb-3 mt-3">
+                <input type="text" id="search_text" name="search_text" placeholder="Search Employees" class="form-control" value="<%= @search_text %>">
+                <div class="d-flex align-items-center justify-content-end">
+                  <button type="submit" class="btn btn-gradient-info btn-rounded btn-fw ms-3">Search</button>
+                  <button type="submit" class="btn btn-gradient-info btn-rounded btn-fw ms-2" id="clear_search_button">Clear</button>
+                </div>
               </div>
-            </div>
+            </form>
             <br/><h4 class="card-title">Employees</h4>
             <div class="table-responsive scroll-table">
               <table class="table mb-2">
@@ -67,23 +71,7 @@
 </div>
 
 <script>
-  document.getElementById("searchInput").addEventListener("keyup", function() {
-    const searchText = this.value.toLowerCase();
-    const rows = document.getElementById("customerTable").getElementsByTagName("tr");
-    Array.from(rows).forEach(function(row) {
-      const cells = row.getElementsByTagName("td");
-      let found = false;
-      Array.from(cells).forEach(function(cell) {
-        const cellText = cell.textContent.toLowerCase();
-        if (cellText.indexOf(searchText) > -1) {
-          found = true;
-        }
-      });
-      if (found) {
-        row.style.display = "";
-      } else {
-        row.style.display = "none";
-      }
-    });
+  $('#clear_search_button').on('click', function() {
+    $('#search_text').val('');
   });
 </script>

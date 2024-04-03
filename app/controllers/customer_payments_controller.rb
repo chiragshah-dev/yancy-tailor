@@ -2,7 +2,11 @@ class CustomerPaymentsController < ApplicationController
 	before_action :set_customer_payment, only:[:edit, :update, :show, :destroy]
 
   def index
-    @customer_payments = CustomerPayment.paginate( page: params[:page], per_page: 5).order("created_at DESC")
+    @search_text = params[:search_text]&.downcase
+    @customer_payments = CustomerPayment.joins(sales_invoice: :customer)
+                                      .where('lower(customers.name) ILIKE ? OR lower(customers.mobile) ILIKE ?', "%#{@search_text&.downcase&.gsub(/\s+/, '%')}%", "%#{@search_text}%")
+                                      .paginate(page: params[:page], per_page: 5)
+                                      .order(created_at: :desc)
   end
 
   def new

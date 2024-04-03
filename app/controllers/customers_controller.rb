@@ -5,7 +5,8 @@ require 'axlsx'
 class CustomersController < ApplicationController
 
   def index
-    @customers = Customer.paginate( page: params[:page], per_page: 5).order("created_at DESC")
+    @search_text = params[:search_text]&.downcase
+    @customers = Customer.where('lower(name) ILIKE ? OR lower(mobile) ILIKE ?', "%#{@search_text&.downcase&.gsub(/\s+/, '%')}%", "%#{@search_text}%").paginate(page: params[:page], per_page: 5).order("created_at DESC")
   end
 
   def new

@@ -13,6 +13,26 @@ class SalesInvoicesController < ApplicationController
         else
             @sales_invoices = SalesInvoice.where(is_deleted: false).paginate( page: params[:page], per_page: 5).order("created_at DESC")
         end
+
+        @search_text = params[:search_text]&.downcase
+        @bill_start_date = params[:bill_start_date]&.to_date
+        @trail_end_date = params[:trail_end_date]&.to_date
+        @trail_start_date = params[:trail_start_date]&.to_date
+        @bill_end_date = params[:bill_end_date]&.to_date
+        @delivery_start_date = params[:delivery_start_date]&.to_date
+        @delivery_end_date = params[:delivery_end_date]&.to_date
+
+        @sales_invoices = @sales_invoices.joins(:customer)
+                                 .where("lower(customers.name) ILIKE ?", "%#{@search_text&.downcase&.gsub(/\s+/, '%')}%")
+                                 .where(
+                                   "(COALESCE(?, '') = '' OR COALESCE(?, '') = '' OR (bill_date >= ? AND bill_date <= ?)) AND " \
+                                   "(COALESCE(?, '') = '' OR COALESCE(?, '') = '' OR (trial_date >= ? AND trial_date <= ?)) AND " \
+                                   "(COALESCE(?, '') = '' OR COALESCE(?, '') = '' OR (delievery_date >= ? AND delievery_date <= ?))",
+                                   @bill_start_date, @bill_end_date, @bill_start_date, @bill_end_date,
+                                   @trail_start_date, @trail_end_date, @trail_start_date, @trail_end_date,
+                                   @delivery_start_date, @delivery_end_date, @delivery_start_date, @delivery_end_date)
+                                 .paginate(page: params[:page], per_page: 5)
+                                 .order(created_at: :desc)
     end
 
     def show

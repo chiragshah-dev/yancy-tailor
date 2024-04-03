@@ -19,7 +19,7 @@ class HomeController < ApplicationController
     end_of_month = Time.zone.now.end_of_month
     @customers_count = Customer.count
     @today_count = SalesInvoice.where(is_deleted: false, delievery_date: start_of_day..end_of_day).count
-    @month_count = SalesInvoice.where(is_deleted: false, created_at: start_of_month..end_of_month).count
+    @month_count = SalesInvoice.where(is_deleted: false, delievery_date: start_of_month..end_of_month).count
   end
 
   def get_sales_invoice

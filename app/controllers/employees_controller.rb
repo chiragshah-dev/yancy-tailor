@@ -1,7 +1,8 @@
 require "will_paginate"
 class EmployeesController < ApplicationController
 	def index
-    @employees = Employee.paginate( page: params[:page], per_page: 5).order("created_at DESC")
+    @search_text = params[:search_text]&.downcase
+    @employees = Employee.where('lower(name) ILIKE ? OR lower(mobile) ILIKE ?', "%#{@search_text&.downcase&.gsub(/\s+/, '%')}%", "%#{@search_text}%").paginate(page: params[:page], per_page: 5).order("created_at DESC")
   end
 
   def new
