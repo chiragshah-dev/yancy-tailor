@@ -120,7 +120,7 @@
               <% if @sales_invoices.length.zero? %>
                 <h4 class="text-center">Data not found</h4>
               <% end %>
-              <%= will_paginate @sales_invoices %>
+              <%= will_paginate @sales_invoices, inner_window: 2, outer_window: 1, previous_label: '&laquo;', next_label: '&raquo;' %>
               <br/>
             </div>
           </div>
