@@ -35,15 +35,14 @@
               <input type="file" id="file_input" style="display:none;">
             </div>
 
-            <form action="/customers" method="get">
-              <div class="d-flex justify-content-between mb-3 mt-3">
-                <input type="text" id="search_text" name="search_text" placeholder="Search Customers" class="form-control" value="<%= @search_text %>">
-                <div class="d-flex align-items-center justify-content-end">
-                  <button type="submit" class="btn btn-gradient-info btn-rounded btn-fw ms-3">Search</button>
-                  <button type="submit" class="btn btn-gradient-info btn-rounded btn-fw ms-2" id="clear_search_button">Clear</button>
+            <form action="/customers" method="get" id="search_form">
+              <div class="row mb-3 mt-3">
+                <div class="col-md-12">
+                  <input type="text" id="search_text" name="search_text" placeholder="Search Customers" class="form-control" value="<%= @search_text %>">
                 </div>
               </div>
             </form>
+
             <h4 class="card-title">Customers</h4>
             <div class="table-responsive scroll-table">
               <table class="table mb-2">
@@ -92,8 +91,12 @@
 
 <script>
 $(document).ready(function() {
-  $('#clear_search_button').on('click', function() {
-    $('#search_text').val('');
+  $('#search_text').on('input', () => {
+    if ($('#search_text').val().length >= 3 || $('#search_text').val().length === 0) {
+      setTimeout(function() {
+        $('#search_form').submit();
+      }, 1000);
+    }
   });
 
   // Trigger file input on import button click

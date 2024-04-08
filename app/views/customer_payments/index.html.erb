@@ -25,12 +25,10 @@
         </div>
 
           <div class="card-body">
-            <form action="/customer_payments" method="get">
-              <div class="d-flex justify-content-between mb-3 mt-3">
-                <input type="text" id="search_text" name="search_text" placeholder="Search Payments" class="form-control" value="<%= @search_text %>">
-                <div class="d-flex align-items-center justify-content-end">
-                  <button type="submit" class="btn btn-gradient-info btn-rounded btn-fw ms-3">Search</button>
-                  <button type="submit" class="btn btn-gradient-info btn-rounded btn-fw ms-2" id="clear_search_button">Clear</button>
+            <form action="/customer_payments" method="get" id="search_form">
+              <div class="row mb-3 mt-3">
+                <div class="col-md-12">
+                  <input type="text" id="search_text" name="search_text" placeholder="Search Payments" class="form-control" value="<%= @search_text %>">
                 </div>
               </div>
             </form>
@@ -74,7 +72,11 @@
 </div>
 
 <script>
-  $('#clear_search_button').on('click', function() {
-    $('#search_text').val('');
+  $('#search_text').on('input', () => {
+    if ($('#search_text').val().length >= 3 || $('#search_text').val().length === 0) {
+      setTimeout(function() {
+        $('#search_form').submit();
+      }, 1000);
+    }
   });
 </script>
