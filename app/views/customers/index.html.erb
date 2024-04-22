@@ -67,9 +67,27 @@
                           <%= link_to edit_customer_path(customer), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Edit" do %>
                             <i class="fa-solid fa-pen"></i>
                           <% end %>
-                          <%= button_to customer_path(customer), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw round-circle", title: "Delete" do %>
-                            <i class="fa-solid fa-trash"></i>
-                          <% end %>
+                          <ul class="navbar-nav navbar-nav-right">
+                            <li>
+                              <div class="custom-dropdown">
+                                <%= link_to '#', class: "btn btn-gradient-dark btn-rounded btn-fw round-circle" do %>
+                                  <i class="fa-solid fa-print"></i>
+                                <% end %>
+                                <div class="custom-dropdown-options particulars-dropdown">
+                                  <%= form_tag(measurement_pdf_path(format: :pdf), method: :get, id: "print_form", target: "_blank") do %>
+                                    <%= hidden_field_tag :customer_id, customer.id %>
+                                    <% Particular.all.each do |particular| %>
+                                      <div>
+                                        <%= check_box_tag "selected_ids[]", particular.id, false, id: "#{customer.id}_particular_#{particular.id}" %>
+                                        <%= label_tag "#{customer.id}_particular_#{particular.id}", particular.name %>
+                                      </div>
+                                    <% end %>
+                                    <button type='submit' id='print_button' class='btn btn-gradient-primary btn-fw' style="width: 100%;">Print</button>
+                                  <% end %>
+                                </div>
+                              </div>
+                            </li>
+                          </ul>
                         </div>
                       </td>
                     </tr>
@@ -91,6 +109,11 @@
 
 <script>
 $(document).ready(function() {
+  $('#print_button').click(function(e) {
+    e.preventDefault(); // Prevent default link behavior
+    $('#print_form').submit(); // Submit the form
+  });
+
   $('#search_text').on('input', () => {
     if ($('#search_text').val().length >= 3 || $('#search_text').val().length === 0) {
       setTimeout(function() {

@@ -171,6 +171,25 @@ class CustomersController < ApplicationController
     end
   end
 
+  def measurement_pdf
+    @customer = Customer.find(params[:customer_id])
+    @customer_particulars = CustomerParticular.where(customer_id: @customer.id, particular_id: params[:selected_ids])
+    @particulars = Particular.where(id: params[:selected_ids])
+    respond_to do |format|
+      format.html
+      format.pdf do
+        render pdf: "Invoice",
+               page_size: 'A4',
+               page_height: '9in',
+               page_width: '13in',
+               template: "customers/measurement_pdf",
+               formats: [:html],
+               disposition: :inline,
+               layout: 'pdf'
+      end
+    end
+  end
+
   private
 
   def customer_params

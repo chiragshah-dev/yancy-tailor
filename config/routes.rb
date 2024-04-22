@@ -27,6 +27,8 @@ Rails.application.routes.draw do
   put "update_profile", to:"users#update_profile"
   post "update_profile_image", to:"users#update_profile_image"
   delete "remove_profile_image", to:"users#remove_profile_image"
+  get "measurement_pdf", to:"customers#measurement_pdf"
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Defines the root path route ("/")

@@ -21771,3 +21771,9 @@ div#customer_searchautocomplete-list {
 .remove-underline {
   text-decoration: none;
 }
+.particulars-dropdown {
+  z-index: 99;
+}
+.particulars-dropdown div {
+  padding: 4px 10px;
+}
