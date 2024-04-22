@@ -58,17 +58,17 @@
                 <tbody id="customerTable">
                   <% @customers.each do |customer|%>
                     <tr>
-                      <td><%= customer.mobile %></td>
+                      <td><%= link_to customer.mobile, new_sales_invoice_path(customer_id: customer.id), method: :get, class: "remove-underline" %></td>
                       <td><%= customer.name %></td>
                       <td><%= customer.address %></td>
                       <td><%= customer.city %></td>
                       <td>
                         <div class="d-flex justify-content-end">
                           <%= link_to edit_customer_path(customer), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Edit" do %>
-                            <i class="mdi mdi-grease-pencil"></i>
+                            <i class="fa-solid fa-pen"></i>
                           <% end %>
                           <%= button_to customer_path(customer), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw round-circle", title: "Delete" do %>
-                            <i class="mdi mdi-delete"></i>
+                            <i class="fa-solid fa-trash"></i>
                           <% end %>
                         </div>
                       </td>

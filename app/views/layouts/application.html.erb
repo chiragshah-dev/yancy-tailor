@@ -38,7 +38,7 @@
           </div>
           <div class="navbar-menu-wrapper d-flex align-items-stretch">
             <button class="navbar-toggler navbar-toggler align-self-center" type="button" id="toggle-menu">
-              <span class="mdi mdi-menu"></span>
+              <span><i class="fa-solid fa-bars"></i></span>
             </button>
             <% flash.each do |key, value| %>
               <div class="alert alert-<%= key == 'error' ? 'danger' : 'success' %> alert-dismissible fade show flash-message" role="alert">
@@ -61,7 +61,7 @@
               </li>
             </ul>
             <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" id="offcanvas-toggle-menu">
-              <span class="mdi mdi-menu"></span>
+              <span><i class="fa-solid fa-bars"></i></span>
             </button>
           </div>
         </nav>
@@ -71,44 +71,44 @@
               <li class="nav-item">
                 <a class="nav-link" href="<%= root_path %>">
                   <span class="menu-title">Home</span>
-                  <i class="mdi mdi-home menu-icon"></i>
+                  <i class="fa-solid fa-house menu-icon" style="font-size: 16px; margin-right: -1px;"></i>
                 </a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="<%= customers_path %>">
                   <span class="menu-title">Customer</span>
-                  <i class="mdi mdi-account menu-icon"></i>
+                  <i class="fa-solid fa-user menu-icon"></i>
                 </a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="<%= particulars_path %>">
                   <span class="menu-title">Particular</span>
-                  <i class="mdi mdi-apps menu-icon"></i>
+                  <i class="fa-solid fa-grip menu-icon"></i>
                 </a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="<%= sales_invoices_path %>">
                   <span class="menu-title">Sales Invoice</span>
-                  <i class="mdi mdi-newspaper menu-icon"></i>
+                  <i class="fa-solid fa-file-invoice menu-icon" style="margin-right: 1px;"></i>
                 </a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="<%= employees_path %>">
                   <span class="menu-title">Employee</span>
-                  <i class="mdi mdi-human-child menu-icon"></i>
+                  <i class="fa-solid fa-user-secret menu-icon"></i>
                 </a>
               </li>
               <li class="nav-item">
                 <% @company = current_user.company %>
                 <a class="nav-link" href="<%= edit_company_path(@company) %>">
                   <span class="menu-title">Company Setting</span>
-                  <i class="mdi mdi-bank menu-icon"></i>
+                  <i class="fa-solid fa-gear menu-icon"></i>
                 </a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="<%= customer_payments_path %>">
                   <span class="menu-title">Payments</span>
-                  <i class="mdi mdi-briefcase-check menu-icon"></i>
+                  <i class="fa-solid fa-briefcase menu-icon"></i>
                 </a>
               </li>
             </ul>

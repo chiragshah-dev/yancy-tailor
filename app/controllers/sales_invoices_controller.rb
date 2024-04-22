@@ -42,6 +42,7 @@ class SalesInvoicesController < ApplicationController
 
     def new
         @sales_invoice = SalesInvoice.new
+        @sales_invoice.customer_id = params[:customer_id] if params[:customer_id].present?
         @sales_invoice.sales_invoice_items.build
         @sales_invoice.invoice_number = next_invoice_number
         @particulars = Particular.all

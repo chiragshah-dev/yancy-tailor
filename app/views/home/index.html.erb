@@ -3,7 +3,7 @@
     <div class="page-header">
       <h3 class="page-title">
         <span class="page-title-icon bg-gradient-primary text-white me-2">
-          <i class="mdi mdi-home"></i>
+          <i class="fa-solid fa-house" aria-hidden="true"></i>
         </span> Dashboard
       </h3>
     </div>
@@ -13,7 +13,7 @@
           <div class="card bg-gradient-danger card-img-holder text-white card-header-home">
             <div class="card-body">
               <img src="assets/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
-              <h2 class="font-weight-normal mb-3 d-flex justify-content-between">Today's Delivery <i class="mdi mdi-chart-line mdi-24px float-right ms-3"></i>
+              <h2 class="font-weight-normal mb-3 d-flex justify-content-between align-items-center">Today's Delivery <i class="fa-solid fa-chart-line float-right ms-3"></i>
               </h2>
               <h2 class="mb-5"><%= @today_count %></h2>
             </div>
@@ -25,7 +25,7 @@
           <div class="card bg-gradient-info card-img-holder text-white card-header-home">
             <div class="card-body">
               <img src="assets/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
-              <h2 class="font-weight-normal mb-3 d-flex justify-content-between">Total Customer <i class="mdi mdi-bookmark-outline mdi-24px float-right ms-3"></i>
+              <h2 class="font-weight-normal mb-3 d-flex justify-content-between align-items-center">Total Customer <i class="fa-regular fa-bookmark float-right ms-3"></i>
               </h2>
               <h2 class="mb-5"><%= @customers_count %></h2>
             </div>
@@ -37,7 +37,7 @@
           <div class="card bg-gradient-success card-img-holder text-white card-header-home">
             <div class="card-body">
               <img src="assets/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
-              <h2 class="font-weight-normal mb-3 d-flex justify-content-between">Month's Order <i class="mdi mdi-diamond mdi-24px float-right ms-3"></i>
+              <h2 class="font-weight-normal mb-3 d-flex justify-content-between align-items-center">Month's Order <i class="fa-solid fa-gem float-right ms-3"></i>
               </h2>
               <h2 class="mb-5"><%= @month_count %></h2>
             </div>
@@ -59,7 +59,7 @@
 
                 <%= submit_tag 'Search', id:"search_date", class:"btn btn-gradient-dark btn-rounded btn-fw" %>
             </div>
-            <h4 class="card-title">Deleivery Status</h4>
+            <h4 class="card-title">Delivery Status</h4>
             <div class="table-responsive scroll-table">
               <table class="table" id="deliveryDataTable">
                 <thead class="sticky-header btn-gradient-primary">

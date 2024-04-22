@@ -1,61 +1,61 @@
 <div class="card-body">
 	<div class='row'>
-		<div class="col-sm-6 mb-3">
+		<div class="col-sm-4 mb-3">
 			<%= form.label :email, class: "form-label" %><span class="required">*</span>
 			<%= form.text_field :email, class: "form-control" %>
 			<p id="employee_email_error" class="error_message"></p>
 		</div>
 
-		<div class="col-sm-6 mb-3">
+		<div class="col-sm-4 mb-3">
 			<%= form.label :name, class: "form-label" %><span class="required">*</span>
 			<%= form.text_field :name, class: "form-control" %>
 			<p id="employee_name_error" class="error_message"></p>
 		</div>
 
-		<div class="col-sm-6 mb-3">
+		<div class="col-sm-4 mb-3">
 			<%= form.label :mobile, class: "form-label" %><span class="required">*</span>
 			<%= form.number_field :mobile, class: "form-control" %>
 			<p id="employee_mobile_error" class="error_message"></p>
 		</div>
 
-		<div class="col-sm-6 mb-3">
+		<div class="col-sm-4 mb-3">
 			<%= form.label :address, class: "form-label" %><span class="required">*</span>
 			<%= form.text_field :address, class: "form-control" %>
 			<p id="employee_address_error" class="error_message"></p>
 		</div>
 
-		<div class="col-sm-6 mb-3">
+		<div class="col-sm-4 mb-3">
 			<%= form.label :city, class: "form-label" %>
 			<%= form.text_field :city, class: "form-control" %>
 		</div>
 
-		<div class="col-sm-6 mb-3">
+		<div class="col-sm-4 mb-3">
 			<%= form.label :state, class: "form-label" %>
 			<%= form.text_field :state, class: "form-control" %>
 		</div>
 
-		<div class="col-sm-6 mb-3">
+		<div class="col-sm-4 mb-3">
 			<%= form.label :country, class: "form-label" %>
 			<%= form.text_field :country, class: "form-control" %>
 		</div>
 
-		<div class="col-sm-6 mb-3">
+		<div class="col-sm-4 mb-3">
 			<%= form.label :dob, class: "form-label" %>
 			<%= form.date_field :dob, class: "form-control", max: Date.today %>
 		</div>
 
-		<div class="col-sm-6 mb-3">
+		<div class="col-sm-4 mb-3">
 			<%= form.label :hiring_date, class: "form-label" %><span class="required">*</span>
 			<%= form.date_field :hiring_date, class: "form-control", value: @employee.hiring_date.present? ? @employee.hiring_date.strftime('%Y-%m-%d') : Date.today.strftime('%Y-%m-%d') %>
 			<p id="employee_hiring_date_error" class="error_message"></p>
 		</div>
 
-		<div class="col-sm-6 mb-3">
+		<div class="col-sm-4 mb-3">
 			<%= form.label :home_phone, class: "form-label" %>
 			<%= form.number_field :home_phone, class: "form-control" %>
 		</div>
 
-		<div class="col-lg-6 mb-3">
+		<div class="col-lg-4 mb-3">
 			<%= form.label :maritial_status, class:"form-label mb-3" %>
 			<%= form.select :maritial_status, options_for_select([['Married', 'married'], ['Un Married', 'un_married']], selected: @employee.id.present? ? @employee.maritial_status : "Select Marital Status"), { prompt: 'Select value' }, { class: "form-control form-select select-particulars p-3",  style: "color: black; background-color: white;" } %>
 		</div>

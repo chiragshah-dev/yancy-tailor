@@ -1,30 +1,30 @@
 <div class="card-body">
   <div class='row'>
-    <div class="col-lg-6 mb-3 autocomplete">
+    <div class="col-lg-4 mb-3 autocomplete">
       <%= form.label "Customer Phone", class: "form-label mb-3" %><span class="required">*</span>
       <input type="text" id="customer_search" name="customer_phone" class="form-control" value="<%= @sales_invoice.customer_id.present? ? @sales_invoice.customer.mobile : "" %>" onkeypress="allowNumbersOnly(event)">
       <%= form.hidden_field :customer_id, id: 'selected_customer_id' %>
       <p id="selected_customer_id_error" class="error_message"></p>
     </div>
-    <div class="col-lg-6 mb-3">
+    <div class="col-lg-4 mb-3">
       <%= form.label "Customer Name", class: "form-label mb-3" %>
       <input type="text" id="customer_name" class="form-control" value="<%= @sales_invoice.customer_id.present? ? @sales_invoice.customer.name : "" %>" disabled>
     </div>
-    <div class="col-lg-6 mb-3">
+    <div class="col-lg-4 mb-3">
       <%= form.label :invoice_number, class: "form-label mb-3" %>
       <%= form.text_field :invoice_number, class: "form-control pointer-events" %>
     </div>
-    <div class="col-lg-6 mb-3">
+    <div class="col-lg-4 mb-3">
       <%= form.label :bill_date, class: "form-label mb-3" %><span class="required">*</span>
       <%= form.date_field :bill_date, class: "form-control", value: @sales_invoice.bill_date.present? ? @sales_invoice.bill_date.strftime('%Y-%m-%d') : Date.today.strftime('%Y-%m-%d') %>
       <p id="sales_invoice_bill_date_error" class="error_message"></p>
     </div>
-    <div class="col-lg-6 mb-3">
+    <div class="col-lg-4 mb-3">
       <%= form.label :trial_date, class: "form-label mb-3" %><span class="required">*</span>
       <%= form.date_field :trial_date, class: "form-control", value: @sales_invoice.trial_date.present? ? @sales_invoice.trial_date.strftime('%Y-%m-%d') : Date.today.strftime('%Y-%m-%d') %>
       <p id="sales_invoice_trial_date_error" class="error_message"></p>
     </div>
-    <div class="col-lg-6 mb-3">
+    <div class="col-lg-4 mb-3">
       <%= form.label :delivery_date, class: "form-label mb-3" %><span class="required">*</span>
       <%= form.date_field :delievery_date, class: "form-control", value: @sales_invoice.delievery_date.present? ? @sales_invoice.delievery_date.strftime('%Y-%m-%d') : Date.today.strftime('%Y-%m-%d') %>
       <p id="sales_invoice_delievery_date_error" class="error_message"></p>
