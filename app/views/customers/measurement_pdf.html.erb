@@ -24,8 +24,7 @@
   <hr />
   <div class="customer-info">
     <strong style="font-size: 18px;">Customer Information</strong><br/>
-    <p><strong>Name : </strong> <%= @customer.name %></p>
-    <p><strong>Mobile No. : </strong> <%= @customer.mobile %></p>
+    <p><strong>Name : </strong> <%= @customer.name %><strong style="margin-left: 12px;">Mobile No. : </strong> <%= @customer.mobile %></p>
   </div>
   <hr />
 
@@ -36,20 +35,20 @@
         <table class="customer-particulars-info-table">
           <thead>
             <tr>
-              <th>Measurement</th>
-              <th>Value</th>
+              <th style="text-align: left;">Measurement</th>
+              <th style="text-align: center;">Value</th>
             </tr>
           </thead>
           <tbody>
             <% @customer_particulars.find_by(customer_id: @customer.id, particular_id: particular.id)&.particular_detail&.each do |measurement, value| %>
               <tr>
-                <td><%= measurement %></td>
-                <td><%= value %></td>
+                <td style="text-align: left;"><%= measurement %></td>
+                <td style="text-align: center;"><%= value %></td>
               </tr>
             <% end %>
             <% if @customer_particulars.length.zero? || @customer_particulars.where(particular_id: particular.id).length.zero? %>
               <tr>
-                  <td colspan='2' class='text-center'>No data available for this customer</td>
+                <td colspan='2' style="text-align: center;">No data available for this customer</td>
               </tr>
             <% end %>
           </tbody>
@@ -68,8 +67,8 @@
 <style type="text/css">
   body {
     font-family: 'Open Sans', sans-serif;
-    font-size:16px;
-    line-height:30px;
+    font-size: 16px;
+    line-height: 24px;
   }
 
   .company-info p,
@@ -78,16 +77,14 @@
   }
 
   .customer-particular {
-    display: -moz-box; /* For Firefox 2-28 */
-    display: -webkit-box; /* For Safari 6.1 - 9.0 */
-    display: -webkit-flex; /* For Safari 6.1 - 8 */
-    display: flex;
     margin-top: 20px;
   }
 
   .customer-particulars-info {
-    margin-right: 50px;
     width: 30%;
+    height: 500px;
+    float: left;
+    padding: 12px;
   }
 
   .customer-particulars-info p {
@@ -105,7 +102,7 @@
   .customer-particulars-info-table th,
   .customer-particulars-info-table td {
 		border: 1px solid #a19e9e;
-		padding: 5px 10px;
+		padding: 4px 10px;
 		text-align: left;
 	}
 
@@ -115,11 +112,7 @@
 	}
 
   p.text-center {
-    font-size: 28px;
-		text-align: center;
-  }
-
-  td.text-center {
+    font-size: 24px;
 		text-align: center;
   }
 </style>

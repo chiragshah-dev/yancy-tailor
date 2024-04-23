@@ -105,8 +105,6 @@ class SalesInvoicesController < ApplicationController
           format.pdf do
             render pdf: "Invoice",
                    page_size: 'A4',
-                   page_height: '9in',
-                   page_width: '13in',
                    template: "sales_invoices/customer_print_pdf",
                    formats: [:html],
                    disposition: :inline,

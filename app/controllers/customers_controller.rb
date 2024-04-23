@@ -174,14 +174,12 @@ class CustomersController < ApplicationController
   def measurement_pdf
     @customer = Customer.find(params[:customer_id])
     @customer_particulars = CustomerParticular.where(customer_id: @customer.id, particular_id: params[:selected_ids])
-    @particulars = Particular.where(id: params[:selected_ids])
+    @particulars = Particular.where(id: params[:selected_ids]).sort_by { |model| model.measurement.size }.reverse
     respond_to do |format|
       format.html
       format.pdf do
-        render pdf: "Invoice",
+        render pdf: "Measurements",
                page_size: 'A4',
-               page_height: '9in',
-               page_width: '13in',
                template: "customers/measurement_pdf",
                formats: [:html],
                disposition: :inline,
