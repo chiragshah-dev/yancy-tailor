@@ -21777,3 +21777,7 @@ div#customer_searchautocomplete-list {
 .particulars-dropdown div {
   padding: 4px 10px;
 }
+.particulars-dropdown input,
+.particulars-dropdown label {
+  cursor: pointer;
+}

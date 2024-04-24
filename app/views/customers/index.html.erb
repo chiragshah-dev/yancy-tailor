@@ -73,16 +73,21 @@
                                 <%= link_to '#', class: "btn btn-gradient-dark btn-rounded btn-fw round-circle" do %>
                                   <i class="fa-solid fa-print"></i>
                                 <% end %>
-                                <div class="custom-dropdown-options particulars-dropdown">
-                                  <%= form_tag(measurement_pdf_path(format: :pdf), method: :get, id: "print_form", target: "_blank") do %>
-                                    <%= hidden_field_tag :customer_id, customer.id %>
-                                    <% Particular.all.each do |particular| %>
-                                      <div>
-                                        <%= check_box_tag "selected_ids[]", particular.id, false, id: "#{customer.id}_particular_#{particular.id}" %>
-                                        <%= label_tag "#{customer.id}_particular_#{particular.id}", particular.name %>
-                                      </div>
+                                <% style = customer.customer_particulars.size > 0 ? '' : "width: auto;" %>
+                                <div class="custom-dropdown-options particulars-dropdown" style='<%= style %>'>
+                                  <%= form_tag(measurement_pdf_path(format: :pdf), method: :get, id: "print_form_#{customer.id}", target: "_blank") do %>
+                                    <% if customer.customer_particulars.size > 0 %>
+                                      <%= hidden_field_tag :customer_id, customer.id %>
+                                      <% customer.customer_particulars.each do |cp| %>
+                                        <div>
+                                          <%= check_box_tag "selected_ids[]", cp.particular.id, false, id: "#{customer.id}_particular_#{cp.particular.id}" %>
+                                          <%= label_tag "#{customer.id}_particular_#{cp.particular.id}", cp.particular.name %>
+                                        </div>
+                                      <% end %>
+                                      <button type='submit' id='print_button_<%= customer.id %>' class='btn btn-gradient-primary btn-fw print_button' style="width: 100%;">Print</button>
+                                    <% else %>
+                                      <div>This customer has no particular measurements.</div>
                                     <% end %>
-                                    <button type='submit' id='print_button' class='btn btn-gradient-primary btn-fw' style="width: 100%;">Print</button>
                                   <% end %>
                                 </div>
                               </div>
@@ -109,9 +114,13 @@
 
 <script>
 $(document).ready(function() {
-  $('#print_button').click(function(e) {
-    e.preventDefault(); // Prevent default link behavior
-    $('#print_form').submit(); // Submit the form
+  $('.print_button').click(function(e) {
+    if ($(this).closest('form').find('input[type="checkbox"]:checked').length === 0) {
+      alert('Please select particular first');
+      e.preventDefault(); // Prevent default link behavior
+    } else {
+      $(this).closest('form').submit(); // Submit the form
+    }
   });
 
   $('#search_text').on('input', () => {

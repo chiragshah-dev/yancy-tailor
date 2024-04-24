@@ -12,9 +12,8 @@
    			<td width="45%" align="right">
    				<div class="col-lg-6 col-md-6 col-sm-6">
             <strong><p><%= current_user.company.name %></p></strong>
-            <p><strong>Address:</strong> <%= current_user.company.address %></p>
-            <p><strong>Email:</strong> <%= current_user.company.email %></p>
-            <p><strong>Call:</strong> <%= current_user.company.mobile %></p>
+            <p><strong>Address : </strong> <%= current_user.company.address %></p>
+            <p><strong>Email : </strong> <%= current_user.company.email %><strong style="margin-left: 12px;">Call : </strong> <%= current_user.company.mobile %></p>
          </div>
    			</td>
    		</tr>
@@ -23,15 +22,14 @@
 
   <hr />
   <div class="customer-info">
-    <strong style="font-size: 18px;">Customer Information</strong><br/>
-    <p><strong>Name : </strong> <%= @customer.name %><strong style="margin-left: 12px;">Mobile No. : </strong> <%= @customer.mobile %></p>
+    <p><strong>Customer Name : </strong> <%= @customer.name %><strong style="margin-left: 12px;">Mobile No. : </strong> <%= @customer.mobile %></p>
   </div>
   <hr />
 
  	<div class="customer-particular">
-    <% @particulars.each do |particular|%>
+    <% @customer_particulars.each do |customer_particular|%>
    	  <div class="customer-particulars-info">
-        <p><%= particular.name %><p>
+        <p><%= customer_particular.particular.name %><p>
         <table class="customer-particulars-info-table">
           <thead>
             <tr>
@@ -40,15 +38,10 @@
             </tr>
           </thead>
           <tbody>
-            <% @customer_particulars.find_by(customer_id: @customer.id, particular_id: particular.id)&.particular_detail&.each do |measurement, value| %>
+            <% customer_particular.particular_detail.each do |measurement, value| %>
               <tr>
                 <td style="text-align: left;"><%= measurement %></td>
                 <td style="text-align: center;"><%= value %></td>
-              </tr>
-            <% end %>
-            <% if @customer_particulars.length.zero? || @customer_particulars.where(particular_id: particular.id).length.zero? %>
-              <tr>
-                <td colspan='2' style="text-align: center;">No data available for this customer</td>
               </tr>
             <% end %>
           </tbody>
@@ -56,12 +49,6 @@
    	  </div>
     <% end %>
  	</div>
-
-  <% if @particulars.length.zero? %>
- 	  <div>
-      <P class="text-center">There is no data available for this customer. Please select particulars first.</P>
- 	  </div>
-  <% end %>
 </div>
 
 <style type="text/css">
@@ -76,15 +63,11 @@
     margin: 0;
   }
 
-  .customer-particular {
-    margin-top: 20px;
-  }
-
   .customer-particulars-info {
     width: 30%;
     height: 500px;
     float: left;
-    padding: 12px;
+    padding: 12px 28px 0 0;
   }
 
   .customer-particulars-info p {
@@ -110,9 +93,4 @@
 		background-color: #f2f2f2;
 		border-bottom: 0;
 	}
-
-  p.text-center {
-    font-size: 24px;
-		text-align: center;
-  }
 </style>
