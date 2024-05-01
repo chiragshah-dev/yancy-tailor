@@ -1,0 +1,80 @@
+<div class="main-panel">
+  <div class="content-wrapper">
+    <div class="row">
+      <div class="col-12 grid-margin">
+        <div class="card"> 
+          <div class="d-flex back-button ms-0">
+            <%= button_to sales_invoices_path, method: :get, class: "btn btn-gradient-success btn-rounded btn-fw round-circle" do %>
+              <i class="fa fa-long-arrow-left" aria-hidden="true"></i>
+            <% end %>
+            <h4 class="ms-2 mb-0">Deleted Sales Invoices</h4>
+          </div>
+
+          <form action="/deleted_sales_invoices" method="get" id="search_form">
+            <div class="row mb-3 mt-3">
+              <div class="col-md-12">
+                <input type="text" id="search_text" name="search_text" placeholder="Search Deleted Invoices" class="form-control" value="<%= @search_text %>">
+              </div>
+            </div>
+          </form>
+
+          <div class="table-responsive scroll-table mt-3">
+            <table class="table mb-2">
+              <thead class="sticky-header btn-gradient-primary">
+                <tr>
+                <th> </th>
+                <th> Customer Name </th>
+                <th> Invoice No. </th>
+                <th> Bill Date </th>
+                <th style="display: none;"> Trail Date </th>
+                <th> Delivery Date </th>
+                <th> Total Amount </th>
+                <th> Adv. Amount </th>
+                <th> Disc. Amount </th>
+                <th> Status </th>
+                </tr>
+              </thead>
+              <tbody id="customerTable">
+                <% @deleted_sales_invoices.each do |sales_invoice|%>
+                  <tr>
+                    <td>
+                      <div class="d-flex">
+                        <%= link_to restore_invoice_path(sales_invoice), data: { "turbo-method": :put, "turbo-confirm": "Are you sure you want to restore this invoice?" }, class: "btn btn-gradient-success btn-rounded btn-fw round-circle", title: "Restore Invoice" do %>
+                          <i class="fa-solid fa-trash-arrow-up"></i>
+                        <% end %>
+                      </div>
+                    </td>
+                    <td><%= sales_invoice.customer.name %></td>
+                    <td><%= sales_invoice.invoice_number %></td>
+                    <td id="billDate"><%= sales_invoice.bill_date.strftime("%d-%m-%Y") %></td>
+                    <td id="trailDate" style="display: none;"><%= sales_invoice.trial_date.strftime("%d-%m-%Y") %></td>
+                    <td id="deliveryDate"><%= sales_invoice.delievery_date.strftime("%d-%m-%Y") %></td>
+                    <td><%= sales_invoice.total_amount.to_f %></td>
+                    <td><%= sales_invoice.advance_amount.to_f %></td>
+                    <td><%= sales_invoice.discount_amount.to_f %></td>
+                    <td><%= sales_invoice.status %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+            <% if @deleted_sales_invoices.length.zero? %>
+              <h4 class="text-center">Data not found</h4>
+            <% end %>
+            <%= will_paginate @deleted_sales_invoices, inner_window: 2, outer_window: 1, previous_label: '&laquo;', next_label: '&raquo;' %>
+            <br/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  $('#search_text').on('input', () => {
+    if ($('#search_text').val().length >= 3 || $('#search_text').val().length === 0) {
+      setTimeout(function() {
+        $('#search_form').submit();
+      }, 1000);
+    }
+  });
+</script>

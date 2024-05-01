@@ -28,6 +28,8 @@ Rails.application.routes.draw do
   post "update_profile_image", to:"users#update_profile_image"
   delete "remove_profile_image", to:"users#remove_profile_image"
   get "measurement_pdf", to:"customers#measurement_pdf"
+  get "deleted_sales_invoices", to:"sales_invoices#deleted_sales_invoices"
+  put "restore_invoice/:id", to:"sales_invoices#restore_invoice", as: :restore_invoice
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

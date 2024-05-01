@@ -1,5 +1,5 @@
 class SalesInvoicesController < ApplicationController
-    before_action :set_sales_invoice, only: [:destroy, :edit, :update, :update_status]
+    before_action :set_sales_invoice, only: [:destroy, :edit, :update, :update_status, :restore_invoice]
 
     def index
         if params[:filter_type] == "Today"
@@ -23,7 +23,7 @@ class SalesInvoicesController < ApplicationController
         @delivery_end_date = params[:delivery_end_date]&.to_date
 
         @sales_invoices = @sales_invoices.joins(:customer)
-                                 .where("lower(customers.name) ILIKE ?", "%#{@search_text&.downcase&.gsub(/\s+/, '%')}%")
+                                 .where("lower(customers.name) ILIKE ? OR customers.mobile ILIKE ?", "%#{@search_text&.downcase&.gsub(/\s+/, '%')}%", "%#{@search_text&.downcase&.gsub(/\s+/, '%')}%")
                                  .where(
                                    "(COALESCE(?, '') = '' OR COALESCE(?, '') = '' OR (bill_date >= ? AND bill_date <= ?)) AND " \
                                    "(COALESCE(?, '') = '' OR COALESCE(?, '') = '' OR (trial_date >= ? AND trial_date <= ?)) AND " \
@@ -119,6 +119,19 @@ class SalesInvoicesController < ApplicationController
         else
           redirect_back(fallback_location: root_path, flash: { error: @sales_invoice.errors.full_messages.join(', ') } )
         end
+    end
+
+    def deleted_sales_invoices
+        @search_text = params[:search_text]&.downcase
+        @deleted_sales_invoices = SalesInvoice.where(is_deleted: true)
+                                  .joins(:customer)
+                                  .where("lower(customers.name) ILIKE ? OR customers.mobile ILIKE ?", "%#{@search_text&.downcase&.gsub(/\s+/, '%')}%", "%#{@search_text&.downcase&.gsub(/\s+/, '%')}%")
+                                  .paginate( page: params[:page], per_page: 5).order("created_at DESC")
+    end
+
+    def restore_invoice
+        @sales_invoice.update(is_deleted: false)
+        redirect_to deleted_sales_invoices_path, notice: "Invoice restored successfully"
     end
 
     private
