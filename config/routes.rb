@@ -31,6 +31,9 @@ Rails.application.routes.draw do
   get "deleted_sales_invoices", to:"sales_invoices#deleted_sales_invoices"
   put "restore_invoice/:id", to:"sales_invoices#restore_invoice", as: :restore_invoice
 
+  get 'customer_reports', to: "particulars#customer_reports"
+  get 'new_customers_list', to: "particulars#new_customers_list"
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Defines the root path route ("/")

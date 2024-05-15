@@ -44,6 +44,15 @@ class ParticularsController < ApplicationController
     end
   end
 
+  def customer_reports
+  end
+
+  def new_customers_list
+    @customers = Customer.where("name LIKE ? OR mobile LIKE ?", "%#{params[:term]}%", "%#{params[:term]}%")
+
+    render json: { customer_list: @customers }
+  end
+
   private
 
   def particular_params

@@ -1,0 +1,110 @@
+<div class="main-panel">
+  <div class="content-wrapper">
+    <div class="row">
+      <div class="col-12 grid-margin">
+        <div class="card">
+          <div class="card-body">
+          <%= form_tag(new_customers_list_path, method: "get") do %>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <div class="input-group">
+                    <%= text_field_tag :customer_search, params[:customer_search], placeholder: "Search Customer by Name or Mobile Number", class: "form-control", id: "customer_search" %>
+                    <select id="customers"></select>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <%= select_tag :particular_id, options_for_select(Particular.pluck(:name, :id), params[:particular_id]), include_blank: "Select Particular", class: "form-control" %>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12">
+                <%= submit_tag "Submit", class: "btn btn-primary" %>
+              </div>
+            </div>
+          <% end %>          
+
+            <br/><h4 class="card-title mt-3">Customer Particulars</h4>
+            <div class="table-responsive scroll-table">
+              <table class="table mb-2">
+                <thead class="sticky-header btn-gradient-primary">
+                  <tr>
+                    <th class="table-name-width"> Name </th>
+                    <th> </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% Particular.all.each do |particular|%>
+                    <tr>
+                      <td><%= particular.name %></td>
+                      <td>
+                        <div class="d-flex justify-content-end">
+                          <%= link_to edit_particular_path(particular), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Edit" do %>
+                            <i class="fa-solid fa-pen"></i>
+                          <% end %>
+                          <%= button_to particular_path(particular), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw round-circle", title: "Delete" do %>
+                            <i class="fa-solid fa-trash"></i>
+                          <% end %>
+                        </div>
+                      </td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+              <% if Particular.all.length.zero? %>
+                <h4 class="text-center">Data not found</h4>
+              <% end %>
+              <%#= will_paginate Particular.all %>
+              <br/>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  $(document).ready(function() {
+  $('#customer_search').on('input', function() {
+    var searchTerm = $(this).val();
+    if (searchTerm.length >= 2) {
+      $.ajax({
+        url: '/new_customers_list', // Update URL to match the route
+        method: 'GET',
+        data: { term: searchTerm },
+        dataType: 'json',
+        success: function(data) {
+          $('#customers').empty();
+          $.each(data.customer_list, function(index, customer) {
+            $('#customers').append($('<option>', {value: customer.id, text: customer.name + ' - ' + customer.mobile}));
+          });
+        }
+      });
+    }
+  });
+
+  // When an option is selected from the customer list
+  $('#customers').change(function() {
+    var customerId = $(this).val();
+    if (customerId) {
+      $('<input>').attr({
+        type: 'hidden',
+        id: 'customer_id',
+        name: 'customer_id',
+        value: customerId
+      }).appendTo('form'); // Append a hidden input field with the selected customer ID to the form
+    }
+  });
+});
+
+</script>
+
+<style>
+  #customers {
+    display: block;
+  }
+</style>
