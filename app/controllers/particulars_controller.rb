@@ -66,7 +66,7 @@ class ParticularsController < ApplicationController
     
       render json: { customer_particulars: response_data }
     else
-      @customers = Customer.where("name LIKE ? OR mobile LIKE ?", "%#{params[:term]}%", "%#{params[:term]}%")
+      @customers = Customer.where("name ILIKE ? OR mobile ILIKE ?", "%#{params[:term]}%", "%#{params[:term]}%")
 
       render json: { customer_list: @customers }
     end
