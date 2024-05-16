@@ -4,24 +4,25 @@
       <div class="col-12 grid-margin">
         <div class="card">
           <div class="card-body">
-            <%= form_tag(new_customers_list_path, method: "get", id: "customer_search_form") do %>
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <div class="input-group">
-                      <%= text_field_tag :customer_search, params[:customer_search], placeholder: "Search Customer by Name or Mobile Number", class: "form-control", id: "customer_search" %>
-                      <select id="customers"></select>
-                    </div>
+          <%= form_tag(new_customers_list_path, method: "get", id: "customer_search_form") do %>
+            <div class="row">
+            <div class="col-md-6">
+            <div class="form-group">
+            <div class="input-group">
+            <%= text_field_tag :customer_search, params[:customer_search], placeholder: "Search Customer by Name or Mobile Number", class: "form-control w-100", id: "customer_search" %>
+            <select id="customers", class: "w-100 form-control"></select>
+            <%= submit_tag "Submit", class: "btn btn-primary mt-3" %>
+            </div>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <div class="custom-multi-select">
+                    <div class="custom-multi-select particular_select">
                       <label for="particular_id">Select Particular</label>
                       <div id="particulars">
                         <% Particular.pluck(:name, :id).each do |name, id| %>
-                          <div class="form-check">
-                            <%= check_box_tag 'particular_ids[]', id, false, id: "particular_#{id}", class: 'form-check-input' %>
+                          <div class="form-check check1">
+                            <%= check_box_tag 'particular_ids[]', id, false, id: "particular_#{id}", class: 'form-check-input check_particular p-0' %>
                             <%= label_tag "particular_#{id}", name, class: 'form-check-label' %>
                           </div>
                         <% end %>
@@ -32,7 +33,6 @@
               </div>
               <div class="row">
                 <div class="col-md-12">
-                  <%= submit_tag "Submit", class: "btn btn-primary" %>
                 </div>
               </div>
             <% end %>
@@ -127,8 +127,36 @@
 </script>
 
 <style>
+
+  .input-group:not(.has-validation)> :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu), .input-group:not(.has-validation)>.dropdown-toggle:nth-last-child(n + 3) {
+      border-top-right-radius: 20px;
+      border-bottom-right-radius: 20px;
+  }
+
+  .particular_select .form-check .form-check-input {
+    float: left;
+    margin-left: 0;
+    margin-right: 10px;
+    margin-top: 0px;
+    
+}
+  }
+#particulars .check_particular{
+  padding: 0;
+  height: 11px;
+  border-radius: 0;
+}
   #customers {
     display: block;
+    width: 100%;
+    margin-top: 5px;
+    border: 1px solid #ebedf2;
+    font-family: "ubuntu-regular", sans-serif;
+    font-size: 0.8125rem;
+    background: none;
+    height: 42px;
+    border-radius: 31px !important;
+    margin: 0px 6px 6px
   }
 
   #particulars-table th, #particulars-table td {
@@ -147,4 +175,25 @@
   #customers_dropdown_container {
     margin-top: 10px;
   }
+
+  .check_particular {
+    width: 10px;
+    height: 21px;
+  }
+
+  .form-check {
+    display: flex;
+    align-items: center;
+  }
+
+  .form-check.form-check .form-check-label {
+    margin-left: 2px !important;
+    margin-bottom: 0;
+    line-height: 0px;
+}
+.check1 .check_particular {
+    line-height: 0px;
+    height: 11px;
+    border-radius: 0;
+}
 </style>
