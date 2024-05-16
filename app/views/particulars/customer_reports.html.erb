@@ -36,7 +36,7 @@
                 </div>
               </div>
             <% end %>
-
+<hr>
             <br/><h4 class="card-title mt-3" id="customer_particulars_name">Customer Particulars</h4>
             <div class="table-responsive scroll-table" id="customer_particulars_table">
               <!-- Tables will be dynamically added here -->
@@ -91,23 +91,26 @@
         data: form.serialize(),
         dataType: 'json',
         success: function(data) {
-          $('#customer_particulars_name').empty();
-          $('#customer_particulars_name').append('<h4 class="card-title mt-3">Customer Particulars</h4>');
-          
+        $('#customer_particulars_name').empty();
+        $('#customer_particulars_name').append('<h4 class="card-title mt-3">Customer Particulars</h4>');
+
+        if (data.customer_particulars.length === 0) {
+          $('#customer_particulars_name').append('<p>No data found</p>');
+        } else {
           // Append each particular name and its table
           $.each(data.customer_particulars, function(index, item) {
             $('#customer_particulars_name').append('<h5>' + item.particular_name + '</h5>');
-            
+
             // Create a new table for each particular
             var tableHtml = '<table class="table mb-2"><thead class="sticky-header btn-gradient-primary"><tr>';
-            
+
             // Get headers from the first particular_detail
             var headers = Object.keys(item.particulars[0]);
             headers.forEach(function(header) {
               tableHtml += '<th>' + header + '</th>';
             });
             tableHtml += '</tr></thead><tbody>';
-            
+
             // Add rows for each particular_detail
             item.particulars.forEach(function(particular) {
               tableHtml += '<tr>';
@@ -116,11 +119,12 @@
               });
               tableHtml += '</tr>';
             });
-            
+
             tableHtml += '</tbody></table>';
             $('#customer_particulars_name').append(tableHtml);
           });
         }
+      }
       });
     });
   });
