@@ -49,9 +49,11 @@ class ParticularsController < ApplicationController
 
   def new_customers_list
     if params[:customer_id].present? && params[:particular_id].present?
+      @particular = Particular.find params[:particular_id]
+      particular_name = @particular.name
       @customer_particulars = CustomerParticular.where(customer_id: params[:customer_id], particular_id: params[:particular_id])
 
-      render json: { customer_particulars: @customer_particulars }
+      render json: { customer_particulars: @customer_particulars, particular_name: particular_name }
     else
       @customers = Customer.where("name LIKE ? OR mobile LIKE ?", "%#{params[:term]}%", "%#{params[:term]}%")
 

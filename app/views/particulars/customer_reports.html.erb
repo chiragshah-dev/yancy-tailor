@@ -28,36 +28,16 @@
             <% end %>
 
             <br/><h4 class="card-title mt-3">Customer Particulars</h4>
+            <h5 id="particular-name" class="card-subtitle mt-2"></h5>
             <div class="table-responsive scroll-table">
-              <table class="table mb-2">
+              <table class="table mb-2" id="particulars-table">
                 <thead class="sticky-header btn-gradient-primary">
-                  <tr>
-                    <th> Measurement </th>
-                    <th> Value </th>
-                  </tr>
+                  <!-- Header row will be populated by JavaScript -->
                 </thead>
-                <tbody id="customer_particulars_body">
-                  <% Particular.all.each do |particular|%>
-                    <tr>
-                      <td><%= particular.name %></td>
-                      <td>
-                        <div class="d-flex justify-content-end">
-                          <%= link_to edit_particular_path(particular), method: :get, class: "btn btn-gradient-info btn-rounded btn-fw round-circle me-2", title: "Edit" do %>
-                            <i class="fa-solid fa-pen"></i>
-                          <% end %>
-                          <%= button_to particular_path(particular), method: :delete, class: "btn btn-gradient-danger btn-rounded btn-fw round-circle", title: "Delete" do %>
-                            <i class="fa-solid fa-trash"></i>
-                          <% end %>
-                        </div>
-                      </td>
-                    </tr>
-                  <% end %>
+                <tbody>
+                  <!-- Particular details will be appended here by JavaScript -->
                 </tbody>
               </table>
-              <% if Particular.all.length.zero? %>
-                <h4 class="text-center">Data not found</h4>
-              <% end %>
-              <%#= will_paginate Particular.all %>
               <br/>
             </div>
           </div>
@@ -98,25 +78,33 @@
       data: formData,
       dataType: 'json',
       success: function(data) {
-        // Clear existing particulars
-        $('tbody').empty();
-        
-        // Loop through customer particulars and display them
-        $.each(data.customer_particulars, function(index, particular) {
-          var particularDetails = particular.particular_detail;
-          for (var key in particularDetails) {
-            if (particularDetails.hasOwnProperty(key)) {
-              var value = particularDetails[key];
-              $('tbody').append(`
-                <tr>
-                  <td>${key}</td>
-                  <td>${value}</td>
-                </tr>
-              `);
+          $('#particular-name').text(data.particular_name); // Update the particular name
+
+          $('#particulars-table thead').empty();
+          $('#particulars-table tbody').empty();
+
+          var headers = [];
+          var rows = [];
+
+          // Loop through each particular's details to get headers and rows
+          data.customer_particulars.forEach(function(particular) {
+            var headerRow = $('<tr>');
+            var valueRow = $('<tr>');
+
+            $.each(particular.particular_detail, function(key, value) {
+              if (headers.indexOf(key) === -1) {
+                headers.push(key);
+                headerRow.append($('<th>').text(key));
+              }
+              valueRow.append($('<td>').text(value));
+            });
+
+            if ($('#particulars-table thead').is(':empty')) {
+              $('#particulars-table thead').append(headerRow);
             }
-          }
-        });
-      }
+            $('#particulars-table tbody').append(valueRow);
+          });
+        }
     });
   });
 
@@ -139,4 +127,10 @@
   #customers {
     display: block;
   }
+
+  
+  #particulars-table th, #particulars-table td {
+    white-space: nowrap; /* Prevent line breaks */
+    padding: 5px; /* Reduce padding for tighter alignment */
+  }  
 </style>
