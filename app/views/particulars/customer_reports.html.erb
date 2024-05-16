@@ -4,39 +4,39 @@
       <div class="col-12 grid-margin">
         <div class="card">
           <div class="card-body">
-          <%= form_tag(new_customers_list_path, method: "get") do %>
-            <div class="row">
-              <div class="col-md-6">
-                <div class="form-group">
-                  <div class="input-group">
-                    <%= text_field_tag :customer_search, params[:customer_search], placeholder: "Search Customer by Name or Mobile Number", class: "form-control", id: "customer_search" %>
-                    <select id="customers"></select>
+            <%= form_tag(new_customers_list_path, method: "get", id: "customer_search_form") do %>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <div class="input-group">
+                      <%= text_field_tag :customer_search, params[:customer_search], placeholder: "Search Customer by Name or Mobile Number", class: "form-control", id: "customer_search" %>
+                      <select id="customers"></select>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <%= select_tag :particular_id, options_for_select(Particular.pluck(:name, :id), params[:particular_id]), include_blank: "Select Particular", class: "form-control" %>
                   </div>
                 </div>
               </div>
-              <div class="col-md-6">
-                <div class="form-group">
-                  <%= select_tag :particular_id, options_for_select(Particular.pluck(:name, :id), params[:particular_id]), include_blank: "Select Particular", class: "form-control" %>
+              <div class="row">
+                <div class="col-md-12">
+                  <%= submit_tag "Submit", class: "btn btn-primary" %>
                 </div>
               </div>
-            </div>
-            <div class="row">
-              <div class="col-md-12">
-                <%= submit_tag "Submit", class: "btn btn-primary" %>
-              </div>
-            </div>
-          <% end %>          
+            <% end %>
 
             <br/><h4 class="card-title mt-3">Customer Particulars</h4>
             <div class="table-responsive scroll-table">
               <table class="table mb-2">
                 <thead class="sticky-header btn-gradient-primary">
                   <tr>
-                    <th class="table-name-width"> Name </th>
-                    <th> </th>
+                    <th> Measurement </th>
+                    <th> Value </th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody id="customer_particulars_body">
                   <% Particular.all.each do |particular|%>
                     <tr>
                       <td><%= particular.name %></td>
@@ -69,38 +69,70 @@
 
 <script>
   $(document).ready(function() {
-  $('#customer_search').on('input', function() {
-    var searchTerm = $(this).val();
-    if (searchTerm.length >= 2) {
-      $.ajax({
-        url: '/new_customers_list', // Update URL to match the route
-        method: 'GET',
-        data: { term: searchTerm },
-        dataType: 'json',
-        success: function(data) {
-          $('#customers').empty();
-          $.each(data.customer_list, function(index, customer) {
-            $('#customers').append($('<option>', {value: customer.id, text: customer.name + ' - ' + customer.mobile}));
-          });
-        }
-      });
-    }
+    // AJAX call for searching and populating the customer list
+    $('#customer_search').on('input', function() {
+      var searchTerm = $(this).val();
+      if (searchTerm.length >= 2) {
+        $.ajax({
+          url: '/new_customers_list', // Update URL to match the route for customer list
+          method: 'GET',
+          data: { term: searchTerm },
+          dataType: 'json',
+          success: function(data) {
+            $('#customers').empty();
+            $.each(data.customer_list, function(index, customer) {
+              $('#customers').append($('<option>', {value: customer.id, text: customer.name + ' - ' + customer.mobile}));
+            });
+          }
+        });
+      }
+    });
+
+    // Handle form submission to get customer particulars
+  $('#customer_search_form').on('submit', function(event) {
+    event.preventDefault();
+    var formData = $(this).serialize();
+    $.ajax({
+      url: '/new_customers_list',
+      method: 'GET',
+      data: formData,
+      dataType: 'json',
+      success: function(data) {
+        // Clear existing particulars
+        $('tbody').empty();
+        
+        // Loop through customer particulars and display them
+        $.each(data.customer_particulars, function(index, particular) {
+          var particularDetails = particular.particular_detail;
+          for (var key in particularDetails) {
+            if (particularDetails.hasOwnProperty(key)) {
+              var value = particularDetails[key];
+              $('tbody').append(`
+                <tr>
+                  <td>${key}</td>
+                  <td>${value}</td>
+                </tr>
+              `);
+            }
+          }
+        });
+      }
+    });
   });
 
-  // When an option is selected from the customer list
-  $('#customers').change(function() {
-    var customerId = $(this).val();
-    if (customerId) {
-      $('<input>').attr({
-        type: 'hidden',
-        id: 'customer_id',
-        name: 'customer_id',
-        value: customerId
-      }).appendTo('form'); // Append a hidden input field with the selected customer ID to the form
-    }
+    // When an option is selected from the customer list
+    $('#customers').change(function() {
+      var customerId = $(this).val();
+      if (customerId) {
+        $('<input>').attr({
+          type: 'hidden',
+          id: 'customer_id',
+          name: 'customer_id',
+          value: customerId
+        }).appendTo('form'); // Append a hidden input field with the selected customer ID to the form
+      }
+    });
   });
-});
-
 </script>
 
 <style>

@@ -48,9 +48,21 @@ class ParticularsController < ApplicationController
   end
 
   def new_customers_list
-    @customers = Customer.where("name LIKE ? OR mobile LIKE ?", "%#{params[:term]}%", "%#{params[:term]}%")
+    if params[:customer_id].present? && params[:particular_id].present?
+      @customer_particulars = CustomerParticular.where(customer_id: params[:customer_id], particular_id: params[:particular_id])
 
-    render json: { customer_list: @customers }
+      render json: { customer_particulars: @customer_particulars }
+    else
+      @customers = Customer.where("name LIKE ? OR mobile LIKE ?", "%#{params[:term]}%", "%#{params[:term]}%")
+
+      render json: { customer_list: @customers }
+    end
+  end
+
+  # Method to handle fetching customer particulars
+  def customer_particulars_list
+    @customer_particulars = CustomerParticular.where(customer_id: params[:customer_id], particular_id: params[:particular_id])
+    render json: { customer_particulars: @customer_particulars }
   end
 
   private

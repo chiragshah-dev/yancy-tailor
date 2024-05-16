@@ -33,6 +33,7 @@ Rails.application.routes.draw do
 
   get 'customer_reports', to: "particulars#customer_reports"
   get 'new_customers_list', to: "particulars#new_customers_list"
+  get 'customer_particulars_list', to: 'particulars#customer_particulars_list'
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
