@@ -16,7 +16,17 @@
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <%= select_tag :particular_id, options_for_select(Particular.pluck(:name, :id), params[:particular_id]), include_blank: "Select Particular", class: "form-control" %>
+                    <div class="custom-multi-select">
+                      <label for="particular_id">Select Particular</label>
+                      <div id="particulars">
+                        <% Particular.pluck(:name, :id).each do |name, id| %>
+                          <div class="form-check">
+                            <%= check_box_tag 'particular_ids[]', id, false, id: "particular_#{id}", class: 'form-check-input' %>
+                            <%= label_tag "particular_#{id}", name, class: 'form-check-label' %>
+                          </div>
+                        <% end %>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -27,18 +37,9 @@
               </div>
             <% end %>
 
-            <br/><h4 class="card-title mt-3">Customer Particulars</h4>
-            <h5 id="particular-name" class="card-subtitle mt-2"></h5>
-            <div class="table-responsive scroll-table">
-              <table class="table mb-2" id="particulars-table">
-                <thead class="sticky-header btn-gradient-primary">
-                  <!-- Header row will be populated by JavaScript -->
-                </thead>
-                <tbody>
-                  <!-- Particular details will be appended here by JavaScript -->
-                </tbody>
-              </table>
-              <br/>
+            <br/><h4 class="card-title mt-3" id="customer_particulars_name">Customer Particulars</h4>
+            <div class="table-responsive scroll-table" id="customer_particulars_table">
+              <!-- Tables will be dynamically added here -->
             </div>
           </div>
         </div>
@@ -49,12 +50,11 @@
 
 <script>
   $(document).ready(function() {
-    // AJAX call for searching and populating the customer list
     $('#customer_search').on('input', function() {
       var searchTerm = $(this).val();
       if (searchTerm.length >= 2) {
         $.ajax({
-          url: '/new_customers_list', // Update URL to match the route for customer list
+          url: '/new_customers_list', // Update URL to match the route
           method: 'GET',
           data: { term: searchTerm },
           dataType: 'json',
@@ -68,46 +68,6 @@
       }
     });
 
-    // Handle form submission to get customer particulars
-  $('#customer_search_form').on('submit', function(event) {
-    event.preventDefault();
-    var formData = $(this).serialize();
-    $.ajax({
-      url: '/new_customers_list',
-      method: 'GET',
-      data: formData,
-      dataType: 'json',
-      success: function(data) {
-          $('#particular-name').text(data.particular_name); // Update the particular name
-
-          $('#particulars-table thead').empty();
-          $('#particulars-table tbody').empty();
-
-          var headers = [];
-          var rows = [];
-
-          // Loop through each particular's details to get headers and rows
-          data.customer_particulars.forEach(function(particular) {
-            var headerRow = $('<tr>');
-            var valueRow = $('<tr>');
-
-            $.each(particular.particular_detail, function(key, value) {
-              if (headers.indexOf(key) === -1) {
-                headers.push(key);
-                headerRow.append($('<th>').text(key));
-              }
-              valueRow.append($('<td>').text(value));
-            });
-
-            if ($('#particulars-table thead').is(':empty')) {
-              $('#particulars-table thead').append(headerRow);
-            }
-            $('#particulars-table tbody').append(valueRow);
-          });
-        }
-    });
-  });
-
     // When an option is selected from the customer list
     $('#customers').change(function() {
       var customerId = $(this).val();
@@ -120,6 +80,49 @@
         }).appendTo('form'); // Append a hidden input field with the selected customer ID to the form
       }
     });
+
+    // Additional AJAX call for the form submission
+    $('#customer_search_form').on('submit', function(event) {
+      event.preventDefault();
+      var form = $(this);
+      $.ajax({
+        url: form.attr('action'),
+        method: form.attr('method'),
+        data: form.serialize(),
+        dataType: 'json',
+        success: function(data) {
+          $('#customer_particulars_name').empty();
+          $('#customer_particulars_name').append('<h4 class="card-title mt-3">Customer Particulars</h4>');
+          
+          // Append each particular name and its table
+          $.each(data.customer_particulars, function(index, item) {
+            $('#customer_particulars_name').append('<h5>' + item.particular_name + '</h5>');
+            
+            // Create a new table for each particular
+            var tableHtml = '<table class="table mb-2"><thead class="sticky-header btn-gradient-primary"><tr>';
+            
+            // Get headers from the first particular_detail
+            var headers = Object.keys(item.particulars[0]);
+            headers.forEach(function(header) {
+              tableHtml += '<th>' + header + '</th>';
+            });
+            tableHtml += '</tr></thead><tbody>';
+            
+            // Add rows for each particular_detail
+            item.particulars.forEach(function(particular) {
+              tableHtml += '<tr>';
+              headers.forEach(function(header) {
+                tableHtml += '<td>' + particular[header] + '</td>';
+              });
+              tableHtml += '</tr>';
+            });
+            
+            tableHtml += '</tbody></table>';
+            $('#customer_particulars_name').append(tableHtml);
+          });
+        }
+      });
+    });
   });
 </script>
 
@@ -128,9 +131,20 @@
     display: block;
   }
 
-  
   #particulars-table th, #particulars-table td {
     white-space: nowrap; /* Prevent line breaks */
     padding: 5px; /* Reduce padding for tighter alignment */
-  }  
+  }
+
+  .custom-multi-select {
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 4px;
+  }
+
+  #customers_dropdown_container {
+    margin-top: 10px;
+  }
 </style>

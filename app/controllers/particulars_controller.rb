@@ -48,12 +48,23 @@ class ParticularsController < ApplicationController
   end
 
   def new_customers_list
-    if params[:customer_id].present? && params[:particular_id].present?
-      @particular = Particular.find params[:particular_id]
-      particular_name = @particular.name
-      @customer_particulars = CustomerParticular.where(customer_id: params[:customer_id], particular_id: params[:particular_id])
-
-      render json: { customer_particulars: @customer_particulars, particular_name: particular_name }
+    if params[:customer_id].present? && params[:particular_ids].present?
+      # Fetch customer particulars based on selected customer_id and particular_id
+      @customer_particulars = CustomerParticular.where(customer_id: params[:customer_id], particular_id: params[:particular_ids])
+      
+      # Get the particulars grouped by particular_id
+      particulars_grouped = @customer_particulars.group_by(&:particular_id)
+      
+      # Prepare the response data
+      response_data = particulars_grouped.map do |particular_id, particulars|
+        {
+          particular_id: particular_id,
+          particular_name: Particular.find(particular_id).name,
+          particulars: particulars.map(&:particular_detail)
+        }
+      end
+    
+      render json: { customer_particulars: response_data }
     else
       @customers = Customer.where("name LIKE ? OR mobile LIKE ?", "%#{params[:term]}%", "%#{params[:term]}%")
 
