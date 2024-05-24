@@ -10,7 +10,7 @@
             <div class="form-group">
             <div class="input-group">
             <%= text_field_tag :customer_search, params[:customer_search], placeholder: "Search Customer by Name or Mobile Number", class: "form-control w-100", id: "customer_search" %>
-            <select id="customers", class: "w-100 form-control"></select>
+            <ul id="customer_search_results" class="list-group position-absolute w-100 dropdown-list"></ul>
             <%= submit_tag "Submit", class: "btn btn-primary mt-3" %>
             </div>
                   </div>
@@ -19,9 +19,9 @@
                   <div class="form-group">
                     <div class="custom-multi-select particular_select">
                       <label for="particular_id">Select Particular</label>
-                      <div id="particulars">
+                      <div id="particulars" class="row select-perticular">
                         <% Particular.pluck(:name, :id).each do |name, id| %>
-                          <div class="form-check check1">
+                          <div class="form-check check1 col-md-4 ">
                             <%= check_box_tag 'particular_ids[]', id, false, id: "particular_#{id}", class: 'form-check-input check_particular p-0' %>
                             <%= label_tag "particular_#{id}", name, class: 'form-check-label' %>
                           </div>
@@ -29,10 +29,6 @@
                       </div>
                     </div>
                   </div>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-md-12">
                 </div>
               </div>
             <% end %>
@@ -49,6 +45,9 @@
 </div>
 
 <script>
+  function areParticularsSelected() {
+    return $('input[name="particular_ids[]"]:checked').length > 0;
+  }
   $(document).ready(function() {
     $('#customer_search').on('input', function() {
       var searchTerm = $(this).val();
@@ -59,31 +58,58 @@
           data: { term: searchTerm },
           dataType: 'json',
           success: function(data) {
-            $('#customers').empty();
-            $.each(data.customer_list, function(index, customer) {
-              $('#customers').append($('<option>', {value: customer.id, text: customer.name + ' - ' + customer.mobile}));
-            });
+            $('#customer_search_results').empty();
+            if (data.customer_list.length > 0) {
+              data.customer_list.forEach(function(customer) {
+                $('#customer_search_results').append(
+                  '<li class="list-group-item list-group-item-action" data-customer-id="' + customer.id + '">' +
+                  customer.name + ' - ' + customer.mobile + '</li>'
+                );
+              });
+            }
           }
         });
+      } else {
+        $('#customer_search_results').empty();
       }
     });
 
     // When an option is selected from the customer list
-    $('#customers').change(function() {
-      var customerId = $(this).val();
-      if (customerId) {
+    $(document).on('click', '#customer_search_results li', function() {
+      var customerId = $(this).data('customer-id');
+      var customerName = $(this).text();
+      $('#customer_search').val(customerName);
+      $('#customer_search_results').empty();
+
+      // Append a hidden input field with the selected customer ID to the form
         $('<input>').attr({
           type: 'hidden',
           id: 'customer_id',
           name: 'customer_id',
           value: customerId
         }).appendTo('form'); // Append a hidden input field with the selected customer ID to the form
-      }
     });
 
     // Additional AJAX call for the form submission
     $('#customer_search_form').on('submit', function(event) {
       event.preventDefault();
+
+      var customerSearch = $('#customer_search').val().trim();
+
+      if (customerSearch === "") {
+        $('#customer_particulars_name').empty();
+        $('#customer_particulars_name').append('<h4 class="card-title mt-3">Customer Particulars</h4>');
+        $('#customer_particulars_name').append('<p>No customer selected</p>');
+        return; // Stop form submission
+      }
+
+      if (!areParticularsSelected()) {
+        $('#customer_particulars_name').empty();
+        $('#customer_particulars_name').append('<h4 class="card-title mt-3">Customer Particulars</h4>');
+        $('#customer_particulars_name').append('<p>No Particular selected</p>');
+        return; // Stop form submission
+      }
+
       var form = $(this);
       $.ajax({
         url: form.attr('action'),
@@ -94,43 +120,66 @@
         $('#customer_particulars_name').empty();
         $('#customer_particulars_name').append('<h4 class="card-title mt-3">Customer Particulars</h4>');
 
-        if (data.customer_particulars.length === 0) {
-          $('#customer_particulars_name').append('<p>No data found</p>');
-        } else {
-          // Append each particular name and its table
-          $.each(data.customer_particulars, function(index, item) {
-            $('#customer_particulars_name').append('<h5>' + item.particular_name + '</h5>');
+          var selectedParticulars = $('input[name="particular_ids[]"]:checked').map(function() {
+            return $(this).next('label').text();
+          }).get();
 
-            // Create a new table for each particular
-            var tableHtml = '<table class="table mb-2"><thead class="sticky-header btn-gradient-primary"><tr>';
+          var anyDataFound = false;
 
-            // Get headers from the first particular_detail
-            var headers = Object.keys(item.particulars[0]);
-            headers.forEach(function(header) {
-              tableHtml += '<th>' + header + '</th>';
-            });
-            tableHtml += '</tr></thead><tbody>';
+          selectedParticulars.forEach(function(particularName) {
+            var particularData = data.customer_particulars.find(item => item.particular_name === particularName);
 
-            // Add rows for each particular_detail
-            item.particulars.forEach(function(particular) {
-              tableHtml += '<tr>';
+            $('#customer_particulars_name').append('<h5>' + particularName + '</h5>');
+
+            if (particularData && particularData.particulars.length > 0) {
+              anyDataFound = true;
+
+              var tableHtml = '<table class="table mb-2"><thead class="sticky-header btn-gradient-primary"><tr>';
+
+              var headers = Object.keys(particularData.particulars[0]);
               headers.forEach(function(header) {
-                tableHtml += '<td>' + particular[header] + '</td>';
+                tableHtml += '<th>' + header + '</th>';
               });
-              tableHtml += '</tr>';
-            });
+              tableHtml += '</tr></thead><tbody>';
 
-            tableHtml += '</tbody></table>';
-            $('#customer_particulars_name').append(tableHtml);
+              // Add rows for each particular_detail
+              particularData.particulars.forEach(function(particular) {
+                tableHtml += '<tr>';
+                headers.forEach(function(header) {
+                  tableHtml += '<td>' + particular[header] + '</td>';
+                });
+                tableHtml += '</tr>';
+              });
+
+              tableHtml += '</tbody></table>';
+              $('#customer_particulars_name').append(tableHtml);
+            } else {
+              $('#customer_particulars_name').append('<p>No data found</p>');
+            }
           });
+
+          if (!anyDataFound) {
+            $('#customer_particulars_name').empty();
+            $('#customer_particulars_name').append('<h4 class="card-title mt-3">Customer Particulars</h4>');
+            $('#customer_particulars_name').append('<p>No data found</p>');
+          }
         }
-      }
       });
     });
   });
 </script>
 
 <style>
+  .select-perticular{
+    margin-left: 0px;
+  }
+
+  .dropdown-list{
+    margin-top: 46px;
+    z-index: 9;
+    max-height: 350px;
+    overflow-y: auto;
+  }
 
   .input-group:not(.has-validation)> :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu), .input-group:not(.has-validation)>.dropdown-toggle:nth-last-child(n + 3) {
       border-top-right-radius: 20px;
@@ -142,7 +191,7 @@
     margin-left: 0;
     margin-right: 10px;
     margin-top: 0px;
-    
+
 }
   }
 #particulars .check_particular{
