@@ -129,12 +129,12 @@
           selectedParticulars.forEach(function(particularName) {
             var particularData = data.customer_particulars.find(item => item.particular_name === particularName);
 
-            $('#customer_particulars_name').append('<h5>' + particularName + '</h5>');
+            $('#customer_particulars_name').append('<h5 class= "mt-10">' + particularName + '</h5>');
 
             if (particularData && particularData.particulars.length > 0) {
               anyDataFound = true;
 
-              var tableHtml = '<table class="table mb-2"><thead class="sticky-header btn-gradient-primary"><tr>';
+              var tableHtml = '<table class="table mb-20 data-table"><thead class="sticky-header btn-gradient-primary"><tr>';
 
               var headers = Object.keys(particularData.particulars[0]);
               headers.forEach(function(header) {
@@ -154,14 +154,14 @@
               tableHtml += '</tbody></table>';
               $('#customer_particulars_name').append(tableHtml);
             } else {
-              $('#customer_particulars_name').append('<p>No data found</p>');
+              $('#customer_particulars_name').append('<p class="no-data-message">No data found</p>');
             }
           });
 
           if (!anyDataFound) {
             $('#customer_particulars_name').empty();
             $('#customer_particulars_name').append('<h4 class="card-title mt-3">Customer Particulars</h4>');
-            $('#customer_particulars_name').append('<p>No data found</p>');
+            $('#customer_particulars_name').append('<p class="no-data-message">No data found</p>');
           }
         }
       });
@@ -170,6 +170,18 @@
 </script>
 
 <style>
+   .data-table {
+      border: 1px solid #ebedf2;
+      margin-bottom: 20px;
+    }
+  .no-data-message {
+    text-align: center;
+    font-size: 1rem;
+    padding: 10px;
+    border: 1px solid #ebedf2;
+    background-color: #f9f9f9;
+    margin-top: 10px;
+  }
   .select-perticular{
     margin-left: 0px;
   }
