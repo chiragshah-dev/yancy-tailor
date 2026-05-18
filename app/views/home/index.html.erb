@@ -12,7 +12,7 @@
         <a class="nav-link" href="<%= sales_invoices_path(filter_type: "Today") %>">
           <div class="card bg-gradient-danger card-img-holder text-white card-header-home">
             <div class="card-body">
-              <img src="assets/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
+              <%= image_tag "dashboard/circle.svg", class: "card-img-absolute", alt: "circle-image" %>
               <h2 class="font-weight-normal mb-3 d-flex justify-content-between align-items-center">Today's Delivery <i class="fa-solid fa-chart-line float-right ms-3"></i>
               </h2>
               <h2 class="mb-5"><%= @today_count %></h2>
@@ -24,7 +24,7 @@
         <a class="nav-link" href="<%= customers_path %>">
           <div class="card bg-gradient-info card-img-holder text-white card-header-home">
             <div class="card-body">
-              <img src="assets/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
+              <%= image_tag "dashboard/circle.svg", class: "card-img-absolute", alt: "circle-image" %>
               <h2 class="font-weight-normal mb-3 d-flex justify-content-between align-items-center">Total Customer <i class="fa-regular fa-bookmark float-right ms-3"></i>
               </h2>
               <h2 class="mb-5"><%= @customers_count %></h2>
@@ -36,7 +36,7 @@
         <a class="nav-link" href="<%= sales_invoices_path(filter_type: "Month") %>">
           <div class="card bg-gradient-success card-img-holder text-white card-header-home">
             <div class="card-body">
-              <img src="assets/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
+              <%= image_tag "dashboard/circle.svg", class: "card-img-absolute", alt: "circle-image" %>
               <h2 class="font-weight-normal mb-3 d-flex justify-content-between align-items-center">Month's Order <i class="fa-solid fa-gem float-right ms-3"></i>
               </h2>
               <h2 class="mb-5"><%= @month_count %></h2>
