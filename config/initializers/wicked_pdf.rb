@@ -10,6 +10,7 @@
 WickedPdf.config ||= {}
 WickedPdf.config.merge!({
   layout: "pdf.html.erb",
+  exe_path: '/usr/bin/wkhtmltopdf'
 }) 
 
 WickedPdf.configure do |config|
