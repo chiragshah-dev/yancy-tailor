@@ -20,19 +20,21 @@ class CustomersController < ApplicationController
 
     if @customer.save
       if params[:particulars_ids].present?
-        particulars = Particular.find(JSON.parse(params[:particulars_ids]))
+        particulars = Particular.find(JSON.parse(params[:particulars_ids]).map(&:to_i).uniq)
         particulars.each do |particular|
-          @customer_particulars = @customer.customer_particulars.new(particular_id: particular.id)
-          measurement_hash = Hash.new
+          measurement_hash = {}
           particular.measurement.each do |measurement|
-            measurement_hash["#{measurement}"] = params[:"#{particular.name}_#{measurement}"]
+            measurement_hash[measurement.to_s] = params[:"#{particular.name}_#{measurement}"]
           end
-          @customer_particulars.particular_detail = measurement_hash
+          @customer.customer_particulars.create!(
+            particular_id: particular.id,
+            particular_detail: measurement_hash
+          )
         end
       end
       redirect_to customers_path, notice: "Customer created successfully"
     else
-      redirect_back(fallback_location: root_path, flash: { error: @customer.errors.full_messages.join(', ') } )
+      redirect_back(fallback_location: root_path, flash: { error: @customer.errors.full_messages.join(', ') })
     end
   end
 
